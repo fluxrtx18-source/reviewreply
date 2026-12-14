@@ -7,22 +7,46 @@ options:
   generateEmptyDirectories: true
   defaultConfig: Debug
 
+# DEVELOPMENT_TEAM is loaded from Config/Local.xcconfig (gitignored).
+# Copy Config/Local.xcconfig.example → Config/Local.xcconfig and fill in your Team ID.
+xcconfigs:
+  Debug: Config/Local.xcconfig
+  Release: Config/Local.xcconfig
+
 settings:
   base:
     SWIFT_VERSION: "6.0"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
     TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "2"
     SWIFT_STRICT_CONCURRENCY: complete
     ENABLE_PREVIEWS: YES
-    DEVELOPMENT_TEAM: "RS8JSBN29A"
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "Apple Development"
 
 configs:
   Debug: debug
   Release: release
+
+# Attach the local StoreKit configuration so the simulator never hits the real sandbox.
+schemes:
+  ReviewReply:
+    build:
+      targets:
+        ReviewReply: all
+    run:
+      config: Debug
+      # XcodeGen 2.45.3 BUG: generates "../../ReviewReply/..." which resolves to
+      # ~/Desktop/ReviewReply/... (one level too high — file not found).
+      # Xcode resolves StoreKitConfigurationFileReference identifier relative to
+      # the .xcodeproj DIRECTORY. ReviewReply.xcodeproj/ and ReviewReply/ are
+      # siblings inside project_newhorizons/, so the correct path is ONE level up:
+      #   "../ReviewReply/Resources/ReviewReplyProducts.storekit"
+      # After EVERY `xcodegen generate`, fix ReviewReply.xcscheme:
+      #   identifier = "../../ReviewReply/Resources/..."   ← XcodeGen output (WRONG)
+      #   identifier = "../ReviewReply/Resources/..."      ← correct (APPLY THIS)
+      storeKitConfiguration: ReviewReply/Resources/ReviewReplyProducts.storekit
 
 targets:
 
@@ -37,8 +61,6 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.com.reviewreply.shared
-        com.apple.developer.in-app-payments:
-          - merchant.com.reviewreply
 
     sources:
       - path: ReviewReply
@@ -47,6 +69,12 @@ targets:
 
     resources:
       - path: ReviewReply/Resources/Assets.xcassets
+      # ReviewReplyProducts.storekit is intentionally NOT listed here.
+      # XcodeGen's sources scan picks up non-compile extensions (like .storekit)
+      # and places them in Copy Bundle Resources automatically.
+      # Adding it here AND in sources creates a duplicate entry that causes
+      # XcodeGen to silently drop the file entirely from the pbxproj.
+      # Verified: sources-only is the correct approach for .storekit files.
 
     info:
       path: ReviewReply/Resources/Info.plist
@@ -70,6 +98,14 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_FILE: ReviewReply/Resources/Info.plist
+      configs:
+        Debug:
+          # StoreKitTest lets us activate the .storekit config programmatically
+          # when the app is launched from the home screen (not via Xcode Run).
+          # -weak_framework means the app won't crash if the framework is absent.
+          # Only linked in Debug — never ships in the App Store release binary.
+          FRAMEWORK_SEARCH_PATHS: "$(inherited) $(PLATFORM_DIR)/Developer/Library/Frameworks"
+          OTHER_LDFLAGS: "$(inherited) -weak_framework StoreKitTest"
 
     dependencies:
       - framework: FoundationModels.framework

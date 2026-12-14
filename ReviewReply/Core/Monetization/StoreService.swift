@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import StoreKit
 import Observation
 
@@ -20,24 +21,29 @@ final class StoreService {
 
     // MARK: - Published State
 
-    var products: [Product]           = []
-    var isPremium: Bool               = false
+    var products: [Product]              = []
+    var isPremium: Bool                  = false
     var purchasedProductIDs: Set<String> = []
-    var isLoading: Bool               = false
+    var isLoading: Bool                  = false   // purchase / restore in progress
+    var isLoadingProducts: Bool          = true    // true until the first catalog fetch completes
 
     // MARK: - Init
 
     private var transactionListener: Task<Void, Never>?
+    private let logger = Logger(subsystem: "com.reviewreply", category: "StoreService")
 
     private init() {
         listenForTransactions()
-        Task { await refreshState() }
+        // Explicit @MainActor keeps the closure on the right actor (#11).
+        Task { @MainActor in await refreshState() }
     }
 
     // MARK: - Transaction Listener (MUST run from app launch)
 
     private func listenForTransactions() {
-        transactionListener = Task(priority: .background) { [weak self] in
+        // @MainActor on the closure prevents Swift 6 data-race warnings when
+        // the loop body accesses @MainActor-isolated state (#12).
+        transactionListener = Task(priority: .background) { @MainActor [weak self] in
             for await result in Transaction.updates {
                 await self?.handle(transactionResult: result)
             }
@@ -50,7 +56,7 @@ final class StoreService {
     private func handle(transactionResult result: VerificationResult<Transaction>) async -> Transaction? {
         switch result {
         case .unverified(let tx, let error):
-            print("[StoreService] Unverified tx \(tx.id): \(error)")
+            logger.warning("Unverified transaction \(tx.id): \(error)")
             return nil
         case .verified(let tx):
             await grantEntitlement(for: tx)
@@ -62,11 +68,14 @@ final class StoreService {
     // MARK: - Grant / Revoke
 
     private func grantEntitlement(for transaction: Transaction) async {
-        if transaction.revocationDate == nil
-            && (transaction.expirationDate.map { $0 > Date() } ?? true) {
-            purchasedProductIDs.insert(transaction.productID)
-        } else {
+        if transaction.revocationDate != nil {
+            // Explicitly revoked — remove immediately.
             purchasedProductIDs.remove(transaction.productID)
+        } else {
+            // New purchase or renewal — grant access.
+            // Expiry + grace-period logic is handled by refreshEntitlements()
+            // which uses the subscription status API and runs on every foreground.
+            purchasedProductIDs.insert(transaction.productID)
         }
         isPremium = !purchasedProductIDs.isEmpty
         syncPremiumToSharedDefaults()
@@ -85,24 +94,58 @@ final class StoreService {
         await refreshEntitlements()
     }
 
-    func loadProducts() async {
+    private func loadProducts() async {
+        isLoadingProducts = true
+        defer { isLoadingProducts = false }
+
         do {
-            products = try await Product.products(for: StoreProducts.allIDs)
-                .sorted { $0.price < $1.price }
+            var fetched = try await Product.products(for: StoreProducts.allIDs)
+
+            // Product.products(for:) can return an empty array when StoreKit's
+            // underlying daemon hasn't yet processed a freshly activated SKTestSession
+            // (inter-process setup is async even though SKTestSession.init is sync).
+            // One retry after a short delay is enough to bridge that gap reliably.
+            if fetched.isEmpty {
+                try? await Task.sleep(for: .milliseconds(600))
+                fetched = try await Product.products(for: StoreProducts.allIDs)
+            }
+
+            products = fetched.sorted { $0.price < $1.price }
         } catch {
-            print("[StoreService] Failed to load products: \(error)")
+            logger.error("Failed to load products: \(error)")
         }
     }
 
     func refreshEntitlements() async {
         var ids: Set<String> = []
-        for await result in Transaction.currentEntitlements {
-            if case .verified(let tx) = result,
-               tx.revocationDate == nil,
-               tx.expirationDate.map({ $0 > Date() }) ?? true {
-                ids.insert(tx.productID)
+
+        // Primary check: subscription status API correctly handles grace period
+        // and billing-retry states that raw transaction date comparison misses (#10).
+        for id in StoreProducts.allIDs {
+            if let product = products.first(where: { $0.id == id }),
+               let statuses = try? await product.subscription?.status {
+                let entitled = statuses.contains {
+                    switch $0.state {
+                    case .subscribed, .inGracePeriod: return true
+                    default: return false
+                    }
+                }
+                if entitled { ids.insert(id) }
             }
         }
+
+        // Fallback: raw transaction scan when products haven't loaded yet
+        // (e.g. first launch race between loadProducts and refreshEntitlements).
+        if ids.isEmpty {
+            for await result in Transaction.currentEntitlements {
+                if case .verified(let tx) = result,
+                   tx.revocationDate == nil,
+                   tx.expirationDate.map({ $0 > Date() }) ?? true {
+                    ids.insert(tx.productID)
+                }
+            }
+        }
+
         purchasedProductIDs = ids
         isPremium = !ids.isEmpty
         syncPremiumToSharedDefaults()

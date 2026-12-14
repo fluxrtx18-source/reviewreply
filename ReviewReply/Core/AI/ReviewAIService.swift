@@ -1,6 +1,31 @@
 import Foundation
 import FoundationModels
 
+// MARK: - AI Service Errors
+
+enum AIServiceError: LocalizedError {
+    case deviceNotEligible
+    case appleIntelligenceDisabled
+    case modelNotReady
+    case noTonesConfigured
+    case unavailable(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .deviceNotEligible:
+            return "Apple Intelligence is not supported on this device. It requires iPhone 15 Pro or later (or iPad with M1+)."
+        case .appleIntelligenceDisabled:
+            return "Apple Intelligence is not enabled. Go to Settings → Apple Intelligence & Siri to turn it on."
+        case .modelNotReady:
+            return "Apple Intelligence models are still downloading. Please try again in a few minutes."
+        case .noTonesConfigured:
+            return "No tones are configured. Please add at least one tone in Settings."
+        case .unavailable(let reason):
+            return "Apple Intelligence is temporarily unavailable (\(reason)). Please try again later."
+        }
+    }
+}
+
 // MARK: - Generable Output Types
 
 @Generable
@@ -34,7 +59,24 @@ struct ReviewAIService: Sendable {
         tones: [ToneSnapshot]
     ) async throws -> [AIReviewResponse] {
 
-        guard !tones.isEmpty else { return [] }
+        guard !tones.isEmpty else { throw AIServiceError.noTonesConfigured }
+
+        // Check Apple Intelligence availability before attempting generation
+        switch SystemLanguageModel.default.availability {
+        case .available:
+            break
+        case .unavailable(let reason):
+            switch reason {
+            case .deviceNotEligible:
+                throw AIServiceError.deviceNotEligible
+            case .appleIntelligenceNotEnabled:
+                throw AIServiceError.appleIntelligenceDisabled
+            case .modelNotReady:
+                throw AIServiceError.modelNotReady
+            @unknown default:
+                throw AIServiceError.unavailable(String(describing: reason))
+            }
+        }
 
         let tonesBlock = tones.enumerated().map { idx, t in
             "\(idx + 1). \(t.emoji) \(t.name): \(t.instruction)"

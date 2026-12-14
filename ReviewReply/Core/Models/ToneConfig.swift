@@ -5,12 +5,12 @@ import SwiftData
 
 @Model
 final class ToneConfig {
-    var id: UUID
+    @Attribute(.unique) var id: UUID
     var name: String
     var instruction: String   // Prompt instruction sent to Foundation Models
     var emoji: String
     var isEnabled: Bool
-    var sortOrder: Int
+    @Attribute(.unique) var sortOrder: Int
 
     init(name: String, instruction: String, emoji: String, isEnabled: Bool = true, sortOrder: Int = 0) {
         self.id          = UUID()

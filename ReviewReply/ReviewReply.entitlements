@@ -6,9 +6,5 @@
 	<array>
 		<string>group.com.reviewreply.shared</string>
 	</array>
-	<key>com.apple.developer.in-app-payments</key>
-	<array>
-		<string>merchant.com.reviewreply</string>
-	</array>
 </dict>
 </plist>

@@ -15,7 +15,6 @@ struct CopyResponseButton: View {
             SharedResponseStore.append(text)
             onCopy?()
             withAnimation { copied = true }
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
             Task {
                 try? await Task.sleep(for: .seconds(2))
                 await MainActor.run { withAnimation { copied = false } }
@@ -37,6 +36,9 @@ struct CopyResponseButton: View {
         }
         .buttonStyle(.plain)
         .animation(.spring(response: 0.3), value: copied)
+        .sensoryFeedback(.success, trigger: copied) { _, new in new }
+        .accessibilityLabel(copied ? "Copied to clipboard" : "Copy response")
+        .accessibilityHint(copied ? "" : "Copies this response to the clipboard")
     }
 }
 
@@ -58,7 +60,7 @@ struct ResponseCard: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Theme.Colors.primary)
                 Spacer()
-                FavoriteButton(isFavorited: response.isFavorited) {
+                FavoriteButton(isFavorited: response.isFavorited) { @MainActor in
                     response.isFavorited.toggle()
                 }
             }
@@ -99,7 +101,7 @@ struct ResponseCard: View {
             }
 
             // ── Copy Button ───────────────────────────────────────────────
-            CopyResponseButton(text: response.responseText) {
+            CopyResponseButton(text: response.responseText) { @MainActor in
                 response.copiedCount += 1
                 onCopy?(response.responseText)
             }

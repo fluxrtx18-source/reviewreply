@@ -38,6 +38,10 @@ struct DashboardView: View {
               let text = components.queryItems?.first(where: { $0.name == "text" })?.value
         else { return }
 
+        // Guard against oversized payloads to limit prompt-injection surface.
+        // 10 000 chars is well above any real review length.
+        guard text.count <= 10_000 else { return }
+
         selectedTab = 0
         NotificationCenter.default.post(name: .reviewReplyDidReceiveSharedText, object: text)
     }

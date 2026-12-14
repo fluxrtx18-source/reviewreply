@@ -84,18 +84,18 @@ struct ToneEditorView: View {
 // MARK: - Tone Row
 
 private struct ToneRow: View {
-    let tone: ToneConfig
+    @Bindable var tone: ToneConfig
     let onEdit: () -> Void
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         HStack(spacing: 12) {
-            // Tappable label area opens edit sheet
             Button(action: onEdit) {
                 HStack(spacing: 12) {
                     Text(tone.emoji).font(.title2)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(tone.name)
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color(.label))
                         Text(tone.instruction)
                             .font(.caption)
@@ -106,8 +106,9 @@ private struct ToneRow: View {
             }
             .buttonStyle(.plain)
             Spacer()
-            Toggle("", isOn: Binding(get: { tone.isEnabled }, set: { tone.isEnabled = $0 }))
+            Toggle("", isOn: $tone.isEnabled)
                 .labelsHidden()
+                .onChange(of: tone.isEnabled) { _, _ in try? modelContext.save() }
         }
     }
 }
@@ -120,9 +121,17 @@ struct ToneFormView: View {
     let onSave: (String, String, String) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var name: String        = ""
-    @State private var instruction: String = ""
-    @State private var emoji: String       = ""
+    @State private var name: String
+    @State private var instruction: String
+    @State private var emoji: String
+
+    init(tone: ToneConfig?, onSave: @escaping (String, String, String) -> Void) {
+        self.tone = tone
+        self.onSave = onSave
+        _name        = State(initialValue: tone?.name ?? "")
+        _instruction = State(initialValue: tone?.instruction ?? "")
+        _emoji       = State(initialValue: tone?.emoji ?? "")
+    }
 
     var body: some View {
         NavigationStack {
@@ -164,13 +173,6 @@ struct ToneFormView: View {
                     .fontWeight(.semibold)
                     .disabled(name.isEmpty || instruction.isEmpty || emoji.isEmpty)
                 }
-            }
-        }
-        .onAppear {
-            if let t = tone {
-                name        = t.name
-                instruction = t.instruction
-                emoji       = t.emoji
             }
         }
     }

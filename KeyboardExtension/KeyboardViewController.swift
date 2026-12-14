@@ -150,7 +150,7 @@ private final class ResponseButton: UIButton {
         configure(text: text)
     }
 
-    required init?(coder: NSCoder) { fatalError() }
+    required init?(coder: NSCoder) { nil }
 
     private func configure(text: String) {
         var config = UIButton.Configuration.filled()

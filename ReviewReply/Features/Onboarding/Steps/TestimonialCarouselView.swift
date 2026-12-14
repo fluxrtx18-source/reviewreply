@@ -18,7 +18,18 @@ struct TestimonialCarouselView: View {
                     .animation(.easeInOut(duration: 0.4), value: opacity)
             }
         }
-        .onAppear { startCycle() }
+        .task {
+            // .task ties this loop to the view's lifecycle — auto-cancelled on disappear.
+            opacity = 1
+            guard testimonials.count > 1 else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(3.5))
+                withAnimation { opacity = 0 }
+                try? await Task.sleep(for: .milliseconds(400))
+                currentIndex = (currentIndex + 1) % testimonials.count
+                withAnimation { opacity = 1 }
+            }
+        }
     }
 
     // MARK: - Card
@@ -79,24 +90,6 @@ struct TestimonialCarouselView: View {
         .padding(.horizontal, 24)
     }
 
-    // MARK: - Auto-Rotate
-
-    private func startCycle() {
-        opacity = 1
-        guard testimonials.count > 1 else { return }
-
-        Task {
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(3.5))
-                // Fade out
-                withAnimation { opacity = 0 }
-                try? await Task.sleep(for: .milliseconds(400))
-                // Advance and fade in
-                currentIndex = (currentIndex + 1) % testimonials.count
-                withAnimation { opacity = 1 }
-            }
-        }
-    }
 }
 
 #Preview {

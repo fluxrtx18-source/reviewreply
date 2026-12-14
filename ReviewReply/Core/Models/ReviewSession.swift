@@ -5,7 +5,7 @@ import SwiftData
 
 @Model
 final class ReviewSession {
-    var id: UUID
+    @Attribute(.unique) var id: UUID
     var platformRaw: String
     var customPlatformName: String?
     var reviewText: String
@@ -46,7 +46,7 @@ final class ReviewSession {
 
 @Model
 final class SavedResponse {
-    var id: UUID
+    @Attribute(.unique) var id: UUID
     var tone: String
     var toneEmoji: String
     var responseText: String
@@ -54,7 +54,7 @@ final class SavedResponse {
     var isFavorited: Bool
     var copiedCount: Int
     var createdAt: Date
-    var session: ReviewSession?
+    @Relationship var session: ReviewSession?
 
     init(tone: String, toneEmoji: String, responseText: String, keyPoints: [String]) {
         self.id           = UUID()

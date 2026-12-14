@@ -47,14 +47,11 @@ struct OnboardingContainerView: View {
     // MARK: - Cinematic Navigation (fade-out → switch → fade-in)
 
     private func advance(to next: OnboardingStep) {
-        withAnimation(.easeOut(duration: 0.25)) {
-            contentOpacity = 0
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+        Task { @MainActor in
+            withAnimation(.easeOut(duration: 0.25)) { contentOpacity = 0 }
+            try? await Task.sleep(for: .milliseconds(250))
             step = next
-            withAnimation(.easeIn(duration: 0.3)) {
-                contentOpacity = 1
-            }
+            withAnimation(.easeIn(duration: 0.3)) { contentOpacity = 1 }
         }
     }
 

@@ -24,3 +24,6 @@ Pods/
 .claude/
 .tldr/
 .tldrignore
+
+# Local developer config — contains Team ID, never commit
+Config/Local.xcconfig

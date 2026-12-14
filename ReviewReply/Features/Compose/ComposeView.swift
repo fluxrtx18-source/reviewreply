@@ -7,6 +7,8 @@ struct ComposeView: View {
     @Environment(StoreService.self) private var store
 
     @State private var viewModel: ComposeViewModel?
+    /// Holds deep-link text that arrives before the view model is initialised.
+    @State private var pendingSharedText: String?
 
     var body: some View {
         NavigationStack {
@@ -28,12 +30,23 @@ struct ComposeView: View {
         }
         .onAppear {
             if viewModel == nil {
-                viewModel = ComposeViewModel(modelContext: modelContext)
+                let vm = ComposeViewModel(modelContext: modelContext)
+                // Apply any deep-link text that arrived before onAppear fired.
+                if let pending = pendingSharedText {
+                    vm.reviewText = pending
+                    pendingSharedText = nil
+                }
+                viewModel = vm
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .reviewReplyDidReceiveSharedText)) { note in
             guard let text = note.object as? String else { return }
-            viewModel?.reviewText = text
+            if let vm = viewModel {
+                vm.reviewText = text
+            } else {
+                // View model not ready yet — buffer the text for onAppear.
+                pendingSharedText = text
+            }
         }
         .sheet(isPresented: Binding(
             get: { viewModel?.showPaywall ?? false },

@@ -13,36 +13,32 @@ struct PaywallView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                Color(.systemBackground).ignoresSafeArea()
-
-                // Background glow
-                Circle()
-                    .fill(Theme.Colors.primary.opacity(0.07))
-                    .frame(width: 300, height: 300)
-                    .blur(radius: 100)
-                    .offset(x: -80, y: -200)
-
-                ScrollView {
-                    VStack(spacing: 28) {
-                        heroSection
-                        featuresSection
-                        productCards
-                        if let error = purchaseError {
-                            Text(error)
-                                .font(.footnote)
-                                .foregroundStyle(Theme.Colors.error)
-                        }
+            ScrollView {
+                VStack(spacing: 28) {
+                    heroSection
+                    featuresSection
+                    productCards
+                    if let error = purchaseError {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(Theme.Colors.error)
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 140)
                 }
-
-                // Sticky CTA
-                VStack {
-                    Spacer()
-                    stickyButtons
+                .padding(.horizontal, 24)
+            }
+            // .safeAreaInset properly insets scroll content AND indicators (#29)
+            .safeAreaInset(edge: .bottom, spacing: 0) { stickyButtons }
+            .background {
+                ZStack {
+                    Color(.systemBackground)
+                    // Background glow
+                    Circle()
+                        .fill(Theme.Colors.primary.opacity(0.07))
+                        .frame(width: 300, height: 300)
+                        .blur(radius: 100)
+                        .offset(x: -80, y: -200)
                 }
+                .ignoresSafeArea()
             }
             .toolbar {
                 if !isOnboarding {
@@ -58,7 +54,7 @@ struct PaywallView: View {
         }
         .task {
             if store.products.isEmpty {
-                await store.loadProducts()
+                await store.refreshState()
             }
             // Default to annual if available
             selectedProduct = store.annualProduct ?? store.monthlyProduct
@@ -123,15 +119,71 @@ struct PaywallView: View {
 
     private var productCards: some View {
         VStack(spacing: 12) {
-            ForEach(store.products) { product in
-                ProductCard(
-                    product: product,
-                    isSelected: selectedProduct?.id == product.id,
-                    savingsLabel: product.id == StoreProducts.annual ? store.annualSavingsLabel : nil
-                ) {
-                    withAnimation(.spring(response: 0.25)) { selectedProduct = product }
+            if !store.products.isEmpty {
+                // ── Loaded ────────────────────────────────────────────────
+                ForEach(store.products) { product in
+                    ProductCard(
+                        product: product,
+                        isSelected: selectedProduct?.id == product.id,
+                        savingsLabel: product.id == StoreProducts.annual ? store.annualSavingsLabel : nil,
+                        trialLabel: introductoryOfferLabel(for: product)
+                    ) {
+                        withAnimation(.spring(response: 0.25)) { selectedProduct = product }
+                    }
                 }
+            } else if store.isLoadingProducts {
+                // ── Loading ───────────────────────────────────────────────
+                // isLoadingProducts is true from StoreService.init() through the
+                // first loadProducts() completion, so the spinner shows immediately
+                // on first presentation — no local "did load" flag needed.
+                VStack(spacing: 12) {
+                    ProgressView()
+                        .scaleEffect(1.2)
+                    Text("Loading plans…")
+                        .font(.footnote)
+                        .foregroundStyle(Color(.secondaryLabel))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 32)
+            } else {
+                // ── Failed / sandbox not configured ───────────────────────
+                VStack(spacing: 12) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.system(size: 28))
+                        .foregroundStyle(Color(.secondaryLabel))
+                    Text("Plans couldn't load.")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Color(.label))
+                    Text("Check your internet connection or try again.")
+                        .font(.caption)
+                        .foregroundStyle(Color(.secondaryLabel))
+                        .multilineTextAlignment(.center)
+                    Button {
+                        Task { await store.refreshState() }
+                    } label: {
+                        Text("Retry")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.Colors.primary)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 32)
             }
+        }
+    }
+
+    /// Returns a localised trial badge string like "7-day free trial" if the product
+    /// has a free introductory offer, otherwise nil.
+    private func introductoryOfferLabel(for product: Product) -> String? {
+        guard let offer = product.subscription?.introductoryOffer,
+              offer.paymentMode == .freeTrial else { return nil }
+        let p = offer.period
+        switch p.unit {
+        case .day:   return "\(p.value)-day free trial"
+        case .week:  return "\(p.value)-week free trial"
+        case .month: return "\(p.value)-month free trial"
+        case .year:  return "\(p.value)-year free trial"
+        @unknown default: return "Free trial"
         }
     }
 
@@ -149,7 +201,7 @@ struct PaywallView: View {
                     Text(store.isLoading ? "Processing…" : "Subscribe Now")
                 }
             }
-            .buttonStyle(PrimaryButtonStyle(isLoading: store.isLoading))
+            .buttonStyle(PrimaryButtonStyle(isLoading: store.isLoading || selectedProduct == nil))
             .disabled(selectedProduct == nil || store.isLoading)
 
             if isOnboarding {
@@ -167,7 +219,11 @@ struct PaywallView: View {
                     Task {
                         do {
                             try await store.restorePurchases()
-                            if store.isPremium { onDismiss() }
+                            if store.isPremium {
+                                onDismiss()
+                            } else {
+                                purchaseError = "No active subscription found."
+                            }
                         } catch {
                             purchaseError = "Restore failed. Please try again."
                         }
@@ -216,6 +272,7 @@ private struct ProductCard: View {
     let product: Product
     let isSelected: Bool
     let savingsLabel: String?
+    let trialLabel: String?
     let action: () -> Void
 
     var body: some View {
@@ -246,6 +303,14 @@ private struct ProductCard: View {
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 2)
                                 .background(Capsule().fill(Theme.Colors.success))
+                        }
+                        if let trial = trialLabel {
+                            Text(trial)
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(Theme.Colors.primary)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2)
+                                .background(Capsule().fill(Theme.Colors.primary.opacity(0.1)))
                         }
                     }
                     Text(product.description)

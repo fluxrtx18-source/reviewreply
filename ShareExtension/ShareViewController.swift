@@ -1,6 +1,7 @@
 import UIKit
 import SwiftUI
 import Social
+import StoreKit
 import FoundationModels
 
 // MARK: - Share Extension Entry Point
@@ -27,12 +28,21 @@ final class ShareViewController: UIViewController {
         for item in extensionItems {
             for provider in (item.attachments ?? []) {
                 if provider.hasItemConformingToTypeIdentifier("public.plain-text") {
-                    let data = try? await provider.loadItem(forTypeIdentifier: "public.plain-text")
-                    return data as? String
+                    do {
+                        let data = try await provider.loadItem(forTypeIdentifier: "public.plain-text")
+                        if let text = data as? String, !text.isEmpty { return text }
+                    } catch {
+                        // Item unavailable — try next provider
+                        continue
+                    }
                 }
                 if provider.hasItemConformingToTypeIdentifier("public.url") {
-                    let data = try? await provider.loadItem(forTypeIdentifier: "public.url")
-                    return (data as? URL)?.absoluteString
+                    do {
+                        let data = try await provider.loadItem(forTypeIdentifier: "public.url")
+                        if let url = data as? URL { return url.absoluteString }
+                    } catch {
+                        continue
+                    }
                 }
             }
             if let text = item.attributedContentText?.string, !text.isEmpty {
@@ -186,11 +196,15 @@ private struct ShareComposeView: View {
         }
     }
 
-    // MARK: - Quota Check (mirrors UsageLimiter using shared group defaults)
+    // MARK: - Quota Check
 
-    private var isPremium: Bool {
-        let defaults = UserDefaults(suiteName: "group.com.reviewreply.shared")
-        return defaults?.bool(forKey: "com.reviewreply.isPremium") ?? false
+    /// Verifies premium status directly via StoreKit 2 — never trusts the cached
+    /// UserDefaults bool, which is file-editable and not re-verified by extensions.
+    private func checkIsPremium() async -> Bool {
+        for await result in Transaction.currentEntitlements {
+            if case .verified = result { return true }
+        }
+        return false
     }
 
     private var canUseForFree: Bool {
@@ -204,7 +218,10 @@ private struct ShareComposeView: View {
         defaults?.set(Date(), forKey: "com.reviewreply.lastFreeReplyDate")
     }
 
+    @MainActor
     private func generateReply() async {
+        let isPremium = await checkIsPremium()
+
         guard isPremium || canUseForFree else {
             errorMessage = "Free reply used for today. Open ReviewReply to upgrade or wait until tomorrow."
             return

@@ -16,9 +16,7 @@ struct ResponsesView: View {
                 ReviewSummaryHeader(viewModel: viewModel)
 
                 // ── Response Cards ────────────────────────────────────────
-                ForEach(Array(viewModel.generatedResponses.enumerated()), id: \.offset) { _, response in
-                    // Wrap in a preview card since these are transient AIReviewResponse,
-                    // not yet-persisted SavedResponse objects at this stage.
+                ForEach(viewModel.generatedResponses, id: \.tone) { response in
                     TransientResponseCard(response: response)
                 }
 

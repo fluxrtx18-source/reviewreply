@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Observation
+import OSLog
 
 @MainActor
 @Observable
@@ -26,6 +27,7 @@ final class ComposeViewModel {
     private let modelContext: ModelContext
     private(set) var activeTones: [ToneConfig] = []
     private var currentSession: ReviewSession?
+    private let logger = Logger(subsystem: "com.reviewreply", category: "Persistence")
 
     init(modelContext: ModelContext) {
         self.modelContext = modelContext
@@ -46,6 +48,14 @@ final class ComposeViewModel {
     // MARK: - Generate
 
     func generate(store: StoreService) async {
+        // Claim the lock before any async suspension — prevents double-tap bypass.
+        guard !isGenerating else { return }
+        isGenerating = true
+        defer { isGenerating = false }
+
+        // Refresh tone cache in case seeding completed after this view model was initialised.
+        if activeTones.isEmpty { loadTones() }
+
         let trimmed = reviewText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
@@ -55,11 +65,9 @@ final class ComposeViewModel {
             return
         }
 
-        // Record usage BEFORE async work to prevent double-tap bypass
         let shouldTrackUsage = !store.isPremium
         if shouldTrackUsage { UsageLimiter.recordUsage() }
 
-        isGenerating = true
         errorMessage = nil
 
         do {
@@ -85,13 +93,32 @@ final class ComposeViewModel {
                 saveResponses(to: session)
                 navigateToResponses = true
             }
-        } catch {
-            // Undo usage on failure so user isn't penalised for errors
+        } catch let error as AIServiceError {
             if shouldTrackUsage { UsageLimiter.undoUsage() }
-            errorMessage = "Couldn't generate responses. Please check your connection and try again."
-        }
+            errorMessage = error.errorDescription
+        } catch is CancellationError {
+            // Task cancelled (user navigated away) — no visible error needed.
+            if shouldTrackUsage { UsageLimiter.undoUsage() }
+        } catch {
+            if shouldTrackUsage { UsageLimiter.undoUsage() }
+            let nsError = error as NSError
+            // Log the full chain so it's always visible in Console.app.
+            logger.error("Generate failed — domain: \(nsError.domain) code: \(nsError.code) — \(nsError.localizedDescription)")
 
-        isGenerating = false
+            // Walk the NSError underlying-error chain: the safety-model error is often
+            // wrapped one level deep inside a higher-level FoundationModels NSError.
+            if (nsError as NSError).containsError(inDomain: "com.apple.SensitiveContentAnalysisML") {
+                errorMessage = "The AI safety model is not yet ready. Ensure Apple Intelligence has fully downloaded in Settings → Apple Intelligence & Siri."
+            } else {
+                // In DEBUG expose the real error so it's visible on-device without Console.
+                #if DEBUG
+                errorMessage = "[\(nsError.domain) \(nsError.code)] \(nsError.localizedDescription)"
+                #else
+                errorMessage = "Couldn't generate responses. Please try again."
+                #endif
+            }
+        }
+        // defer { isGenerating = false } handles all exit paths above.
     }
 
     // MARK: - Session Persistence
@@ -120,7 +147,11 @@ final class ComposeViewModel {
             )
             session.responses.append(saved)
         }
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            logger.error("Failed to save responses: \(error)")
+        }
     }
 
     // MARK: - Helpers
@@ -143,11 +174,24 @@ final class ComposeViewModel {
     }
 
     var canGenerate: Bool {
-        !reviewText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isGenerating
+        reviewText.contains(where: { !$0.isWhitespace }) && !isGenerating
     }
 
     /// Whether to show the usage limit banner (checked via view model, not in view body).
     func shouldShowUsageBanner(isPremium: Bool) -> Bool {
         !isPremium && !UsageLimiter.canUseForFree
+    }
+}
+
+// MARK: - NSError chain helper
+
+private extension NSError {
+    /// Returns true if this error, or any error reachable via NSUnderlyingErrorKey,
+    /// has the given domain. Needed because FoundationModels wraps lower-level
+    /// errors (e.g. SensitiveContentAnalysisML) inside higher-level NSErrors.
+    func containsError(inDomain domain: String) -> Bool {
+        if self.domain == domain { return true }
+        return (userInfo[NSUnderlyingErrorKey] as? NSError)?
+            .containsError(inDomain: domain) ?? false
     }
 }

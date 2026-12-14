@@ -1,60 +1,88 @@
 import SwiftUI
 import SwiftData
+import OSLog
 
 struct HistoryView: View {
-
-    @Environment(\.modelContext) private var modelContext
-
-    @Query(sort: \ReviewSession.createdAt, order: .reverse)
-    private var sessions: [ReviewSession]
 
     @State private var searchText = ""
     @State private var expandedSession: UUID?
 
-    private var filtered: [ReviewSession] {
-        guard !searchText.isEmpty else { return sessions }
-        return sessions.filter {
-            $0.reviewText.localizedCaseInsensitiveContains(searchText) ||
-            $0.displayPlatform.localizedCaseInsensitiveContains(searchText)
+    var body: some View {
+        NavigationStack {
+            // Child view owns @Query so its predicate is rebuilt whenever
+            // searchText changes — filter is pushed into SQLite, not Swift (#15).
+            SessionListView(searchText: searchText, expandedSession: $expandedSession)
+                .navigationTitle("History")
+                .navigationBarTitleDisplayMode(.large)
+        }
+        .searchable(text: $searchText, prompt: "Search reviews…")
+    }
+}
+
+// MARK: - Session List (SQLite-pushed predicate via dynamic @Query)
+
+private struct SessionListView: View {
+
+    let searchText: String
+    @Binding var expandedSession: UUID?
+    @Environment(\.modelContext) private var modelContext
+
+    @Query private var sessions: [ReviewSession]
+
+    init(searchText: String, expandedSession: Binding<UUID?>) {
+        self.searchText = searchText
+        self._expandedSession = expandedSession
+        if searchText.isEmpty {
+            _sessions = Query(sort: \ReviewSession.createdAt, order: .reverse)
+        } else {
+            _sessions = Query(
+                filter: #Predicate<ReviewSession> { session in
+                    session.reviewText.localizedStandardContains(searchText) ||
+                    session.platformRaw.localizedStandardContains(searchText)
+                },
+                sort: \ReviewSession.createdAt,
+                order: .reverse
+            )
         }
     }
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if sessions.isEmpty {
-                    HistoryEmptyState()
-                } else {
-                    List {
-                        ForEach(filtered) { session in
-                            HistorySessionRow(
-                                session: session,
-                                isExpanded: expandedSession == session.id
-                            ) {
-                                withAnimation(.spring(response: 0.35)) {
-                                    expandedSession = expandedSession == session.id ? nil : session.id
-                                }
-                            }
-                            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                            .listRowBackground(Color.clear)
-                            .listRowSeparator(.hidden)
-                        }
-                        .onDelete(perform: deleteSessions)
-                    }
-                    .listStyle(.plain)
-                    .searchable(text: $searchText, prompt: "Search reviews…")
-                }
+        if sessions.isEmpty {
+            if searchText.isEmpty {
+                HistoryEmptyState()
+            } else {
+                ContentUnavailableView.search(text: searchText)
             }
-            .navigationTitle("History")
-            .navigationBarTitleDisplayMode(.large)
+        } else {
+            List {
+                ForEach(sessions) { session in
+                    HistorySessionRow(
+                        session: session,
+                        isExpanded: expandedSession == session.id
+                    ) {
+                        withAnimation(.spring(response: 0.35)) {
+                            expandedSession = expandedSession == session.id ? nil : session.id
+                        }
+                    }
+                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
+                .onDelete(perform: deleteSessions)
+            }
+            .listStyle(.plain)
         }
     }
 
+    private static let logger = Logger(subsystem: "com.reviewreply", category: "Persistence")
+
     private func deleteSessions(at offsets: IndexSet) {
-        for i in offsets {
-            modelContext.delete(filtered[i])
+        for i in offsets { modelContext.delete(sessions[i]) }
+        do {
+            try modelContext.save()
+        } catch {
+            Self.logger.error("Failed to delete sessions: \(error)")
         }
-        try? modelContext.save()
     }
 }
 
@@ -65,6 +93,10 @@ private struct HistorySessionRow: View {
     let session: ReviewSession
     let isExpanded: Bool
     let onToggle: () -> Void
+
+    private var sortedResponses: [SavedResponse] {
+        session.responses.sorted { $0.createdAt < $1.createdAt }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -119,7 +151,7 @@ private struct HistorySessionRow: View {
                 Divider().padding(.horizontal, 14)
 
                 VStack(spacing: 12) {
-                    ForEach(session.responses.sorted { $0.createdAt < $1.createdAt }) { saved in
+                    ForEach(sortedResponses) { saved in
                         ResponseCard(response: saved)
                     }
                 }
