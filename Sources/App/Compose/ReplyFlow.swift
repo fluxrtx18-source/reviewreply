@@ -1,0 +1,118 @@
+import Foundation
+import Observation
+import SwiftData
+
+/// Generation flow shared by Compose and Regenerate: checks, generate, persist, free-reply accounting.
+@MainActor @Observable
+final class ReplyFlow {
+    enum Phase: Equatable {
+        case idle
+        case generating(Int)
+        case failed(ReplyError)
+        case limitReached
+    }
+
+    struct ToneFailure: Identifiable {
+        var tone: ToneSnapshot
+        var error: ReplyError
+        var id: UUID { tone.id }
+    }
+
+    struct Output {
+        var session: ReviewSession
+        var failures: [ToneFailure]
+    }
+
+    private(set) var phase: Phase = .idle
+    private let generator: any ReplyGenerating
+    private let limiter: UsageLimiter
+    private let gate: GenerationGate
+    private let resolveLanguage: (String) -> ReplyLanguage?
+
+    var isGenerating: Bool { if case .generating = phase { true } else { false } }
+
+    init(generator: any ReplyGenerating, defaults: UserDefaults, gate: GenerationGate = GenerationGate(),
+         resolveLanguage: @escaping (String) -> ReplyLanguage? = { LanguageSelection.resolve(reviewText: $0) }) {
+        self.generator = generator
+        self.limiter = UsageLimiter(defaults: defaults)
+        self.gate = gate
+        self.resolveLanguage = resolveLanguage
+    }
+
+    /// Returns nil when nothing was saved; `phase` then says why. With `replacing`, the old responses are
+    /// deleted in the same save as the new ones (amendment 7), so a failure keeps them. Favorites are never deleted.
+    func generate(reviewText: String, platform: ReviewPlatform, customPlatformName: String?, starRating: Int?,
+                  tones: [ToneSnapshot], isPro: Bool, context: ModelContext,
+                  replacing existing: ReviewSession? = nil) async -> Output? {
+        guard !isGenerating, gate.enter() else { return nil }
+        defer { gate.leave() }
+        let text = reviewText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        // Limits are enforced here, not only in the UI, so Retry and Regenerate cannot send over-limit input.
+        guard text.count <= PromptBuilder.reviewTextLimit else { phase = .failed(.contextTooLong); return nil }
+        guard tones.count <= ToneValidation.maxEnabledTones else { phase = .failed(.tooManyTones); return nil }
+        let availability = generator.availability()
+        guard availability.isAvailable else { phase = .failed(.unavailable(availability)); return nil }
+        guard !tones.isEmpty else { phase = .failed(.noTones); return nil }
+        guard limiter.canGenerate(isPro: isPro) else { phase = .limitReached; return nil }
+        guard let language = resolveLanguage(text) else { phase = .failed(.unsupportedLanguage); return nil }
+
+        let existingID = existing?.id
+        phase = .generating(tones.count)
+        let request = ReplyRequest(reviewText: text, platform: platform, customPlatformName: customPlatformName,
+                                   starRating: starRating, tones: tones, language: language)
+        let replies: [GeneratedReply]
+        do { replies = try await generator.generate(request) }
+        catch { phase = .failed(error as? ReplyError ?? .invalidOutput); return nil }
+
+        var good: [(tone: ToneSnapshot, text: String, keyPoints: [String])] = []
+        var failures: [ToneFailure] = []
+        for r in replies {
+            switch r.outcome {
+            case .success(let t, let k): good.append((r.tone, t, k))
+            case .failure(let e): failures.append(ToneFailure(tone: r.tone, error: e))
+            }
+        }
+        guard !good.isEmpty else { phase = .failed(failures.first?.error ?? .invalidOutput); return nil }
+
+        let session: ReviewSession
+        if let existingID {
+            // The session may have been deleted (History swipe) while the model was working: refetch, never touch a stale model.
+            let live = try? context.fetch(FetchDescriptor<ReviewSession>(predicate: #Predicate { $0.id == existingID })).first
+            guard let live, !live.isDeleted else { phase = .idle; return nil }
+            session = live
+            // Only tones that got a new reply are replaced; favorites and tones that failed this time stay.
+            let renewed = Set(good.map(\.tone.id))
+            for old in live.responses where !old.isFavorite && old.toneID.map(renewed.contains) == true { context.delete(old) }
+            session.languageCode = language.code
+        } else {
+            session = ReviewSession(platform: platform, customPlatformName: customPlatformName, reviewText: text,
+                                    starRating: starRating, languageCode: language.code)
+            context.insert(session)
+        }
+        let base = Date.now
+        for (i, g) in good.enumerated() {
+            // Offset keeps the tone order when responses are sorted by createdAt.
+            let response = SavedResponse(toneID: g.tone.id, toneName: g.tone.name, toneEmoji: g.tone.emoji,
+                                         responseText: g.text, keyPoints: g.keyPoints,
+                                         createdAt: base.addingTimeInterval(Double(i) * 0.001))
+            context.insert(response)
+            response.session = session
+        }
+        do { try context.save() }
+        catch { context.rollback(); phase = .failed(.saveFailed); return nil }
+
+        if !isPro { limiter.recordSuccess() }
+        phase = .idle
+        return Output(session: session, failures: failures)
+    }
+}
+
+/// Navigation value for the Responses screen. Identity is the session; failures are transient display state.
+struct ResponsesRoute: Hashable {
+    let session: ReviewSession
+    var failures: [ReplyFlow.ToneFailure] = []
+
+    static func == (a: Self, b: Self) -> Bool { a.session.id == b.session.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(session.id) }
+}
