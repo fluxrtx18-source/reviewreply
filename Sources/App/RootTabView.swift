@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct RootTabView: View {
     let env: AppEnvironment
@@ -15,14 +16,31 @@ struct RootTabView: View {
 
     var body: some View {
         TabView(selection: $selection) {
-            Tab("Compose", systemImage: "square.and.pencil", value: Screen.compose) {
+            Tab(value: Screen.compose) {
                 ComposeView(env: env, draft: $draft) { selection = .settings }
-            }
-            Tab("History", systemImage: "clock", value: Screen.history) { HistoryView(env: env) }
-            Tab("Settings", systemImage: "gearshape", value: Screen.settings) { SettingsView(env: env) }
+            } label: { tabLabel("Compose", "square.and.pencil") }
+            Tab(value: Screen.history) { HistoryView(env: env, onWriteReply: { selection = .compose }) } label: { tabLabel("History", "clock") }
+            Tab(value: Screen.settings) { SettingsView(env: env) } label: { tabLabel("Settings", "gearshape") }
         }
-        .tint(Theme.accent)
+        .tint(Theme.tabTint)
         .onChange(of: scenePhase, initial: true) { _, p in if p == .active { importInbox() } }
+    }
+
+    /// Outline symbols: the tab bar swaps symbol images for filled variants, a bitmap it leaves alone.
+    private func tabLabel(_ title: LocalizedStringKey, _ symbol: String) -> some View {
+        Label {
+            Text(title)
+        } icon: {
+            Image(uiImage: Self.outline(symbol))
+        }
+    }
+
+    private static func outline(_ name: String) -> UIImage {
+        let config = UIImage.SymbolConfiguration(pointSize: 22, weight: .regular)
+        guard let symbol = UIImage(systemName: name, withConfiguration: config)?
+            .withTintColor(.black, renderingMode: .alwaysOriginal) else { return UIImage() }
+        return UIGraphicsImageRenderer(size: symbol.size).image { _ in symbol.draw(at: .zero) }
+            .withRenderingMode(.alwaysTemplate)
     }
 
     /// Imports finished share results; the first K6 draft opens pre-filled in Compose.

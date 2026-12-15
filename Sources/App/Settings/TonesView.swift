@@ -21,7 +21,7 @@ struct TonesView: View {
                     Button { editing = tone } label: {
                         HStack {
                             Text(tone.emoji)
-                            Text(tone.name).foregroundStyle(Theme.text)
+                            Text(tone.name).font(Theme.headline()).foregroundStyle(Theme.text)
                             Spacer(minLength: 0)
                         }
                         .frame(minHeight: Theme.minTapHeight)
@@ -47,6 +47,7 @@ struct TonesView: View {
             if tones.isEmpty { Text("No tones yet. Add one to write replies.").foregroundStyle(Theme.secondaryText) }
         }
         .scrollContentBackground(.hidden)
+        .readableContentWidth()
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Tones")
         .toolbar {

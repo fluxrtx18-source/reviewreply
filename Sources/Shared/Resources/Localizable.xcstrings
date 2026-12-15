@@ -78,6 +78,112 @@
     "%@ · %@" : {
       "shouldTranslate" : false
     },
+    "%@ · %lld stars" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld stars"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld star"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrellas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrella"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld Sterne"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld Stern"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld étoiles"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld étoile"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrelas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrela"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld yıldız"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%@: %@" : {
       "shouldTranslate" : false
     },
@@ -324,6 +430,12 @@
                   "state" : "translated",
                   "value" : "%lld yıldız"
                 }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld yıldız"
+                }
               }
             }
           }
@@ -432,6 +544,40 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "1 generation a day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 generación al día"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Generierung pro Tag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 génération par jour"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 geração por dia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günde 1 üretim"
           }
         }
       }
@@ -643,6 +789,40 @@
     "Apple Intelligence" : {
       "shouldTranslate" : false
     },
+    "Apple Intelligence & Siri" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence y Siri"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence & Siri"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence et Siri"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence e Siri"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ve Siri"
+          }
+        }
+      }
+    },
     "Apple Intelligence declined to write a reply to this review. Try editing the review text." : {
       "localizations" : {
         "es" : {
@@ -775,6 +955,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence şu anda kullanılamıyor."
+          }
+        }
+      }
+    },
+    "Apple Intelligence is off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está desactivado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ist ausgeschaltet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence est désactivé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence está desativado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence kapalı"
           }
         }
       }
@@ -1017,6 +1231,40 @@
         }
       }
     },
+    "Clear" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temizle"
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "es" : {
@@ -1183,6 +1431,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopyala"
+          }
+        }
+      }
+    },
+    "Customer review" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reseña del cliente"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kundenbewertung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avis du client"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaliação do cliente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müşteri yorumu"
           }
         }
       }
@@ -1493,104 +1775,138 @@
         }
       }
     },
-    "Free: 1 reply left today" : {
+    "Free" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis: te queda 1 respuesta hoy"
+            "value" : "Gratis"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos: heute noch 1 Antwort"
+            "value" : "Kostenlos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit : 1 réponse restante aujourd’hui"
+            "value" : "Gratuit"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis: resta 1 resposta hoje"
+            "value" : "Grátis"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz: bugün 1 yanıt hakkınız var"
+            "value" : "Ücretsiz"
           }
         }
       }
     },
-    "Free: 1 reply per day" : {
+    "Free: 1 generation left today" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis: 1 respuesta al día"
+            "value" : "Gratis: te queda 1 generación hoy"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos: 1 Antwort pro Tag"
+            "value" : "Kostenlos: heute noch 1 Generierung"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit : 1 réponse par jour"
+            "value" : "Gratuit : 1 génération restante aujourd’hui"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis: 1 resposta por dia"
+            "value" : "Grátis: resta 1 geração hoje"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz: günde 1 yanıt"
+            "value" : "Ücretsiz: bugün 1 hakkınız var"
           }
         }
       }
     },
-    "Free: today's reply is used" : {
+    "Free: 1 generation per day, up to %lld replies" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis: la respuesta de hoy ya se usó"
+            "value" : "Gratis: 1 generación al día, hasta %lld respuestas"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos: die heutige Antwort ist verbraucht"
+            "value" : "Kostenlos: 1 Generierung pro Tag, bis zu %lld Antworten"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit : la réponse du jour est utilisée"
+            "value" : "Gratuit : 1 génération par jour, jusqu’à %lld réponses"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis: a resposta de hoje já foi usada"
+            "value" : "Grátis: 1 geração por dia, até %lld respostas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz: bugünkü yanıt kullanıldı"
+            "value" : "Ücretsiz: günde 1 kullanım, her seferde en fazla %lld yanıt"
+          }
+        }
+      }
+    },
+    "Free: today's generation is used" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis: la generación de hoy ya se usó"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kostenlos: die heutige Generierung ist verbraucht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratuit : la génération du jour est utilisée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grátis: a geração de hoje já foi usada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz: bugünkü hakkınız kullanıldı"
           }
         }
       }
@@ -2139,6 +2455,40 @@
         }
       }
     },
+    "Open Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Ajustes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne die Einstellungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Réglages"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra Ajustes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar'ı açın"
+          }
+        }
+      }
+    },
     "Other" : {
       "localizations" : {
         "es" : {
@@ -2173,6 +2523,40 @@
         }
       }
     },
+    "Paste" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coller"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapıştır"
+          }
+        }
+      }
+    },
     "Paste a customer review and ReviewReply writes a reply in each of your tones. Everything is generated on your device with Apple Intelligence. Your reviews are never sent to a server." : {
       "localizations" : {
         "es" : {
@@ -2203,6 +2587,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir müşteri yorumunu yapıştırın; ReviewReply her tonunuzda bir yanıt yazsın. Her şey cihazınızda Apple Intelligence ile üretilir. Yorumlarınız hiçbir zaman bir sunucuya gönderilmez."
+          }
+        }
+      }
+    },
+    "Paste a review to start" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega una reseña para empezar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge zum Starten eine Bewertung ein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collez un avis pour commencer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cole uma avaliação para começar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlamak için bir yorum yapıştırın"
+          }
+        }
+      }
+    },
+    "Paste it in. Get one reply for each of your tones." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega la reseña y obtén una respuesta para cada uno de tus tonos."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge sie ein und erhalte für jeden deiner Töne eine Antwort."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collez-le et obtenez une réponse pour chacun de vos tons."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cole a avaliação e receba uma resposta para cada um dos seus tons."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapıştırın. Her tonunuz için bir yanıt alın."
           }
         }
       }
@@ -2513,6 +2965,40 @@
         }
       }
     },
+    "Privacy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizlilik"
+          }
+        }
+      }
+    },
     "Privacy Policy" : {
       "localizations" : {
         "es" : {
@@ -2543,6 +3029,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gizlilik Politikası"
+          }
+        }
+      }
+    },
+    "Pro" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
           }
         }
       }
@@ -2785,6 +3305,40 @@
         }
       }
     },
+    "Replies are written on this device with Apple Intelligence. To turn it on:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las respuestas se escriben en este dispositivo con Apple Intelligence. Para activarlo:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworten werden mit Apple Intelligence auf diesem Gerät geschrieben. So schaltest du es ein:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les réponses sont rédigées sur cet appareil avec Apple Intelligence. Pour l'activer :"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As respostas são escritas neste dispositivo com o Apple Intelligence. Para ativá-lo:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıtlar bu cihazda Apple Intelligence ile yazılır. Açmak için:"
+          }
+        }
+      }
+    },
     "Replies to your reviews, written on your device." : {
       "localizations" : {
         "es" : {
@@ -2951,6 +3505,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sakin ve profesyonel yanıt verin. Belirli şikayeti olgularla ele alın, savunmacı olmaktan kaçının ve net bir sonraki adım sunun."
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri yükle"
           }
         }
       }
@@ -3161,6 +3749,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sonrası için kaydet"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ara"
           }
         }
       }
@@ -3437,6 +4059,40 @@
         }
       }
     },
+    "Start Free" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar gratis"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kostenlos starten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer gratuitement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começar grátis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz Başla"
+          }
+        }
+      }
+    },
     "Start Free Trial" : {
       "localizations" : {
         "es" : {
@@ -3467,40 +4123,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ücretsiz Denemeyi Başlat"
-          }
-        }
-      }
-    },
-    "Start Free — 1 Reply/Day" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar gratis: 1 respuesta al día"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kostenlos starten – 1 Antwort/Tag"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer gratuitement – 1 réponse/jour"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Começar grátis: 1 resposta/dia"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz Başla — Günde 1 Yanıt"
           }
         }
       }
@@ -3603,6 +4225,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir yanıtı burada tutmak için kalbe dokunun."
+          }
+        }
+      }
+    },
+    "Terms" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedingungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koşullar"
           }
         }
       }
@@ -3777,36 +4433,36 @@
         }
       }
     },
-    "The free plan includes 1 reply per day." : {
+    "The free plan includes 1 generation per day, up to %lld replies." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El plan gratuito incluye 1 respuesta al día."
+            "value" : "El plan gratuito incluye 1 generación al día, hasta %lld respuestas."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der kostenlose Tarif umfasst 1 Antwort pro Tag."
+            "value" : "Der kostenlose Tarif umfasst 1 Generierung pro Tag mit bis zu %lld Antworten."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’offre gratuite inclut 1 réponse par jour."
+            "value" : "L’offre gratuite inclut 1 génération par jour, jusqu’à %lld réponses."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O plano gratuito inclui 1 resposta por dia."
+            "value" : "O plano gratuito inclui 1 geração por dia, com até %lld respostas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz plan günde 1 yanıt içerir."
+            "value" : "Ücretsiz planda günde 1 kullanım hakkı vardır; her seferde en fazla %lld yanıt."
           }
         }
       }
@@ -4049,70 +4705,70 @@
         }
       }
     },
-    "Today's free reply is used." : {
+    "Today's free generation is used." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La respuesta gratuita de hoy ya se usó."
+            "value" : "La generación gratuita de hoy ya se usó."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die kostenlose Antwort für heute ist verbraucht."
+            "value" : "Die kostenlose Generierung für heute ist verbraucht."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La réponse gratuite du jour est utilisée."
+            "value" : "La génération gratuite du jour est utilisée."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A resposta grátis de hoje já foi usada."
+            "value" : "A geração grátis de hoje já foi usada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bugünkü ücretsiz yanıt kullanıldı."
+            "value" : "Bugünkü ücretsiz hakkınız kullanıldı."
           }
         }
       }
     },
-    "Today's free reply is used. Your review is saved in ReviewReply." : {
+    "Today's free generation is used. Your review is saved in ReviewReply." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La respuesta gratuita de hoy ya se usó. Tu reseña está guardada en ReviewReply."
+            "value" : "La generación gratuita de hoy ya se usó. Tu reseña está guardada en ReviewReply."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die kostenlose Antwort für heute ist verbraucht. Deine Bewertung ist in ReviewReply gespeichert."
+            "value" : "Die kostenlose Generierung für heute ist verbraucht. Deine Bewertung ist in ReviewReply gespeichert."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La réponse gratuite du jour est utilisée. Votre avis est enregistré dans ReviewReply."
+            "value" : "La génération gratuite du jour est utilisée. Votre avis est enregistré dans ReviewReply."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A resposta grátis de hoje já foi usada. Sua avaliação foi salva no ReviewReply."
+            "value" : "A geração grátis de hoje já foi usada. Sua avaliação foi salva no ReviewReply."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bugünkü ücretsiz yanıt kullanıldı. Yorumunuz ReviewReply’da kayıtlı."
+            "value" : "Bugünkü ücretsiz hakkınız kullanıldı. Yorumunuz ReviewReply’da kayıtlı."
           }
         }
       }
@@ -4181,6 +4837,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Apple Intelligence"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte Apple Intelligence ein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez Apple Intelligence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative o Apple Intelligence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence'ı açın"
+          }
+        }
+      }
+    },
+    "Unlimited" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilimitado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbegrenzt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illimité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilimitado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sınırsız"
           }
         }
       }
@@ -4389,6 +5113,146 @@
         }
       }
     },
+    "Write %lld replies" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Write %lld replies"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Write %lld reply"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escribir %lld respuestas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escribir %lld respuesta"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antworten schreiben"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antwort schreiben"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rédiger %lld réponses"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rédiger %lld réponse"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrever %lld respostas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrever %lld resposta"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld yanıt yaz"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Write a reply" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir una respuesta"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort schreiben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire une réponse"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrever uma resposta"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt yaz"
+          }
+        }
+      }
+    },
     "Write a sincere, empathetic apology that acknowledges the customer's frustration, takes responsibility where appropriate, and offers a path forward." : {
       "localizations" : {
         "es" : {
@@ -4563,6 +5427,152 @@
         }
       }
     },
+    "Written on this iPhone with Apple Intelligence." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Written on this iPad with Apple Intelligence."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Written on this iPhone with Apple Intelligence."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrito en este iPad con Apple Intelligence."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrito en este iPhone con Apple Intelligence."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auf diesem iPad mit Apple Intelligence geschrieben."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auf diesem iPhone mit Apple Intelligence geschrieben."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rédigé sur cet iPad avec Apple Intelligence."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rédigé sur cet iPhone avec Apple Intelligence."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrito neste iPad com a Apple Intelligence."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrito neste iPhone com a Apple Intelligence."
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bu iPad'de Apple Intelligence ile yazıldı."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bu iPhone'da Apple Intelligence ile yazıldı."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Written with Apple Intelligence. Review before posting." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito con Apple Intelligence. Revísalo antes de publicar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Apple Intelligence geschrieben. Vor dem Veröffentlichen prüfen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rédigé avec Apple Intelligence. À relire avant de publier."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito com o Apple Intelligence. Revise antes de publicar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ile yazıldı. Yayınlamadan önce gözden geçirin."
+          }
+        }
+      }
+    },
     "You have ReviewReply Pro. Thank you." : {
       "localizations" : {
         "es" : {
@@ -4597,36 +5607,36 @@
         }
       }
     },
-    "Your free reply wasn't used." : {
+    "Your free generation wasn't used." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se ha usado tu respuesta gratuita."
+            "value" : "No se ha usado tu generación gratuita."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine kostenlose Antwort wurde nicht verbraucht."
+            "value" : "Deine kostenlose Generierung wurde nicht verbraucht."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta réponse gratuite n'a pas été utilisée."
+            "value" : "Ta génération gratuite n'a pas été utilisée."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua resposta grátis não foi usada."
+            "value" : "Sua geração grátis não foi usada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz cevap hakkın kullanılmadı."
+            "value" : "Ücretsiz hakkınız kullanılmadı."
           }
         }
       }

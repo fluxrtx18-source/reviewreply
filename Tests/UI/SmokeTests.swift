@@ -13,7 +13,7 @@ final class SmokeTests: XCTestCase {
         next.tap()
         XCTAssertTrue(next.waitForExistence(timeout: 5))
         next.tap()
-        let start = app.buttons["Start Free — 1 Reply/Day"]
+        let start = app.buttons["Start Free"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
 

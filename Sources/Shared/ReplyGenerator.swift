@@ -119,10 +119,33 @@ struct PreviewReplyGenerator: ReplyGenerating {
         let a = availability()
         guard a.isAvailable else { throw ReplyError.unavailable(a) }
         return request.tones.map {
-            GeneratedReply(tone: $0, outcome: .success(
+            let sets = [("40 minutes", Self.screenshotReplies), ("40 dakika", Self.turkishScreenshotReplies)]
+            if let set = sets.first(where: { request.reviewText.contains($0.0) })?.1, let sample = set[$0.id.uuidString.suffix(1)] {
+                return GeneratedReply(tone: $0, outcome: .success(text: sample.text, keyPoints: sample.points))
+            }
+            return GeneratedReply(tone: $0, outcome: .success(
                 text: "Thank you for your review. We take your feedback seriously and will use it to improve. (\($0.name))",
                 keyPoints: ["Acknowledges the feedback", "Offers a next step"]))
         }
     }
+
+    /// Replies for the App Store screenshot reviews (default tone ids end in 1, 2, 3). They only use facts stated in the review.
+    private static let screenshotReplies: [Substring: (text: String, points: [String])] = [
+        "1": ("Thank you for the kind words about the atmosphere and the pasta. We are sorry you had to wait 40 minutes for your table. That is a long time to wait, and we appreciate you telling us.",
+              ["Thanks them for the praise", "Apologizes for the 40-minute wait"]),
+        "2": ("Thank you for your review. We are glad you enjoyed the atmosphere and the pasta, and we are sorry about the 40-minute wait for your table. We appreciate your feedback.",
+              ["Thanks them for the praise", "Acknowledges the 40-minute wait"]),
+        "3": ("Thank you so much for such a thoughtful review! We are delighted you enjoyed the atmosphere and found the pasta excellent. We are sorry about the wait for your table, and we hope to welcome you again.",
+              ["Thanks them warmly", "Notes the wait for the table"])
+    ]
+
+    private static let turkishScreenshotReplies: [Substring: (text: String, points: [String])] = [
+        "1": ("Atmosferi ve makarnayı beğendiğinize sevindik, teşekkür ederiz. Masanız için 40 dakika beklemek zorunda kalmanıza üzüldük. Geri bildiriminiz için teşekkür ederiz.",
+              ["Övgü için teşekkür eder", "40 dakikalık bekleme için özür diler"]),
+        "2": ("Değerlendirmeniz için teşekkür ederiz. Atmosferi ve makarnayı beğenmenize sevindik. Masanız için 40 dakika beklemenize üzüldük. Geri bildiriminiz bizim için değerli.",
+              ["Övgü için teşekkür eder", "40 dakikalık beklemeyi kabul eder"]),
+        "3": ("Bu güzel yorum için çok teşekkür ederiz! Atmosferi ve makarnayı beğenmenize çok sevindik. Masanız için beklemenize üzüldük, sizi tekrar ağırlamayı umuyoruz.",
+              ["Sıcak bir teşekkür", "Masa beklemesini not eder"])
+    ]
 }
 #endif

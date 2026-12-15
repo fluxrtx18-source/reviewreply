@@ -19,7 +19,7 @@ struct StoreRecoveryView: View {
                 if let resetError { Text(resetError).font(.footnote).foregroundStyle(Theme.warning) }
                 Button("Try again", action: retry).buttonStyle(PrimaryButtonStyle())
                 if root != nil {
-                    Button("Reset local data") { confirmReset = true }.frame(minHeight: Theme.minTapHeight)
+                    Button("Reset local data") { confirmReset = true }.font(Theme.headline()).frame(minHeight: Theme.minTapHeight)
                 }
             }
             .padding(Theme.Spacing.l)

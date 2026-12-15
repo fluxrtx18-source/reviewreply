@@ -27,6 +27,10 @@ struct ReviewReplyApp: App {
                         .modelContainer(container)
                 }
             }
+            #if DEBUG
+            // Screenshots: the simulator can ignore its appearance setting, so `-forceDark` pins dark mode.
+            .preferredColorScheme(ProcessInfo.processInfo.arguments.contains("-forceDark") ? .dark : nil)
+            #endif
             // Reconcile entitlements at launch, before onboarding or the paywall can be reached.
             .task { await entitlements.start() }
             // Pick up renewals and revocations that happened while the app was in the background.

@@ -1,17 +1,37 @@
 import SwiftUI
 
+/// Apple Intelligence off / unsupported / downloading: title, body and, when it is only turned off, numbered steps.
 struct AvailabilityBanner: View {
     let availability: AIAvailability
     let checkAgain: () -> Void
 
+    private var steps: [LocalizedStringKey] {
+        availability == .appleIntelligenceNotEnabled
+            ? ["Open Settings", "Apple Intelligence & Siri", "Turn on Apple Intelligence"] : []
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Label(availability.message, systemImage: "sparkles").foregroundStyle(Theme.warning)
+            if availability == .appleIntelligenceNotEnabled {
+                Text("Apple Intelligence is off").font(Theme.headline()).foregroundStyle(Theme.text)
+                Text("Replies are written on this device with Apple Intelligence. To turn it on:")
+                    .font(.subheadline).foregroundStyle(Theme.secondaryText)
+            } else {
+                Text("Apple Intelligence").font(Theme.headline()).foregroundStyle(Theme.text)
+                Text(availability.message).font(.subheadline).foregroundStyle(Theme.secondaryText)
+            }
+            ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
+                    Text("\(i + 1).").monospacedDigit()
+                    Text(step)
+                }
+                .font(.subheadline).foregroundStyle(Theme.text)
+            }
             if availability.offersCheckAgain {
-                Button("Check again", action: checkAgain).frame(minHeight: Theme.minTapHeight)
+                ForestCapsuleButton(title: "Check again", systemImage: "arrow.clockwise", action: checkAgain)
             }
             if availability.linksToDeviceList, let url = URL(string: "https://www.apple.com/apple-intelligence/") {
-                Link("See supported devices", destination: url).frame(minHeight: Theme.minTapHeight)
+                Link("See supported devices", destination: url).foregroundStyle(Theme.accent).frame(minHeight: Theme.minTapHeight)
             }
         }
         .card()
@@ -32,7 +52,7 @@ struct ReplyFlowStatus: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Label(error.message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning)
                     if !entitlements.isPro, [.guardrail, .rateLimited, .invalidOutput, .saveFailed].contains(error) {
-                        Text("Your free reply wasn't used.").font(.footnote).foregroundStyle(Theme.secondaryText)
+                        Text("Your free generation wasn't used.").font(.footnote).foregroundStyle(Theme.secondaryText)
                     }
                     if case .unavailable = error {} else {
                         Button("Retry", action: retry).frame(minHeight: Theme.minTapHeight)
@@ -41,15 +61,15 @@ struct ReplyFlowStatus: View {
                 .card()
             case .limitReached where !entitlements.isPro:
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                    Text("Today's free reply is used.").font(.headline).foregroundStyle(Theme.text)
+                    Text("Today's free generation is used.").font(Theme.headline()).foregroundStyle(Theme.text)
                     Text("Pro gives you unlimited replies.").foregroundStyle(Theme.secondaryText)
-                    Button("See Pro") { showPaywall = true }.frame(minHeight: Theme.minTapHeight)
+                    Button("See Pro") { showPaywall = true }.font(Theme.headline()).frame(minHeight: Theme.minTapHeight)
                 }
                 .card()
             case .idle, .generating, .limitReached:
                 EmptyView()
             }
         }
-        .sheet(isPresented: $showPaywall) { PaywallView() }
+        .paywallPresentation(isPresented: $showPaywall)
     }
 }

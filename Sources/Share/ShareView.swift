@@ -16,7 +16,7 @@ struct ShareView: View {
                     }
                     editor
                     Text("\(flow.text.count) / \(PromptBuilder.reviewTextLimit)")
-                        .font(.footnote).foregroundStyle(Theme.secondaryText)
+                        .font(.footnote.monospacedDigit()).foregroundStyle(Theme.secondaryText)
                         .accessibilityLabel("\(flow.text.count) of \(PromptBuilder.reviewTextLimit) characters")
                     Picker("Platform", selection: $flow.platform) {
                         ForEach(ReviewPlatform.allCases) { Text($0.displayName).tag($0) }
@@ -33,6 +33,7 @@ struct ShareView: View {
                         .buttonStyle(PrimaryButtonStyle())
                         .disabled(!flow.canGenerate)
                     }
+                    if !flow.replies.isEmpty { AIDisclosureNote() }
                     ForEach(Array(flow.replies.enumerated()), id: \.offset) { card($0.element, index: $0.offset) }
                 }
                 .padding(Theme.Spacing.m)
@@ -51,10 +52,8 @@ struct ShareView: View {
     private var editor: some View {
         TextEditor(text: $flow.text)
             .scrollContentBackground(.hidden)
-            .padding(Theme.Spacing.s)
             .frame(minHeight: 140)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius))
-            .overlay(RoundedRectangle(cornerRadius: Theme.cornerRadius).stroke(Theme.separator))
+            .card()
             .accessibilityLabel("Review text")
             .disabled(flow.isGenerating)
     }
@@ -66,8 +65,8 @@ struct ShareView: View {
         case .failed(let error):
             Label(error.message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning).card()
         case .limitReached:
-            if flow.persistenceFailed { Text("Today's free reply is used.").foregroundStyle(Theme.text).card() }
-            else { Text("Today's free reply is used. Your review is saved in ReviewReply.").foregroundStyle(Theme.text).card() }
+            if flow.persistenceFailed { Text("Today's free generation is used.").foregroundStyle(Theme.text).card() }
+            else { Text("Today's free generation is used. Your review is saved in ReviewReply.").foregroundStyle(Theme.text).card() }
         case .draftSaved:
             if !flow.persistenceFailed { Text("Your review is saved in ReviewReply.").foregroundStyle(Theme.text).card() }
         case .done:
@@ -94,13 +93,12 @@ struct ShareView: View {
 
     private func card(_ reply: InboxItem.Reply, index: Int) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text("\(reply.toneEmoji) \(reply.toneName)").font(.headline).foregroundStyle(Theme.text)
-            Text(reply.text).foregroundStyle(Theme.text).textSelection(.enabled)
-            Button(copiedIndex == index ? "Copied" : "Copy") {
+            Text(reply.toneName).font(Theme.headline()).foregroundStyle(Theme.text)
+            Text(reply.text).font(.callout).foregroundStyle(Theme.text).textSelection(.enabled)
+            CopyCapsule(isCopied: copiedIndex == index) {
                 UIPasteboard.general.string = reply.text
                 copiedIndex = index
             }
-            .frame(minHeight: Theme.minTapHeight)
         }
         .card()
     }

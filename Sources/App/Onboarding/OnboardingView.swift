@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct OnboardingView: View {
     let env: AppEnvironment
@@ -20,12 +21,17 @@ struct OnboardingView: View {
             }
             .tabViewStyle(.page)
             .indexViewStyle(.page(backgroundDisplayMode: .always))
+            .onAppear { // page dots in accent
+                UIPageControl.appearance().currentPageIndicatorTintColor = UIColor(Theme.accent)
+                UIPageControl.appearance().pageIndicatorTintColor = UIColor(Theme.accent.opacity(0.25))
+            }
             footer
-                .padding(Theme.Spacing.m)
+                .padding(.horizontal, Theme.Spacing.l)
+                .padding(.vertical, Theme.Spacing.m)
                 .readableContentWidth()
         }
         .background(Theme.background.ignoresSafeArea())
-        .sheet(isPresented: $showPaywall) { PaywallView() }
+        .paywallPresentation(isPresented: $showPaywall)
         .onChange(of: page) { _, p in if p == 2 { availability = AIAvailability.current() } }
         // Returning from Settings (Apple Intelligence on/off) must update the footer and the banner.
         .onChange(of: scenePhase) { _, p in if p == .active { availability = AIAvailability.current() } }
@@ -62,15 +68,18 @@ struct OnboardingView: View {
     }
 
     private func step(_ icon: String, _ text: LocalizedStringKey) -> some View {
-        Label(text, systemImage: icon).font(.title3).foregroundStyle(Theme.text).card()
+        Label { Text(text).font(Theme.headline(.title3)).foregroundStyle(Theme.text) } icon: {
+            Image(systemName: icon).foregroundStyle(Theme.accent)
+        }
+        .card()
     }
 
     private var check: some View {
         pageLayout {
             Text("Apple Intelligence").font(Theme.display()).foregroundStyle(Theme.text)
             if availability.isAvailable {
-                Label(availability.message, systemImage: "checkmark.circle.fill").foregroundStyle(Theme.success).card()
-                Text("The free plan includes 1 reply per day.").foregroundStyle(Theme.secondaryText)
+                Label(availability.message, systemImage: "checkmark.circle.fill").font(Theme.headline()).foregroundStyle(Theme.success).card()
+                Text("The free plan includes 1 generation per day, up to \(ToneValidation.maxEnabledTones) replies.").foregroundStyle(Theme.secondaryText)
             } else {
                 AvailabilityBanner(availability: availability) { availability = AIAvailability.current() }
             }
@@ -82,8 +91,8 @@ struct OnboardingView: View {
             Button("Next") { if reduceMotion { page += 1 } else { withAnimation { page += 1 } } }.buttonStyle(PrimaryButtonStyle())
         } else if availability.isAvailable {
             VStack(spacing: Theme.Spacing.s) {
-                Button("Start Free — 1 Reply/Day", action: onFinish).buttonStyle(PrimaryButtonStyle())
-                Button("See Pro") { showPaywall = true }.frame(minHeight: Theme.minTapHeight)
+                Button("Start Free", action: onFinish).buttonStyle(PrimaryButtonStyle())
+                Button("See Pro") { showPaywall = true }.font(Theme.headline()).frame(minHeight: Theme.minTapHeight)
             }
         } else {
             Button("Continue", action: onFinish).buttonStyle(PrimaryButtonStyle())
