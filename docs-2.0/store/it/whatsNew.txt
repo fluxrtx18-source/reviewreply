@@ -5,5 +5,5 @@ ReviewReply 2.0 è stato ricostruito da zero.
 - Messaggi chiari quando Apple Intelligence è disattivato, in download o non disponibile sul tuo dispositivo
 - L'estensione di condivisione salva le risposte nella cronologia
 - Impostazioni mostra il tuo piano e ti consente di ripristinare gli acquisti e gestire l'abbonamento
-- L'estensione tastiera è stata rimossa
+- L'estensione tastiera è stata sostituita dall'estensione di condivisione
 - Disponibile in inglese, spagnolo, tedesco, francese, portoghese (Brasile) e turco

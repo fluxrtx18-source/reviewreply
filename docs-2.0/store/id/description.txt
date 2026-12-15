@@ -20,8 +20,9 @@ BALASAN DALAM BAHASA ULASAN
 ReviewReply membalas dalam bahasa ulasan jika Apple Intelligence mendukung bahasa tersebut.
 
 HARGA
-Gratis: 1 balasan per hari.
+Gratis: satu kali pembuatan per hari, hingga lima balasan.
 ReviewReply Pro: balasan tanpa batas. Langganan bulanan atau tahunan; paket tahunan dapat mencakup uji coba gratis untuk pelanggan baru. Harga ditampilkan di dalam aplikasi sebelum Anda membeli.
+Antarmuka aplikasi tersedia dalam bahasa Inggris, Spanyol, Jerman, Prancis, Portugis (Brasil), dan Turki.
 
 Ketentuan Penggunaan: https://fluxrtx18-source.github.io/reviewreply/terms/
 Kebijakan Privasi: https://fluxrtx18-source.github.io/reviewreply/privacy/

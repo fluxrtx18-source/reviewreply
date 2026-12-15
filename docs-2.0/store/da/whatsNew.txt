@@ -5,5 +5,5 @@ ReviewReply 2.0 er bygget helt forfra.
 - Tydelige beskeder, når Apple Intelligence er slået fra, hentes eller ikke er tilgængelig på din enhed
 - Delingsudvidelsen gemmer sine svar i din historik
 - Indstillinger viser dit abonnement og lader dig gendanne køb og administrere dit abonnement
-- Tastaturudvidelsen er blevet fjernet
+- Tastaturudvidelsen er erstattet af delingsudvidelsen
 - Tilgængelig på engelsk, spansk, tysk, fransk, portugisisk (Brasilien) og tyrkisk

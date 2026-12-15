@@ -20,8 +20,9 @@ ODPOVEDE V JAZYKU RECENZIE
 ReviewReply odpovedá v jazyku recenzie, keď Apple Intelligence tento jazyk podporuje.
 
 CENY
-Zadarmo: 1 odpoveď denne.
+Zadarmo: jedno generovanie denne, až päť odpovedí.
 ReviewReply Pro: neobmedzené odpovede. Mesačné alebo ročné predplatné; ročný plán môže pre nových predplatiteľov zahŕňať bezplatnú skúšobnú dobu. Ceny sa zobrazujú v aplikácii pred nákupom.
+Rozhranie aplikácie je k dispozícii v angličtine, španielčine, nemčine, francúzštine, portugalčine (Brazília) a turečtine.
 
 Podmienky používania: https://fluxrtx18-source.github.io/reviewreply/terms/
 Zásady ochrany súkromia: https://fluxrtx18-source.github.io/reviewreply/privacy/

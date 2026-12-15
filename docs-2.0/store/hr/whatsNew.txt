@@ -5,5 +5,5 @@ ReviewReply 2.0 izgrađen je iz temelja.
 - Jasne poruke kada je Apple Intelligence isključen, preuzima se ili nije dostupan na vašem uređaju
 - Proširenje za dijeljenje sprema odgovore u vašu povijest
 - Postavke prikazuju vaš plan te omogućuju vraćanje kupnji i upravljanje pretplatom
-- Proširenje tipkovnice je uklonjeno
+- Proširenje tipkovnice zamijenjeno je proširenjem za dijeljenje
 - Dostupno na engleskom, španjolskom, njemačkom, francuskom, portugalskom (Brazil) i turskom

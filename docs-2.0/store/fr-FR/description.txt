@@ -20,7 +20,7 @@ RÉPONSES DANS LA LANGUE DE L'AVIS
 ReviewReply répond dans la langue de l'avis lorsque Apple Intelligence prend cette langue en charge.
 
 TARIFS
-Gratuit : 1 réponse par jour.
+Gratuit : une génération par jour, jusqu'à cinq réponses.
 ReviewReply Pro : réponses illimitées. Abonnement mensuel ou annuel ; la formule annuelle peut inclure un essai gratuit pour les nouveaux abonnés. Les prix sont affichés dans l'app avant l'achat.
 
 Conditions d'utilisation : https://fluxrtx18-source.github.io/reviewreply/terms/

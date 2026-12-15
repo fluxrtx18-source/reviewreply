@@ -5,5 +5,5 @@ O ReviewReply 2.0 foi reconstruído de raiz.
 - Mensagens claras quando a Apple Intelligence está desativada, a descarregar ou indisponível no seu dispositivo
 - A extensão de partilha guarda as respostas no histórico
 - Definições mostra o seu plano e permite restaurar compras e gerir a sua subscrição
-- A extensão de teclado foi removida
+- A extensão de teclado foi substituída pela extensão de partilha
 - Disponível em inglês, espanhol, alemão, francês, português (Brasil) e turco

@@ -5,5 +5,5 @@ ReviewReply 2.0 is vanaf de grond opnieuw opgebouwd.
 - Duidelijke meldingen wanneer Apple Intelligence uitstaat, wordt gedownload of niet beschikbaar is op je apparaat
 - De deel-extensie slaat reacties op in je geschiedenis
 - Instellingen toont je abonnement en laat je aankopen herstellen en je abonnement beheren
-- De toetsenbordextensie is verwijderd
+- De toetsenbordextensie is vervangen door de deel-extensie
 - Beschikbaar in het Engels, Spaans, Duits, Frans, Portugees (Brazilië) en Turks

@@ -5,5 +5,5 @@ ReviewReply 2.0 được xây dựng lại hoàn toàn từ đầu.
 - Thông báo rõ ràng khi Apple Intelligence đang tắt, đang tải xuống hoặc không khả dụng trên thiết bị của bạn
 - Tiện ích chia sẻ lưu các câu trả lời vào lịch sử của bạn
 - Mục Cài đặt hiển thị gói của bạn, cho phép khôi phục giao dịch mua và quản lý gói đăng ký
-- Đã gỡ bỏ tiện ích bàn phím
+- Tiện ích bàn phím đã được thay thế bằng tiện ích chia sẻ
 - Có sẵn bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp, tiếng Bồ Đào Nha (Brazil) và tiếng Thổ Nhĩ Kỳ

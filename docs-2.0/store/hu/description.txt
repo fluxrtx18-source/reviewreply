@@ -20,8 +20,9 @@ VÁLASZOK AZ ÉRTÉKELÉS NYELVÉN
 A ReviewReply az értékelés nyelvén válaszol, ha az Apple Intelligence támogatja az adott nyelvet.
 
 ÁRAZÁS
-Ingyenes: napi 1 válasz.
+Ingyenes: napi egy generálás, legfeljebb öt válasz.
 ReviewReply Pro: korlátlan válasz. Havi vagy éves előfizetés; az éves csomag új előfizetők számára ingyenes próbaidőszakot tartalmazhat. Az árak a vásárlás előtt megjelennek az alkalmazásban.
+Az alkalmazás felülete angol, spanyol, német, francia, portugál (Brazília) és török nyelven érhető el.
 
 Felhasználási feltételek: https://fluxrtx18-source.github.io/reviewreply/terms/
 Adatvédelmi irányelvek: https://fluxrtx18-source.github.io/reviewreply/privacy/

@@ -20,7 +20,7 @@ REPLIES IN THE REVIEW'S LANGUAGE
 ReviewReply answers in the language of the review when Apple Intelligence supports that language.
 
 PRICING
-Free: 1 reply a day.
+Free: one generation a day, up to five replies.
 ReviewReply Pro: unlimited replies. Monthly or yearly subscription; the yearly plan may include a free trial for new subscribers. Prices are shown in the app before you buy.
 
 Terms of Use: https://fluxrtx18-source.github.io/reviewreply/terms/

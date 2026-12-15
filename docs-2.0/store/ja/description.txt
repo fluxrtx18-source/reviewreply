@@ -20,8 +20,9 @@ Google、Yelp、App Store、TripAdvisorなどのレビューを貼り付ける�
 Apple Intelligenceがその言語に対応している場合、ReviewReplyはレビューと同じ言語で返信します。
 
 料金
-無料：1日1件まで返信を作成できます。
+無料：1日1回の生成で、最大5件の返信を作成できます。
 ReviewReply Pro：返信回数が無制限になります。月額または年額のサブスクリプションで、年額プランには新規登録者向けの無料トライアルが含まれる場合があります。料金は購入前にアプリ内で確認できます。
+アプリの表示言語は、英語、スペイン語、ドイツ語、フランス語、ポルトガル語（ブラジル）、トルコ語に対応しています。
 
 利用規約: https://fluxrtx18-source.github.io/reviewreply/terms/
 プライバシーポリシー: https://fluxrtx18-source.github.io/reviewreply/privacy/

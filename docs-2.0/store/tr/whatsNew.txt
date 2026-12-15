@@ -5,5 +5,5 @@ ReviewReply 2.0 baştan sona yeniden inşa edildi.
 - Apple Intelligence kapalıyken, indirilirken veya cihazınızda kullanılamıyorken net mesajlar
 - Paylaşım uzantısı yanıtlarını geçmişinize kaydeder
 - Ayarlar planınızı gösterir, satın alımları geri yüklemenizi ve aboneliğinizi yönetmenizi sağlar
-- Klavye uzantısı kaldırıldı
+- Klavye uzantısının yerini Paylaşım uzantısı aldı
 - İngilizce, İspanyolca, Almanca, Fransızca, Portekizce (Brezilya) ve Türkçe olarak kullanılabilir

@@ -20,8 +20,9 @@ ReviewReply 協助小型企業主以冷靜、專業的口吻回覆顧客評論�
 只要 Apple Intelligence 支援該語言，ReviewReply 就會以評論的語言回覆。
 
 價格方案
-免費版：每天 1 則回覆。
+免費版：每天生成 1 次，最多 5 則回覆。
 ReviewReply Pro：無限次回覆。提供月繳或年繳訂閱；新訂戶選擇年繳方案可能享有免費試用期。購買前會在 App 內顯示價格。
+App 介面支援英文、西班牙文、德文、法文、葡萄牙文（巴西）與土耳其文。
 
 使用條款: https://fluxrtx18-source.github.io/reviewreply/terms/
 隱私權政策: https://fluxrtx18-source.github.io/reviewreply/privacy/

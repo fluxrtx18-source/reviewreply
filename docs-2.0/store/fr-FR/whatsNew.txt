@@ -5,5 +5,5 @@ ReviewReply 2.0 a été entièrement reconstruit.
 - Messages clairs lorsque Apple Intelligence est désactivé, en cours de téléchargement ou indisponible sur votre appareil
 - L'extension de partage enregistre ses réponses dans votre historique
 - Réglages affiche votre formule et vous permet de restaurer vos achats et de gérer votre abonnement
-- L'extension clavier a été supprimée
+- L'extension clavier a été remplacée par l'extension de partage
 - Disponible en anglais, espagnol, allemand, français, portugais (Brésil) et turc

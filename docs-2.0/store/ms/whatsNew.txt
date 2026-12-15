@@ -5,5 +5,5 @@ ReviewReply 2.0 dibina semula dari awal.
 - Mesej yang jelas apabila Apple Intelligence dimatikan, sedang dimuat turun atau tidak tersedia pada peranti anda
 - Sambungan kongsi menyimpan balasannya ke sejarah anda
 - Tetapan memaparkan pelan anda, membolehkan anda memulihkan pembelian dan mengurus langganan anda
-- Sambungan papan kekunci telah dialih keluar
+- Sambungan papan kekunci telah digantikan dengan sambungan kongsi
 - Tersedia dalam bahasa Inggeris, Sepanyol, Jerman, Perancis, Portugis (Brazil) dan Turki

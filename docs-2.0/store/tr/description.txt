@@ -20,7 +20,7 @@ YORUMUN DİLİNDE YANITLAR
 ReviewReply, Apple Intelligence bu dili desteklediğinde yorumun kendi dilinde yanıt verir.
 
 FİYATLANDIRMA
-Ücretsiz: Günde 1 yanıt.
+Ücretsiz: Günde bir üretim, en fazla beş yanıt.
 ReviewReply Pro: Sınırsız yanıt. Aylık veya yıllık abonelik; yıllık plan yeni aboneler için ücretsiz deneme içerebilir. Fiyatlar satın almadan önce uygulamada gösterilir.
 
 Kullanım Koşulları: https://fluxrtx18-source.github.io/reviewreply/terms/

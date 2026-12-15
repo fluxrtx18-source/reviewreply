@@ -20,8 +20,9 @@ RESPOSTES EN L'IDIOMA DE LA RESSENYA
 ReviewReply respon en l'idioma de la ressenya quan Apple Intelligence és compatible amb aquest idioma.
 
 PREUS
-Gratuït: 1 resposta al dia.
+Gratuït: una generació al dia, fins a cinc respostes.
 ReviewReply Pro: respostes il·limitades. Subscripció mensual o anual; el pla anual pot incloure una prova gratuïta per a nous subscriptors. Els preus es mostren a l'app abans de comprar.
+La interfície de l'app està disponible en anglès, espanyol, alemany, francès, portuguès (Brasil) i turc.
 
 Condicions d'ús: https://fluxrtx18-source.github.io/reviewreply/terms/
 Política de privadesa: https://fluxrtx18-source.github.io/reviewreply/privacy/

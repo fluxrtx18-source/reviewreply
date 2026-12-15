@@ -5,5 +5,5 @@ ReviewReply 2.0 dibangun ulang dari awal.
 - Pesan yang jelas saat Apple Intelligence nonaktif, sedang diunduh, atau tidak tersedia di perangkat Anda
 - Ekstensi berbagi menyimpan balasannya ke riwayat Anda
 - Pengaturan menampilkan paket Anda, memungkinkan pemulihan pembelian, dan mengelola langganan Anda
-- Ekstensi papan ketik telah dihapus
+- Ekstensi papan ketik telah digantikan oleh ekstensi berbagi
 - Tersedia dalam bahasa Inggris, Spanyol, Jerman, Prancis, Portugis (Brasil), dan Turki

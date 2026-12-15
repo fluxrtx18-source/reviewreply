@@ -20,8 +20,9 @@ RĂSPUNSURI ÎN LIMBA RECENZIEI
 ReviewReply răspunde în limba recenziei atunci când Apple Intelligence acceptă acea limbă.
 
 PREȚURI
-Gratuit: 1 răspuns pe zi.
+Gratuit: o generare pe zi, până la cinci răspunsuri.
 ReviewReply Pro: răspunsuri nelimitate. Abonament lunar sau anual; planul anual poate include o perioadă de probă gratuită pentru abonații noi. Prețurile sunt afișate în aplicație înainte de cumpărare.
+Interfața aplicației este disponibilă în engleză, spaniolă, germană, franceză, portugheză (Brazilia) și turcă.
 
 Termeni de utilizare: https://fluxrtx18-source.github.io/reviewreply/terms/
 Politica de confidențialitate: https://fluxrtx18-source.github.io/reviewreply/privacy/

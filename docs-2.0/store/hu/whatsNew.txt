@@ -5,5 +5,5 @@ A ReviewReply 2.0 alapjaitól újjáépült.
 - Egyértelmű üzenetek, ha az Apple Intelligence ki van kapcsolva, letöltés alatt áll vagy nem érhető el az eszközén
 - A megosztási bővítmény az előzmények közé menti a válaszait
 - A Beállítások megjeleníti a csomagját, lehetővé teszi a vásárlások visszaállítását és az előfizetés kezelését
-- A billentyűzetbővítmény eltávolításra került
+- A billentyűzetbővítményt a megosztási bővítmény váltotta fel
 - Elérhető angol, spanyol, német, francia, portugál (Brazília) és török nyelven

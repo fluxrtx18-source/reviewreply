@@ -5,5 +5,5 @@ ReviewReply 2.0 je postavené od základu znovu.
 - Jasné zprávy, když je Apple Intelligence vypnuté, stahuje se nebo není na vašem zařízení dostupné
 - Rozšíření pro sdílení ukládá odpovědi do vaší historie
 - Nastavení zobrazuje váš plán, umožňuje obnovit nákupy a spravovat předplatné
-- Rozšíření klávesnice bylo odstraněno
+- Rozšíření klávesnice bylo nahrazeno rozšířením pro sdílení
 - K dispozici v angličtině, španělštině, němčině, francouzštině, portugalštině (Brazílie) a turečtině

@@ -5,5 +5,5 @@ ReviewReply 2.0 är ombyggd från grunden.
 - Tydliga meddelanden när Apple Intelligence är avstängt, laddas ned eller inte är tillgängligt på din enhet
 - Delningstillägget sparar sina svar i din historik
 - Inställningar visar din plan och låter dig återställa köp och hantera din prenumeration
-- Tangentbordstillägget har tagits bort
+- Tangentbordstillägget har ersatts av delningstillägget
 - Tillgänglig på engelska, spanska, tyska, franska, portugisiska (Brasilien) och turkiska

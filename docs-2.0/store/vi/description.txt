@@ -20,8 +20,9 @@ TRẢ LỜI THEO NGÔN NGỮ CỦA ĐÁNH GIÁ
 ReviewReply trả lời bằng đúng ngôn ngữ của đánh giá khi Apple Intelligence hỗ trợ ngôn ngữ đó.
 
 GIÁ CẢ
-Miễn phí: 1 câu trả lời mỗi ngày.
+Miễn phí: một lượt tạo mỗi ngày, tối đa năm câu trả lời.
 ReviewReply Pro: không giới hạn câu trả lời. Gói đăng ký theo tháng hoặc theo năm; gói năm có thể đi kèm thời gian dùng thử miễn phí cho người đăng ký mới. Giá được hiển thị trong ứng dụng trước khi bạn mua.
+Giao diện ứng dụng có sẵn bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp, tiếng Bồ Đào Nha (Brazil) và tiếng Thổ Nhĩ Kỳ.
 
 Điều khoản sử dụng: https://fluxrtx18-source.github.io/reviewreply/terms/
 Chính sách quyền riêng tư: https://fluxrtx18-source.github.io/reviewreply/privacy/

@@ -20,7 +20,7 @@ ANTWORTEN IN DER SPRACHE DER BEWERTUNG
 ReviewReply antwortet in der Sprache der Bewertung, wenn Apple Intelligence diese Sprache unterstützt.
 
 PREISE
-Kostenlos: 1 Antwort pro Tag.
+Kostenlos: eine Generierung pro Tag, bis zu fünf Antworten.
 ReviewReply Pro: unbegrenzte Antworten. Monats- oder Jahresabo; das Jahresabo kann eine kostenlose Testphase für neue Abonnenten enthalten. Preise werden vor dem Kauf in der App angezeigt.
 
 Nutzungsbedingungen: https://fluxrtx18-source.github.io/reviewreply/terms/
