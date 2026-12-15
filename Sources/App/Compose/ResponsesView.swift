@@ -12,6 +12,7 @@ struct ResponsesView: View {
     @State private var flow: ReplyFlow
     @State private var failures: [ReplyFlow.ToneFailure]
     @State private var copiedID: UUID?
+    @State private var lastWasFreeRetry = false
 
     init(route: ResponsesRoute, env: AppEnvironment) {
         self.route = route
@@ -39,11 +40,8 @@ struct ResponsesView: View {
                     Text("Replied in \(lang.displayName)").font(.footnote).foregroundStyle(Theme.secondaryText)
                 }
                 ForEach(responses) { card($0) }
-                ForEach(failures) { f in
-                    Label("\(f.tone.emoji) \(f.tone.name): \(f.error.message)", systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(Theme.warning).card()
-                }
-                ReplyFlowStatus(phase: flow.phase, retry: regenerate)
+                failureCard
+                ReplyFlowStatus(phase: flow.phase, retry: lastWasFreeRetry ? retryFailed : regenerate)
                 regenerateButton
             }
             .padding(Theme.Spacing.m)
@@ -53,6 +51,28 @@ struct ResponsesView: View {
         .navigationTitle("Replies")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: sessionGone, initial: true) { _, gone in if gone { dismiss() } }
+    }
+
+    /// Failed tones of this review; the stored set survives navigation, the error text only this visit.
+    @ViewBuilder private var failureCard: some View {
+        let pending = session.pendingFreeRetryTones
+        let shown = failures
+        let extra = pending.filter { t in !shown.contains { $0.tone.id == t.id } }
+        if !shown.isEmpty || !extra.isEmpty {
+            VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                ForEach(shown) { f in
+                    Label("\(f.tone.emoji) \(f.tone.name): \(f.error.message)", systemImage: "exclamationmark.triangle")
+                }
+                ForEach(extra) { t in Label("\(t.emoji) \(t.name)", systemImage: "exclamationmark.triangle") }
+                if !pending.isEmpty {
+                    Button("Try again", action: retryFailed)
+                        .frame(minHeight: Theme.minTapHeight)
+                        .disabled(flow.isGenerating || env.gate.isBusy)
+                }
+            }
+            .foregroundStyle(Theme.warning)
+            .card()
+        }
     }
 
     private func card(_ r: SavedResponse) -> some View {
@@ -113,8 +133,24 @@ struct ResponsesView: View {
         }
     }
 
+    /// J2: the failed tones of this review, with the original inputs, at no charge.
+    private func retryFailed() {
+        guard !sessionGone else { dismiss(); return }
+        let snapshots = session.pendingFreeRetryTones
+        lastWasFreeRetry = true
+        Task {
+            if let out = await flow.generate(reviewText: session.reviewText, platform: session.platform,
+                                             customPlatformName: session.customPlatformName, starRating: session.starRating,
+                                             tones: snapshots, isPro: entitlements.isPro, context: context,
+                                             replacing: session, freeRetry: true) {
+                failures = out.failures
+            }
+        }
+    }
+
     private func regenerate() {
         guard !sessionGone else { dismiss(); return }
+        lastWasFreeRetry = false
         let snapshots = enabledTones.map { ToneSnapshot(id: $0.id, name: $0.name, emoji: $0.emoji, instruction: $0.instruction) }
         Task {
             if let out = await flow.generate(reviewText: session.reviewText, platform: session.platform,

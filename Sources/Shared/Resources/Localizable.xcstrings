@@ -4597,6 +4597,40 @@
         }
       }
     },
+    "Your free reply wasn't used." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha usado tu respuesta gratuita."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine kostenlose Antwort wurde nicht verbraucht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta réponse gratuite n'a pas été utilisée."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua resposta grátis não foi usada."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz cevap hakkın kullanılmadı."
+          }
+        }
+      }
+    },
     "Your review could not be saved. Copy the text before you close." : {
       "localizations" : {
         "es" : {

@@ -43,9 +43,26 @@ final class ReplyFlow {
     /// deleted in the same save as the new ones (amendment 7), so a failure keeps them. Favorites are never deleted.
     func generate(reviewText: String, platform: ReviewPlatform, customPlatformName: String?, starRating: Int?,
                   tones: [ToneSnapshot], isPro: Bool, context: ModelContext,
-                  replacing existing: ReviewSession? = nil) async -> Output? {
+                  replacing existing: ReviewSession? = nil, freeRetry: Bool = false) async -> Output? {
         guard !isGenerating, gate.enter() else { return nil }
         defer { gate.leave() }
+        // A free retry always uses the persisted review's original inputs and stored failed tones, never the caller's.
+        var source: ReviewSession?
+        if freeRetry {
+            guard let id = existing?.id,
+                  let live = try? context.fetch(FetchDescriptor<ReviewSession>(predicate: #Predicate { $0.id == id })).first,
+                  !live.isDeleted else { return nil }
+            source = live
+        }
+        var tones = tones
+        if let source {
+            tones = source.pendingFreeRetryTones
+            guard !tones.isEmpty else { phase = .idle; return nil }
+        }
+        let reviewText = source?.reviewText ?? reviewText
+        let platform = source?.platform ?? platform
+        let customPlatformName = source == nil ? customPlatformName : source?.customPlatformName
+        let starRating = source == nil ? starRating : source?.starRating
         let text = reviewText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         // Limits are enforced here, not only in the UI, so Retry and Regenerate cannot send over-limit input.
@@ -54,7 +71,7 @@ final class ReplyFlow {
         let availability = generator.availability()
         guard availability.isAvailable else { phase = .failed(.unavailable(availability)); return nil }
         guard !tones.isEmpty else { phase = .failed(.noTones); return nil }
-        guard limiter.canGenerate(isPro: isPro) else { phase = .limitReached; return nil }
+        guard freeRetry || limiter.canGenerate(isPro: isPro) else { phase = .limitReached; return nil }
         guard let language = resolveLanguage(text) else { phase = .failed(.unsupportedLanguage); return nil }
 
         let existingID = existing?.id
@@ -85,9 +102,16 @@ final class ReplyFlow {
             let renewed = Set(good.map(\.tone.id))
             for old in live.responses where !old.isFavorite && old.toneID.map(renewed.contains) == true { context.delete(old) }
             session.languageCode = language.code
+            // A tone leaves the free set once it has a reply, so each gets at most one free success.
+            // Outstanding failed tones are kept across regenerations; new failures are added, answered ones drop out.
+            let succeeded = Set(good.map(\.tone.id))
+            var merged = session.freeRetryTones.filter { !succeeded.contains($0.id) }
+            for f in failures where !merged.contains(where: { $0.id == f.tone.id }) { merged.append(f.tone) }
+            session.freeRetryTones = merged
         } else {
             session = ReviewSession(platform: platform, customPlatformName: customPlatformName, reviewText: text,
                                     starRating: starRating, languageCode: language.code)
+            session.freeRetryTones = failures.map(\.tone)
             context.insert(session)
         }
         let base = Date.now
@@ -102,9 +126,18 @@ final class ReplyFlow {
         do { try context.save() }
         catch { context.rollback(); phase = .failed(.saveFailed); return nil }
 
-        if !isPro { limiter.recordSuccess() }
+        if !isPro && !freeRetry { limiter.recordSuccess() }
         phase = .idle
         return Output(session: session, failures: failures)
+    }
+}
+
+extension ReviewSession {
+    /// Stored failed tones that still have no reply, without duplicates.
+    var pendingFreeRetryTones: [ToneSnapshot] {
+        let answered = Set(responses.compactMap(\.toneID))
+        var seen = Set<UUID>()
+        return freeRetryTones.filter { !answered.contains($0.id) && seen.insert($0.id).inserted }
     }
 }
 

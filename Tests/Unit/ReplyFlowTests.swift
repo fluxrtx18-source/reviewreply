@@ -67,6 +67,75 @@ private struct Harness {
 
 @MainActor
 @Suite struct ReplyFlowTests {
+    @Test func freeRetryOfFailedToneAtLimitIsFreeAndOnce() async throws {
+        let failB = Mutex(true)
+        let seen = Mutex<[ReplyRequest]>([])
+        let h = try Harness(FakeGenerator { req in
+            seen.withLock { $0.append(req) }
+            let fail = failB.withLock { $0 }
+            return req.tones.map { $0.id == toneB.id && fail ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        })
+        let first = try #require(await h.run())
+        #expect(first.failures.map(\.tone.id) == [toneB.id])
+        #expect(first.session.freeRetryTones.map(\.id) == [toneB.id])
+        #expect(!h.limiter.canGenerate(isPro: false))
+        failB.withLock { $0 = false }
+        // At the daily limit the failed tone is retried free. Caller tones and inputs are ignored: only stored ones count.
+        let intruder = ToneSnapshot(id: UUID(), name: "X", emoji: "x", instruction: "x")
+        let retry = try #require(await h.flow.generate(reviewText: "edited text", platform: .yelp, customPlatformName: "Z",
+                                                      starRating: 1, tones: [intruder, toneB, toneB], isPro: false,
+                                                      context: h.context, replacing: first.session, freeRetry: true))
+        #expect(retry.failures.isEmpty)
+        let last = try #require(seen.withLock { $0.last })
+        #expect(last.tones.map(\.id) == [toneB.id])
+        #expect(last.reviewText == "Great food, slow service.")
+        #expect(last.platform == .google && last.starRating == 4 && last.customPlatformName == nil)
+        #expect(first.session.responses.count == 2)
+        #expect(first.session.pendingFreeRetryTones.isEmpty)
+        // Nothing left to retry: no model call, no reply.
+        let calls = h.generator.callCount
+        #expect(await h.flow.generate(reviewText: "x", platform: .google, customPlatformName: nil, starRating: 4,
+                                      tones: [intruder], isPro: false, context: h.context,
+                                      replacing: first.session, freeRetry: true) == nil)
+        #expect(h.generator.callCount == calls)
+        // An ordinary regenerate is still blocked by the limit.
+        #expect(await h.run(replacing: first.session) == nil)
+        #expect(h.flow.phase == .limitReached)
+    }
+
+    @Test func regenerateKeepsOutstandingFreeRetryTones() async throws {
+        let h = try Harness(FakeGenerator { req in
+            req.tones.map { $0.id == toneB.id ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        })
+        let first = try #require(await h.run(isPro: true))
+        // B is turned off, A is regenerated: B's outstanding free retry must survive.
+        _ = try #require(await h.flow.generate(reviewText: "x", platform: .google, customPlatformName: nil, starRating: 4,
+                                               tones: [toneA], isPro: true, context: h.context, replacing: first.session))
+        #expect(first.session.pendingFreeRetryTones.map(\.id) == [toneB.id])
+    }
+
+    @Test func freeRetryIgnoresDetachedSessionData() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        let first = try #require(await h.run())
+        // A detached copy with the same id but fabricated retry tones must not grant anything.
+        let fake = ReviewSession(id: first.session.id, platform: .google, reviewText: "fake")
+        fake.freeRetryTones = [toneA, toneB]
+        #expect(await h.flow.generate(reviewText: "x", platform: .google, customPlatformName: nil, starRating: nil,
+                                      tones: [], isPro: false, context: h.context, replacing: fake, freeRetry: true) == nil)
+        #expect(h.generator.callCount == 1)
+    }
+
+    @Test func freeRetryTonesPersistAcrossContexts() async throws {
+        let h = try Harness(FakeGenerator { req in
+            req.tones.map { $0.id == toneB.id ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        })
+        let first = try #require(await h.run())
+        let id = first.session.id
+        let fresh = ModelContext(h.context.container)
+        let reloaded = try #require(try fresh.fetch(FetchDescriptor<ReviewSession>(predicate: #Predicate { $0.id == id })).first)
+        #expect(reloaded.pendingFreeRetryTones.map(\.id) == [toneB.id])
+    }
+
     @Test func successSavesSessionAndUsesFreeReply() async throws {
         let h = try Harness(FakeGenerator { $0.tones.map(ok) })
         let out = try #require(await h.run())

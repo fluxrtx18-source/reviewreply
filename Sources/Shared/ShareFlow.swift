@@ -115,6 +115,7 @@ final class ShareFlow {
         persistenceFailed = !write(InboxItem(id: operationID, createdAt: .now, reviewText: review, platformRaw: platform.rawValue,
                                              customPlatformName: nil, starRating: nil, languageCode: language.code,
                                              replies: replies, isDraft: false))
+        // shortcut: failed tones of a Share result are not carried into the inbox, so History offers no free retry (J2) for them; add them to InboxItem in 2.1 if users hit it.
         if !isPro { limiter.recordSuccess() }
         replyLanguage = language
         phase = .done

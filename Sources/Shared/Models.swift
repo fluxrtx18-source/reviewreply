@@ -32,6 +32,8 @@ final class ReviewSession {
     var starRating: Int?
     var languageCode: String?
     var createdAt: Date
+    /// J2: tones that failed in the last charged generation of this review; only these can be retried free.
+    var freeRetryTones: [ToneSnapshot] = []
     @Relationship(deleteRule: .cascade, inverse: \SavedResponse.session)
     var responses: [SavedResponse] = []
 

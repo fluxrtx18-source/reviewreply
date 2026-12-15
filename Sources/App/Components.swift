@@ -31,6 +31,9 @@ struct ReplyFlowStatus: View {
             case .failed(let error):
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Label(error.message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning)
+                    if !entitlements.isPro, [.guardrail, .rateLimited, .invalidOutput, .saveFailed].contains(error) {
+                        Text("Your free reply wasn't used.").font(.footnote).foregroundStyle(Theme.secondaryText)
+                    }
                     if case .unavailable = error {} else {
                         Button("Retry", action: retry).frame(minHeight: Theme.minTapHeight)
                     }
