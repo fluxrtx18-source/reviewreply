@@ -1,1 +1,1 @@
-recenzie,odpovede,zákaznícka podpora,malá firma,hodnotenia,podnikateľ
+zákazník,hodnotenie,feedback,sťažnosť,negatívny,zdvorilý,tón,reštaurácia,hotel,kaderníctvo,kaviareň

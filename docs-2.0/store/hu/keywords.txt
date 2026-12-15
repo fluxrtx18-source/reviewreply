@@ -1,1 +1,1 @@
-értékelések,válaszok,ügyfélszolgálat,kisvállalkozás,visszajelzés,vélemény
+vélemény,visszajelzés,vásárló,vendég,üzlet,étterem,szálloda,kávézó,fodrász,hírnév,panasz,negatív

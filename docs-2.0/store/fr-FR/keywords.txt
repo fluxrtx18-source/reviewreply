@@ -1,1 +1,1 @@
-avis,réponses,service client,petite entreprise,retours,commerçant,gérant
+commentaires,retours,commerçant,restaurant,boutique,réputation,plainte,négatif,poli,propriétaire

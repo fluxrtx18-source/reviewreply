@@ -1,1 +1,1 @@
-arvostelut,arviot,vastaukset,asiakaspalvelu,pienyritys,palaute,yrittäjä
+palaute,asiakas,valitus,negatiivinen,kohtelias,sävy,ravintola,hotelli,kampaamo,kahvila,yrittäjä

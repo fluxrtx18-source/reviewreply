@@ -1,1 +1,1 @@
-anmeldelser,svar,kundeservice,liten bedrift,tilbakemelding,eier,kunder
+vurdering,kunde,tilbakemelding,klage,negativ,høflig,tone,restaurant,hotell,frisør,kafé,salong,butikk

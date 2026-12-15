@@ -1,1 +1,1 @@
-ulasan,balasan,khidmat pelanggan,perniagaan kecil,maklum balas,pemilik
+komen,rating,bintang,pelanggan,kedai,restoran,kafe,hotel,salon,aduan,negatif,sopan,nada,maaf,peniaga

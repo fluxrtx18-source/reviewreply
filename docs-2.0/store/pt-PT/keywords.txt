@@ -1,1 +1,1 @@
-avaliações,respostas,apoio ao cliente,pequeno negócio,opiniões,críticas
+comentários,opiniões,cliente,negócio,restaurante,loja,reputação,reclamação,negativa,tom,dono,hotel

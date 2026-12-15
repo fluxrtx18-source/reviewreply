@@ -1,1 +1,1 @@
-recensioni,risposte,assistenza clienti,piccola impresa,feedback,titolare
+commenti,opinioni,feedback,cliente,negozio,ristorante,reputazione,reclamo,negativa,tono,titolare,bar

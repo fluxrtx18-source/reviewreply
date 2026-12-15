@@ -1,1 +1,1 @@
-ressenyes,respostes,atenció al client,petit negoci,opinions,propietari
+comentaris,opinions,valoracions,client,negoci,restaurant,reputació,queixa,negativa,to,propietari,bar

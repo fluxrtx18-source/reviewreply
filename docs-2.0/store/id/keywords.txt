@@ -1,1 +1,1 @@
-ulasan,balasan,layanan pelanggan,bisnis kecil,masukan,pemilik usaha,UMKM
+komentar,rating,bintang,pelanggan,toko,restoran,kafe,hotel,salon,keluhan,negatif,sopan,nada,maaf

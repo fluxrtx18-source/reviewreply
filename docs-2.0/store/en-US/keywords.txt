@@ -1,1 +1,1 @@
-review reply,response,customer service,small business,reply,feedback,owner
+feedback,rating,comment,business,owner,restaurant,hotel,reputation,complaint,negative,tone,polite

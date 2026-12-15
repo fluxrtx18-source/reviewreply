@@ -1,1 +1,1 @@
-beoordelingen,recensies,reacties,klantenservice,ondernemer,feedback,mkb
+beoordeling,klant,feedback,klacht,negatief,beleefd,professioneel,toon,restaurant,hotel,kapper,café

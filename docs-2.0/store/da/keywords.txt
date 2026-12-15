@@ -1,1 +1,1 @@
-anmeldelser,svar,kundeservice,lille virksomhed,feedback,ejer,kunder
+bedømmelse,kunde,feedback,klage,negativ,høflig,tone,restaurant,hotel,frisør,café,salon,butik,ejer

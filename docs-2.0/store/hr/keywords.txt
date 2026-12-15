@@ -1,1 +1,1 @@
-recenzije,odgovori,podrška,kupci,mala tvrtka,ocjene,vlasnik,komentari
+ocjena,komentar,mišljenje,kupac,gost,žalba,tvrtka,obrt,restoran,hotel,kafić,salon,trgovina,ugled,ton

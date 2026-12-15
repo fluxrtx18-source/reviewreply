@@ -1,1 +1,1 @@
-recenzii,răspunsuri,suport clienți,afacere mică,feedback,antreprenor
+părere,feedback,client,afacere,restaurant,hotel,cafenea,salon,magazin,reputație,reclamație,negativ
