@@ -3,13 +3,15 @@ options:
   bundleIdPrefix: com.reviewreply
   deploymentTarget:
     iOS: "26.0"
-  xcodeVersion: "16.2"
   generateEmptyDirectories: true
   defaultConfig: Debug
+  # The same command adds the K8 languages to knownRegions (XcodeGen has no option for it).
+  # XcodeGen writes the StoreKit identifier one level too high ("../../Sources/..."); Xcode resolves it
+  # relative to the .xcodeproj directory, so the correct value is "../Sources/...".
+  postGenCommand: sed -i '' 's#identifier = "../../Sources/#identifier = "../Sources/#' ReviewReply.xcodeproj/xcshareddata/xcschemes/ReviewReply.xcscheme && perl -0pi -e 's/(knownRegions = \(\n\t+Base,\n\t+en,\n)/$1\t\t\t\tes,\n\t\t\t\tde,\n\t\t\t\tfr,\n\t\t\t\t"pt-BR",\n\t\t\t\ttr,\n/' ReviewReply.xcodeproj/project.pbxproj
 
-# DEVELOPMENT_TEAM is loaded from Config/Local.xcconfig (gitignored).
-# Copy Config/Local.xcconfig.example → Config/Local.xcconfig and fill in your Team ID.
-xcconfigs:
+# DEVELOPMENT_TEAM comes only from Config/Local.xcconfig (gitignored).
+configFiles:
   Debug: Config/Local.xcconfig
   Release: Config/Local.xcconfig
 
@@ -17,210 +19,125 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
-    TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "2"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "5"
     SWIFT_STRICT_CONCURRENCY: complete
-    ENABLE_PREVIEWS: YES
     CODE_SIGN_STYLE: Automatic
-    CODE_SIGN_IDENTITY: "Apple Development"
+    ENABLE_PREVIEWS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
-configs:
-  Debug: debug
-  Release: release
-
-# Attach the local StoreKit configuration so the simulator never hits the real sandbox.
 schemes:
   ReviewReply:
     build:
       targets:
         ReviewReply: all
+        ReviewReplyTests: [test]
+        ReviewReplyUITests: [test]
     run:
       config: Debug
-      # XcodeGen 2.45.3 BUG: generates "../../ReviewReply/..." which resolves to
-      # ~/Desktop/ReviewReply/... (one level too high — file not found).
-      # Xcode resolves StoreKitConfigurationFileReference identifier relative to
-      # the .xcodeproj DIRECTORY. ReviewReply.xcodeproj/ and ReviewReply/ are
-      # siblings inside project_newhorizons/, so the correct path is ONE level up:
-      #   "../ReviewReply/Resources/ReviewReplyProducts.storekit"
-      # After EVERY `xcodegen generate`, fix ReviewReply.xcscheme:
-      #   identifier = "../../ReviewReply/Resources/..."   ← XcodeGen output (WRONG)
-      #   identifier = "../ReviewReply/Resources/..."      ← correct (APPLY THIS)
-      storeKitConfiguration: ReviewReply/Resources/ReviewReplyProducts.storekit
+      storeKitConfiguration: Sources/App/Resources/ReviewReplyProducts.storekit
+    test:
+      config: Debug
+      targets:
+        - name: ReviewReplyTests
+        - name: ReviewReplyUITests
+    archive:
+      config: Release
 
 targets:
-
-  # ── Main App ──────────────────────────────────────────────────────────────
   ReviewReply:
     type: application
     platform: iOS
-    deploymentTarget: "26.0"
-
+    sources:
+      - path: Sources/App
+        # The StoreKit test configuration is only referenced by the scheme; it must not ship in the bundle.
+        excludes: ["**/.DS_Store", "**/*.storekit"]
+      - path: Sources/Shared
+        excludes: ["**/.DS_Store"]
     entitlements:
-      path: ReviewReply/ReviewReply.entitlements
+      path: Sources/App/ReviewReply.entitlements
       properties:
         com.apple.security.application-groups:
           - group.com.reviewreply.shared
-
-    sources:
-      - path: ReviewReply
-        excludes:
-          - "**/.DS_Store"
-
-    resources:
-      - path: ReviewReply/Resources/Assets.xcassets
-      # ReviewReplyProducts.storekit is intentionally NOT listed here.
-      # XcodeGen's sources scan picks up non-compile extensions (like .storekit)
-      # and places them in Copy Bundle Resources automatically.
-      # Adding it here AND in sources creates a duplicate entry that causes
-      # XcodeGen to silently drop the file entirely from the pbxproj.
-      # Verified: sources-only is the correct approach for .storekit files.
-
     info:
-      path: ReviewReply/Resources/Info.plist
+      path: Sources/App/Info.plist
       properties:
         CFBundleDisplayName: ReviewReply
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-          - UIInterfaceOrientationPortraitUpsideDown
-        CFBundleURLTypes:
-          - CFBundleURLSchemes:
-              - reviewreply
-        NSExtensionFileProviderDocumentGroup: group.com.reviewreply.shared
-
     settings:
       base:
         PRODUCT_NAME: ReviewReply
         PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        INFOPLIST_FILE: ReviewReply/Resources/Info.plist
-      configs:
-        Debug:
-          # StoreKitTest lets us activate the .storekit config programmatically
-          # when the app is launched from the home screen (not via Xcode Run).
-          # -weak_framework means the app won't crash if the framework is absent.
-          # Only linked in Debug — never ships in the App Store release binary.
-          FRAMEWORK_SEARCH_PATHS: "$(inherited) $(PLATFORM_DIR)/Developer/Library/Frameworks"
-          OTHER_LDFLAGS: "$(inherited) -weak_framework StoreKitTest"
-
+        GENERATE_INFOPLIST_FILE: NO
     dependencies:
-      - framework: FoundationModels.framework
-        embed: false
-      - framework: SwiftData.framework
-        embed: false
-      - framework: StoreKit.framework
-        embed: false
       - target: ShareExtension
         embed: true
-      - target: KeyboardExtension
-        embed: true
 
-  # ── Unit Tests ────────────────────────────────────────────────────────────
-  ReviewReplyTests:
-    type: bundle.unit-test
-    platform: iOS
-    deploymentTarget: "26.0"
-
-    sources:
-      - path: ReviewReplyTests
-
-    resources:
-      - path: ReviewReply/Resources/ReviewReplyProducts.storekit
-
-    settings:
-      base:
-        PRODUCT_NAME: ReviewReplyTests
-        PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply.tests
-        SWIFT_VERSION: "6.0"
-        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
-        GENERATE_INFOPLIST_FILE: YES
-
-    dependencies:
-      - target: ReviewReply
-      - framework: FoundationModels.framework
-        embed: false
-      - framework: SwiftData.framework
-        embed: false
-
-  # ── Share Extension ───────────────────────────────────────────────────────
   ShareExtension:
     type: app-extension
     platform: iOS
-    deploymentTarget: "26.0"
-
+    sources:
+      - path: Sources/Share
+        excludes: ["**/.DS_Store"]
+      - path: Sources/Shared
+        excludes: ["**/.DS_Store"]
     entitlements:
-      path: ShareExtension/ShareExtension.entitlements
+      path: Sources/Share/ShareExtension.entitlements
       properties:
         com.apple.security.application-groups:
           - group.com.reviewreply.shared
-
-    sources:
-      - path: ShareExtension
-        excludes:
-          - "**/.DS_Store"
-
     info:
-      path: ShareExtension/Info.plist
+      path: Sources/Share/Info.plist
       properties:
         CFBundleDisplayName: ReviewReply
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
-          NSExtensionAttributes:
-            NSExtensionActivationRule:
-              NSExtensionActivationSupportsText: true
-              NSExtensionActivationSupportsWebPageWithMaxCount: 1
           NSExtensionPointIdentifier: com.apple.share-services
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
-
+          NSExtensionAttributes:
+            NSExtensionActivationRule: SUBQUERY (extensionItems, $extensionItem, SUBQUERY ($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.plain-text").@count >= 1).@count >= 1
     settings:
       base:
         PRODUCT_NAME: ShareExtension
         PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply.share
-        INFOPLIST_FILE: ShareExtension/Info.plist
-        SWIFT_VERSION: "6.0"
-        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        APPLICATION_EXTENSION_API_ONLY: YES
 
-    dependencies:
-      - framework: FoundationModels.framework
-        embed: false
-
-  # ── Keyboard Extension ────────────────────────────────────────────────────
-  KeyboardExtension:
-    type: app-extension
+  ReviewReplyTests:
+    type: bundle.unit-test
     platform: iOS
-    deploymentTarget: "26.0"
-
-    entitlements:
-      path: KeyboardExtension/KeyboardExtension.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.com.reviewreply.shared
-
     sources:
-      - path: KeyboardExtension
-        excludes:
-          - "**/.DS_Store"
-
-    info:
-      path: KeyboardExtension/Info.plist
-      properties:
-        CFBundleDisplayName: ReviewReply Keys
-        NSExtension:
-          NSExtensionAttributes:
-            IsASCIICapable: false
-            PrefersRightToLeft: false
-            PrimaryLanguage: en-US
-            RequestsOpenAccess: false
-          NSExtensionPointIdentifier: com.apple.keyboard-service
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
-
+      - path: Tests/Unit
     settings:
       base:
-        PRODUCT_NAME: KeyboardExtension
-        PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply.keyboard
-        INFOPLIST_FILE: KeyboardExtension/Info.plist
-        SWIFT_VERSION: "6.0"
-        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        PRODUCT_NAME: ReviewReplyTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: ReviewReply
+
+  ReviewReplyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/UI
+    settings:
+      base:
+        PRODUCT_NAME: ReviewReplyUITests
+        PRODUCT_BUNDLE_IDENTIFIER: com.reviewreply.uitests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: ReviewReply
