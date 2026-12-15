@@ -1,0 +1,224 @@
+import Foundation
+import SwiftData
+import Synchronization
+import Testing
+@testable import ReviewReply
+
+/// Final class with only Sendable lets, so it is Sendable without unchecked escapes.
+private final class FakeGenerator: ReplyGenerating {
+    let state: AIAvailability
+    let behavior: @Sendable (ReplyRequest) throws -> [GeneratedReply]
+    let calls = Mutex(0)
+
+    init(state: AIAvailability = .available, behavior: @escaping @Sendable (ReplyRequest) throws -> [GeneratedReply]) {
+        self.state = state
+        self.behavior = behavior
+    }
+
+    func availability() -> AIAvailability { state }
+    func generate(_ request: ReplyRequest) async throws -> [GeneratedReply] {
+        calls.withLock { $0 += 1 }
+        return try behavior(request)
+    }
+    var callCount: Int { calls.withLock { $0 } }
+}
+
+private func ok(_ tone: ToneSnapshot) -> GeneratedReply {
+    GeneratedReply(tone: tone, outcome: .success(text: "Reply \(tone.name)", keyPoints: ["point"]))
+}
+
+/// Suspends inside `generate` so a second flow can try to start meanwhile.
+private final class SlowGenerator: ReplyGenerating {
+    let calls = Mutex(0)
+    func availability() -> AIAvailability { .available }
+    func generate(_ request: ReplyRequest) async throws -> [GeneratedReply] {
+        calls.withLock { $0 += 1 }
+        try await Task.sleep(for: .milliseconds(150))
+        return request.tones.map(ok)
+    }
+}
+
+private let toneA = ToneSnapshot(id: UUID(), name: "A", emoji: "🙏", instruction: "a")
+private let toneB = ToneSnapshot(id: UUID(), name: "B", emoji: "💼", instruction: "b")
+
+@MainActor
+private struct Harness {
+    let defaults = makeDefaults()
+    let context: ModelContext
+    let generator: FakeGenerator
+    let flow: ReplyFlow
+    let gate = GenerationGate()
+    var gateBusy: Bool { gate.isBusy }
+    var limiter: UsageLimiter { UsageLimiter(defaults: defaults) }
+
+    init(_ generator: FakeGenerator) throws {
+        context = ModelContext(try DataStore.inMemory(defaults: defaults))
+        self.generator = generator
+        flow = ReplyFlow(generator: generator, defaults: defaults, gate: gate, resolveLanguage: { _ in german })
+    }
+
+    func run(isPro: Bool = false, replacing: ReviewSession? = nil) async -> ReplyFlow.Output? {
+        await flow.generate(reviewText: "Great food, slow service.", platform: .google, customPlatformName: nil,
+                            starRating: 4, tones: [toneA, toneB], isPro: isPro, context: context, replacing: replacing)
+    }
+
+    func sessions() throws -> [ReviewSession] { try context.fetch(FetchDescriptor<ReviewSession>()) }
+}
+
+@MainActor
+@Suite struct ReplyFlowTests {
+    @Test func successSavesSessionAndUsesFreeReply() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        let out = try #require(await h.run())
+        #expect(out.failures.isEmpty)
+        #expect(out.session.responses.count == 2)
+        #expect(try h.sessions().count == 1)
+        #expect(!h.limiter.canGenerate(isPro: false))
+        #expect(h.flow.phase == .idle)
+    }
+
+    @Test func partialFailureKeepsSessionAndCountsFreeReply() async throws {
+        let h = try Harness(FakeGenerator { r in
+            [ok(r.tones[0]), GeneratedReply(tone: r.tones[1], outcome: .failure(.guardrail))]
+        })
+        let out = try #require(await h.run())
+        #expect(out.session.responses.count == 1)
+        #expect(out.failures.map(\.error) == [.guardrail])
+        #expect(!h.limiter.canGenerate(isPro: false))
+    }
+
+    @Test func allFailKeepsFreeReply() async throws {
+        let h = try Harness(FakeGenerator { _ in throw ReplyError.rateLimited })
+        #expect(await h.run() == nil)
+        #expect(h.flow.phase == .failed(.rateLimited))
+        #expect(try h.sessions().isEmpty)
+        #expect(h.limiter.canGenerate(isPro: false))
+    }
+
+    @Test func limitReachedBlocksSecondFreeReplyWithoutCallingGenerator() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        #expect(await h.run() != nil)
+        #expect(await h.run() == nil)
+        #expect(h.flow.phase == .limitReached)
+        #expect(h.generator.callCount == 1)
+    }
+
+    @Test func proBypassesLimit() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        #expect(await h.run(isPro: true) != nil)
+        #expect(await h.run(isPro: true) != nil)
+        #expect(h.generator.callCount == 2)
+    }
+
+    @Test func unavailableModelDoesNotGenerate() async throws {
+        let h = try Harness(FakeGenerator(state: .modelNotReady) { $0.tones.map(ok) })
+        #expect(await h.run() == nil)
+        #expect(h.flow.phase == .failed(.unavailable(.modelNotReady)))
+        #expect(h.generator.callCount == 0)
+        #expect(h.limiter.canGenerate(isPro: false))
+    }
+
+    @Test func regenerateReplacesResponsesInSameSession() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        let first = try #require(await h.run(isPro: true))
+        let oldIDs = Set(first.session.responses.map(\.id))
+        let second = try #require(await h.run(isPro: true, replacing: first.session))
+        #expect(second.session.id == first.session.id)
+        #expect(second.session.responses.count == 2)
+        #expect(oldIDs.isDisjoint(with: second.session.responses.map(\.id)))
+        #expect(try h.context.fetchCount(FetchDescriptor<SavedResponse>()) == 2)
+        #expect(try h.sessions().count == 1)
+    }
+
+    @Test func partialRegenerateKeepsFavoritesAndFailedTonesOldReplies() async throws {
+        let calls = Mutex(0)
+        let h = try Harness(FakeGenerator { r in
+            if calls.withLock({ $0 += 1; return $0 }) == 1 { return r.tones.map(ok) }
+            return r.tones.map { $0.id == toneB.id ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        })
+        let first = try #require(await h.run(isPro: true))
+        let oldA = try #require(first.session.responses.first { $0.toneID == toneA.id })
+        let oldB = try #require(first.session.responses.first { $0.toneID == toneB.id })
+        let out = try #require(await h.run(isPro: true, replacing: first.session))
+        // Tone B failed: its old reply stays. Tone A got a new reply: the old one is gone.
+        #expect(out.session.responses.contains { $0.id == oldB.id })
+        #expect(!out.session.responses.contains { $0.id == oldA.id })
+        #expect(out.session.responses.count == 2)
+        // A favorite survives even when its tone is regenerated.
+        let newA = try #require(out.session.responses.first { $0.toneID == toneA.id })
+        newA.isFavorite = true
+        let third = try #require(await h.run(isPro: true, replacing: out.session))
+        #expect(third.session.responses.contains { $0.id == newA.id })
+        #expect(third.session.responses.count == 3)
+    }
+
+    @Test func failedRegenerateKeepsOldReplies() async throws {
+        let calls = Mutex(0)
+        let h = try Harness(FakeGenerator { r in
+            if calls.withLock({ $0 += 1; return $0 }) > 1 { throw ReplyError.rateLimited }
+            return r.tones.map(ok)
+        })
+        let first = try #require(await h.run(isPro: true))
+        #expect(await h.run(isPro: true, replacing: first.session) == nil)
+        #expect(first.session.responses.count == 2)
+    }
+
+    @Test func sharedGateStopsSecondFlowFromRacingTheQuota() async throws {
+        let defaults = makeDefaults()
+        let context = ModelContext(try DataStore.inMemory(defaults: defaults))
+        let gen = SlowGenerator()
+        let gate = GenerationGate()
+        let a = ReplyFlow(generator: gen, defaults: defaults, gate: gate, resolveLanguage: { _ in german })
+        let b = ReplyFlow(generator: gen, defaults: defaults, gate: gate, resolveLanguage: { _ in german })
+        let first = Task { await a.generate(reviewText: "Slow", platform: .google, customPlatformName: nil, starRating: nil,
+                                            tones: [toneA], isPro: false, context: context) != nil }
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(gate.isBusy)
+        #expect(await b.generate(reviewText: "Slow", platform: .google, customPlatformName: nil, starRating: nil,
+                                 tones: [toneA], isPro: false, context: context) == nil)
+        #expect(await first.value)
+        #expect(!gate.isBusy)
+        #expect(gen.calls.withLock { $0 } == 1)
+        // After the first success the quota check blocks the second flow.
+        #expect(await b.generate(reviewText: "Slow", platform: .google, customPlatformName: nil, starRating: nil,
+                                 tones: [toneA], isPro: false, context: context) == nil)
+        #expect(b.phase == .limitReached)
+        #expect(gen.calls.withLock { $0 } == 1)
+    }
+
+    @Test func overLimitInputAndTonesAreRejectedInsideGenerate() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        let long = String(repeating: "a", count: PromptBuilder.reviewTextLimit + 1)
+        #expect(await h.flow.generate(reviewText: long, platform: .google, customPlatformName: nil, starRating: nil,
+                                      tones: [toneA], isPro: true, context: h.context) == nil)
+        #expect(h.flow.phase == .failed(.contextTooLong))
+        let many = (0..<(ToneValidation.maxEnabledTones + 1)).map { ToneSnapshot(id: UUID(), name: "T\($0)", emoji: "💼", instruction: "x") }
+        #expect(await h.flow.generate(reviewText: "ok", platform: .google, customPlatformName: nil, starRating: nil,
+                                      tones: many, isPro: true, context: h.context) == nil)
+        #expect(h.flow.phase == .failed(.tooManyTones))
+        #expect(h.generator.callCount == 0)
+        #expect(!h.gateBusy)
+    }
+}
+
+@MainActor
+@Suite struct RegenerateDeletedSessionTests {
+    @Test func sessionDeletedDuringRegenerateAbortsWithoutChargingOrOrphans() async throws {
+        let defaults = makeDefaults()
+        let context = ModelContext(try DataStore.inMemory(defaults: defaults))
+        let session = ReviewSession(platform: .google, reviewText: "Slow")
+        context.insert(session)
+        try context.save()
+        let flow = ReplyFlow(generator: SlowGenerator(), defaults: defaults, resolveLanguage: { _ in german })
+        let run = Task { await flow.generate(reviewText: "Slow", platform: .google, customPlatformName: nil, starRating: nil,
+                                             tones: [toneA], isPro: false, context: context, replacing: session) != nil }
+        try await Task.sleep(for: .milliseconds(40))
+        context.delete(session)
+        try context.save()
+        #expect(await run.value == false)
+        #expect(try context.fetchCount(FetchDescriptor<SavedResponse>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<ReviewSession>()) == 0)
+        #expect(UsageLimiter(defaults: defaults).canGenerate(isPro: false))
+        #expect(flow.phase == .idle)
+    }
+}
