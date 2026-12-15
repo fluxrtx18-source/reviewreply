@@ -1,0 +1,9 @@
+ReviewReply 2.0 on rakennettu alusta asti uudelleen.
+
+- Uusi, helpommin luettava ulkoasu
+- Vastaukset arvion kielellä, kun Apple Intelligence tukee sitä
+- Selkeät viestit, kun Apple Intelligence on pois päältä, latautumassa tai ei ole saatavilla laitteellasi
+- Jakolaajennus tallentaa vastauksensa historiaasi
+- Asetukset näyttää tilauksesi ja antaa sinun palauttaa ostokset ja hallita tilaustasi
+- Näppäimistölaajennus on poistettu
+- Saatavilla englanniksi, espanjaksi, saksaksi, ranskaksi, portugaliksi (Brasilia) ja turkiksi

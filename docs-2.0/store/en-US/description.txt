@@ -1,0 +1,27 @@
+Requires Apple Intelligence: an iPhone or iPad that supports Apple Intelligence, with Apple Intelligence turned on.
+
+ReviewReply helps small business owners answer customer reviews in a calm, professional voice.
+
+Paste a review from Google, Yelp, the App Store, TripAdvisor or anywhere else. ReviewReply writes one reply for each of your tones (Apologetic, Professional and Grateful to start) so you can pick the one that fits, copy it and post it.
+
+ON-DEVICE AND PRIVATE
+Replies are written by Apple's on-device model. Your review text is not uploaded, not stored on a server and not shared. No account, no analytics.
+
+YOUR TONES
+Edit the three starting tones or write your own with your own instructions: firm, warm, short, formal, whatever fits your business.
+
+HISTORY
+Every review and its replies are saved on your device. Search them, mark favorites and reuse your best answers.
+
+SHARE EXTENSION
+Select a review's text in another app, tap Share and choose ReviewReply to get replies without switching apps.
+
+REPLIES IN THE REVIEW'S LANGUAGE
+ReviewReply answers in the language of the review when Apple Intelligence supports that language.
+
+PRICING
+Free: 1 reply a day.
+ReviewReply Pro: unlimited replies. Monthly or yearly subscription; the yearly plan may include a free trial for new subscribers. Prices are shown in the app before you buy.
+
+Terms of Use: https://fluxrtx18-source.github.io/reviewreply/terms/
+Privacy Policy: https://fluxrtx18-source.github.io/reviewreply/privacy/

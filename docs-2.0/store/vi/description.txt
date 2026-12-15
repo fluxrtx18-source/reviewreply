@@ -1,0 +1,27 @@
+Yêu cầu Apple Intelligence: iPhone hoặc iPad hỗ trợ Apple Intelligence và đã bật Apple Intelligence.
+
+ReviewReply giúp chủ doanh nghiệp nhỏ trả lời đánh giá của khách hàng bằng giọng điệu điềm tĩnh và chuyên nghiệp.
+
+Dán một đánh giá từ Google, Yelp, App Store, TripAdvisor hoặc bất kỳ nơi nào khác. ReviewReply viết một câu trả lời cho từng giọng điệu của bạn (mặc định gồm Xin lỗi, Chuyên nghiệp và Biết ơn) để bạn chọn câu phù hợp nhất, sao chép và đăng tải.
+
+TRÊN THIẾT BỊ VÀ RIÊNG TƯ
+Câu trả lời được viết bởi mô hình trên thiết bị của Apple. Nội dung đánh giá của bạn không được tải lên, không lưu trên máy chủ và không bị chia sẻ. Không cần tài khoản, không theo dõi phân tích.
+
+GIỌNG ĐIỆU CỦA BẠN
+Chỉnh sửa ba giọng điệu mặc định hoặc tự tạo giọng điệu mới kèm hướng dẫn riêng: dứt khoát, ấm áp, ngắn gọn, trang trọng — bất cứ phong cách nào phù hợp với doanh nghiệp của bạn.
+
+LỊCH SỬ
+Mỗi đánh giá và các câu trả lời đều được lưu trên thiết bị của bạn. Tìm kiếm, đánh dấu mục yêu thích và dùng lại những câu trả lời hay nhất.
+
+TIỆN ÍCH CHIA SẺ
+Chọn nội dung đánh giá trong một ứng dụng khác, chạm Chia sẻ và chọn ReviewReply để nhận câu trả lời mà không cần chuyển ứng dụng.
+
+TRẢ LỜI THEO NGÔN NGỮ CỦA ĐÁNH GIÁ
+ReviewReply trả lời bằng đúng ngôn ngữ của đánh giá khi Apple Intelligence hỗ trợ ngôn ngữ đó.
+
+GIÁ CẢ
+Miễn phí: 1 câu trả lời mỗi ngày.
+ReviewReply Pro: không giới hạn câu trả lời. Gói đăng ký theo tháng hoặc theo năm; gói năm có thể đi kèm thời gian dùng thử miễn phí cho người đăng ký mới. Giá được hiển thị trong ứng dụng trước khi bạn mua.
+
+Điều khoản sử dụng: https://fluxrtx18-source.github.io/reviewreply/terms/
+Chính sách quyền riêng tư: https://fluxrtx18-source.github.io/reviewreply/privacy/

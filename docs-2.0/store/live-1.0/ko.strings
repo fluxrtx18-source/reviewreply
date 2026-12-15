@@ -1,0 +1,6 @@
+"description" = "고객 리뷰에 전문적인 AI 답장을 즉시 작성해 보세요. 우리 커스텀 키보드 확장을 통해 어디에서나 편리하게 사용할 수 있습니다.\n\nReviewReply는 비즈니스 오너와 커뮤니티 매니저를 위한 강력한 도구로, Google 비즈니스, Yelp, App Store 리뷰에 대해 공감과 맥락을 반영한 답장을 신속하게 생성합니다. 즐겨 쓰는 앱을 벗어나지 않고도 AI가 작성한 답장을 활용할 수 있습니다.\n\n주요 기능:\n- AI 기반 생성: 최신 언어 모델로 몇 초 만에 전문적인 답장을 생성합니다.\n- 커스텀 키보드 확장: 생성된 답장을 바로 리뷰 사이트에 붙여넣기 가능, 앱 전환 불필요.\n- 공유 확장: Google Maps 또는 Yelp에서 리뷰 텍스트를 공유해 즉시 답변 생성.\n- 톤 맞춤: Professional(전문적), Apologetic(사과형), Grateful(감사형) 중 브랜드 음색에 맞게 선택.\n- 플랫폼 최적화: Google, Yelp, TripAdvisor 등 맥락별 로직 적용.\n- 톤 에디터: 브랜드 개성을 위한 AI 명령어 커스텀 생성.\n- 히스토리 트래킹: 모든 상호작용 로그 저장, 마음에 드는 답장은 즐겨찾기.\n- 감성 분석: 별점 연동으로 AI가 응답 전략을 조정합니다.\n\n소기업 운영자나 지원 담당자이든, ReviewReply는 최소한의 노력으로 5성 평판 유지를 도와드립니다. 매끄러운 iOS 연동으로 워크플로를 간소화하고, AI가 글쓰기를 처리하는 동안 비즈니스 성장에 집중하세요.\n\n지금 ReviewReply를 다운로드하고 고객 서비스 워크플로를 혁신하세요!\n\n이용 약관: https://keyboardextension.forvibe.app/terms-of-use";
+"keywords" = "구글,옐프,맵,트립어드바이저,고객지원,매니저,키보드확장,확장,작성,드래프트,로컬,오너,프로";
+"marketingUrl" = "https://keyboardextension.forvibe.app";
+"promotionalText" = "비즈니스 평판 관리 시간 절약. 키보드에서 바로 Google/Yelp 리뷰에 대해 완벽하고 전문적인 답장을 AI로 초안 작성하세요.";
+"supportUrl" = "https://keyboardextension.forvibe.app";
+"whatsNew" = "초기 출시! AI 기반 리뷰 응답, 커스텀 키보드 확장, 톤 맞춤, Google Maps/옐프에서의 원클릭 공유 기능 포함";

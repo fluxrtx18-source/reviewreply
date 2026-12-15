@@ -1,0 +1,9 @@
+ReviewReply 2.0 baştan sona yeniden inşa edildi.
+
+- Daha kolay okunan yeni tasarım
+- Apple Intelligence desteklediğinde yorumun dilinde yanıtlar
+- Apple Intelligence kapalıyken, indirilirken veya cihazınızda kullanılamıyorken net mesajlar
+- Paylaşım uzantısı yanıtlarını geçmişinize kaydeder
+- Ayarlar planınızı gösterir, satın alımları geri yüklemenizi ve aboneliğinizi yönetmenizi sağlar
+- Klavye uzantısı kaldırıldı
+- İngilizce, İspanyolca, Almanca, Fransızca, Portekizce (Brezilya) ve Türkçe olarak kullanılabilir

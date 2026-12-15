@@ -1,0 +1,9 @@
+ReviewReply 2.0 is rebuilt from the ground up.
+
+- New design that is easier to read
+- Replies in the review's language when Apple Intelligence supports it
+- Clear messages when Apple Intelligence is off, downloading or not available on your device
+- Share extension saves its replies to your history
+- Settings shows your plan, lets you restore purchases and manage your subscription
+- The keyboard extension has been removed
+- Available in English, Spanish, German, French, Portuguese (Brazil) and Turkish

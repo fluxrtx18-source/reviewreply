@@ -1,0 +1,9 @@
+ReviewReply 2.0 dibina semula dari awal.
+
+- Reka bentuk baharu yang lebih mudah dibaca
+- Balasan dalam bahasa ulasan apabila Apple Intelligence menyokongnya
+- Mesej yang jelas apabila Apple Intelligence dimatikan, sedang dimuat turun atau tidak tersedia pada peranti anda
+- Sambungan kongsi menyimpan balasannya ke sejarah anda
+- Tetapan memaparkan pelan anda, membolehkan anda memulihkan pembelian dan mengurus langganan anda
+- Sambungan papan kekunci telah dialih keluar
+- Tersedia dalam bahasa Inggeris, Sepanyol, Jerman, Perancis, Portugis (Brazil) dan Turki

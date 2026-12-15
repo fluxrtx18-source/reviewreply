@@ -1,0 +1,9 @@
+ReviewReply 2.0 wurde von Grund auf neu entwickelt.
+
+- Neues Design, das leichter zu lesen ist
+- Antworten in der Sprache der Bewertung, wenn Apple Intelligence sie unterstützt
+- Klare Hinweise, wenn Apple Intelligence ausgeschaltet ist, geladen wird oder auf Ihrem Gerät nicht verfügbar ist
+- Die Teilen-Erweiterung speichert Antworten im Verlauf
+- Die Einstellungen zeigen Ihren Tarif und ermöglichen es, Käufe wiederherzustellen und Ihr Abo zu verwalten
+- Die Tastaturerweiterung wurde entfernt
+- Verfügbar auf Englisch, Spanisch, Deutsch, Französisch, Portugiesisch (Brasilien) und Türkisch

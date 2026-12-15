@@ -1,0 +1,9 @@
+ReviewReply 2.0 a été entièrement reconstruit.
+
+- Nouveau design plus facile à lire
+- Réponses dans la langue de l'avis lorsque Apple Intelligence la prend en charge
+- Messages clairs lorsque Apple Intelligence est désactivé, en cours de téléchargement ou non disponible sur votre appareil
+- L'extension de partage enregistre ses réponses dans votre historique
+- Réglages affiche votre forfait et vous permet de restaurer vos achats et de gérer votre abonnement
+- L'extension de clavier a été retirée
+- Disponible en anglais, espagnol, allemand, français, portugais (Brésil) et turc

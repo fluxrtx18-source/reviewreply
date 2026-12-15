@@ -1,0 +1,9 @@
+ReviewReply 2.0 zostało zbudowane od podstaw na nowo.
+
+- Nowy wygląd, który łatwiej się czyta
+- Odpowiedzi w języku opinii, gdy Apple Intelligence go obsługuje
+- Czytelne komunikaty, gdy Apple Intelligence jest wyłączone, pobierane lub niedostępne na Twoim urządzeniu
+- Rozszerzenie udostępniania zapisuje odpowiedzi w Twojej historii
+- Ustawienia pokazują Twój plan i pozwalają przywrócić zakupy oraz zarządzać subskrypcją
+- Usunięto rozszerzenie klawiatury
+- Dostępna po angielsku, hiszpańsku, niemiecku, francusku, portugalsku (Brazylia) i turecku

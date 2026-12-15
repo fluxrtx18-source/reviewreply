@@ -1,0 +1,9 @@
+A ReviewReply 2.0 alapjaitól újjáépült.
+
+- Új, könnyebben olvasható kialakítás
+- Válaszok az értékelés nyelvén, ha az Apple Intelligence támogatja
+- Egyértelmű üzenetek, ha az Apple Intelligence ki van kapcsolva, letöltés alatt áll vagy nem érhető el az eszközén
+- A megosztási bővítmény az előzmények közé menti a válaszait
+- A Beállítások megjeleníti a csomagját, lehetővé teszi a vásárlások visszaállítását és az előfizetés kezelését
+- A billentyűzetbővítmény eltávolításra került
+- Elérhető angol, spanyol, német, francia, portugál (Brazília) és török nyelven

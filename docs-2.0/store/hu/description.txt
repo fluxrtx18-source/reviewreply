@@ -1,0 +1,27 @@
+Apple Intelligence szükséges: olyan iPhone vagy iPad, amely támogatja az Apple Intelligence funkciót, bekapcsolt Apple Intelligence mellett.
+
+A ReviewReply segít a kisvállalkozások tulajdonosainak nyugodt, szakszerű hangnemben válaszolni az ügyfélértékelésekre.
+
+Illesszen be egy értékelést a Google, a Yelp, az App Store, a TripAdvisor vagy bármely más felületről. A ReviewReply minden hangneméhez ír egy választ (kezdetben Bocsánatkérő, Szakszerű és Hálás), így kiválaszthatja a leginkább megfelelőt, kimásolhatja és közzéteheti.
+
+ESZKÖZÖN ÉS PRIVÁT MÓDON
+A válaszokat az Apple eszközön futó modellje írja. Az értékelés szövege nem kerül feltöltésre, nem tárolódik szerveren, és nem osztódik meg. Nincs fiók, nincs analitika.
+
+AZ ÖN HANGNEMEI
+Szerkessze a három kiinduló hangnemet, vagy hozzon létre sajátokat saját utasításokkal: határozott, barátságos, rövid, hivatalos – bármi, ami illik vállalkozásához.
+
+ELŐZMÉNYEK
+Minden értékelés és annak válaszai az eszközén tárolódnak. Keressen bennük, jelöljön meg kedvenceket, és használja újra legjobb válaszait.
+
+MEGOSZTÁSI BŐVÍTMÉNY
+Jelölje ki egy értékelés szövegét egy másik alkalmazásban, koppintson a Megosztás gombra, majd válassza a ReviewReply lehetőséget, hogy alkalmazásváltás nélkül kapjon válaszokat.
+
+VÁLASZOK AZ ÉRTÉKELÉS NYELVÉN
+A ReviewReply az értékelés nyelvén válaszol, ha az Apple Intelligence támogatja az adott nyelvet.
+
+ÁRAZÁS
+Ingyenes: napi 1 válasz.
+ReviewReply Pro: korlátlan válasz. Havi vagy éves előfizetés; az éves csomag új előfizetők számára ingyenes próbaidőszakot tartalmazhat. Az árak a vásárlás előtt megjelennek az alkalmazásban.
+
+Felhasználási feltételek: https://fluxrtx18-source.github.io/reviewreply/terms/
+Adatvédelmi irányelvek: https://fluxrtx18-source.github.io/reviewreply/privacy/

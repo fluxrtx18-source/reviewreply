@@ -1,0 +1,27 @@
+Vyžaduje Apple Intelligence: iPhone alebo iPad podporujúci Apple Intelligence so zapnutým Apple Intelligence.
+
+ReviewReply pomáha majiteľom malých firiem odpovedať na recenzie zákazníkov pokojným a profesionálnym hlasom.
+
+Vložte recenziu z Google, Yelp, App Store, TripAdvisor alebo odkiaľkoľvek inak. ReviewReply napíše jednu odpoveď pre každý z vašich tónov (na začiatok Ospravedlňujúci, Profesionálny a Vďačný), takže si môžete vybrať tú najvhodnejšiu, skopírovať ju a zverejniť.
+
+NA ZARIADENÍ A V SÚKROMÍ
+Odpovede píše lokálny model Apple priamo na vašom zariadení. Text vašej recenzie sa nikam nenahráva, neukladá na server a nezdieľa. Bez účtu, bez analytiky.
+
+VAŠE TÓNY
+Upravte tri počiatočné tóny alebo si vytvorte vlastné s vlastnými pokynmi: rázny, vrúcny, stručný, formálny – čokoľvek vyhovuje vašej firme.
+
+HISTÓRIA
+Každá recenzia a jej odpovede sa ukladajú na vašom zariadení. Vyhľadávajte v nich, označujte obľúbené a opätovne používajte svoje najlepšie odpovede.
+
+ROZŠÍRENIE NA ZDIEĽANIE
+Označte text recenzie v inej aplikácii, klepnite na Zdieľať a vyberte ReviewReply, aby ste získali odpovede bez prepínania aplikácií.
+
+ODPOVEDE V JAZYKU RECENZIE
+ReviewReply odpovedá v jazyku recenzie, keď Apple Intelligence tento jazyk podporuje.
+
+CENY
+Zadarmo: 1 odpoveď denne.
+ReviewReply Pro: neobmedzené odpovede. Mesačné alebo ročné predplatné; ročný plán môže pre nových predplatiteľov zahŕňať bezplatnú skúšobnú dobu. Ceny sa zobrazujú v aplikácii pred nákupom.
+
+Podmienky používania: https://fluxrtx18-source.github.io/reviewreply/terms/
+Zásady ochrany súkromia: https://fluxrtx18-source.github.io/reviewreply/privacy/

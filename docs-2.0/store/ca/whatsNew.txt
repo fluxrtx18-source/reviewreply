@@ -1,0 +1,9 @@
+ReviewReply 2.0 s'ha reconstruït des de zero.
+
+- Nou disseny més fàcil de llegir
+- Respostes en l'idioma de la ressenya quan Apple Intelligence hi dona suport
+- Missatges clars quan Apple Intelligence està desactivat, es baixa o no està disponible al teu dispositiu
+- L'extensió de compartició desa les respostes a l'historial
+- La configuració mostra el teu pla i et permet restaurar compres i gestionar la subscripció
+- S'ha eliminat l'extensió de teclat
+- Disponible en anglès, espanyol, alemany, francès, portuguès (Brasil) i turc

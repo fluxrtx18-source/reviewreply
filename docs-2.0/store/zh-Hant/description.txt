@@ -1,0 +1,27 @@
+需要 Apple Intelligence：支援 Apple Intelligence 且已開啟 Apple Intelligence 的 iPhone 或 iPad。
+
+ReviewReply 協助小型企業主以冷靜、專業的口吻回覆顧客評論。
+
+貼上來自 Google、Yelp、App Store、TripAdvisor 或任何其他平台的評論。ReviewReply 會依照你的每種語氣各撰寫一則回覆（預設提供「致歉」、「專業」與「感謝」三種），讓你挑選最適合的一則，複製並張貼。
+
+裝置端運算，兼顧隱私
+回覆由 Apple 裝置端模型直接撰寫。你的評論文字不會上傳、不會儲存在伺服器上，也不會與他人分享。無需帳號，沒有數據分析追蹤。
+
+你的專屬語氣
+編輯三種預設語氣，或依據你的指示自訂語氣：堅定、溫暖、簡短、正式，任何符合你品牌風格的語氣都可以。
+
+歷史紀錄
+每則評論及其回覆都會儲存在你的裝置上。可隨時搜尋、加入最愛，並重複使用你最滿意的回覆。
+
+分享延伸功能
+在其他 App 中選取評論文字，點一下「分享」並選擇 ReviewReply，無需切換 App 就能取得回覆。
+
+以評論語言回覆
+只要 Apple Intelligence 支援該語言，ReviewReply 就會以評論的語言回覆。
+
+價格方案
+免費版：每天 1 則回覆。
+ReviewReply Pro：無限次回覆。提供月繳或年繳訂閱；新訂戶選擇年繳方案可能享有免費試用期。購買前會在 App 內顯示價格。
+
+使用條款: https://fluxrtx18-source.github.io/reviewreply/terms/
+隱私權政策: https://fluxrtx18-source.github.io/reviewreply/privacy/

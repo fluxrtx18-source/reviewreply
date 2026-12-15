@@ -1,0 +1,7 @@
+ReviewReply writes replies with Apple's on-device Foundation Models. Generating replies requires a device that supports Apple Intelligence with Apple Intelligence turned on (Settings > Apple Intelligence & Siri). On other devices the app explains this, keeps history and settings usable, and disables purchase; Restore Purchases stays available.
+
+How to test: open the app, finish the three onboarding pages, paste any review text on the Compose tab and tap "Write replies". The free plan allows 1 reply per day; after that an inline card says today's free reply is used, and its "See Pro" button opens the paywall. Restore Purchases and Manage Subscription are on the Settings tab (Plan section) and at the bottom of the paywall; Restore Purchases is also on the last onboarding page. Subscriptions: com.reviewreply.monthly and com.reviewreply.annual (group "ReviewReply Pro").
+
+The Share extension accepts selected text: select a review's text in Notes or Safari, tap Share, choose ReviewReply.
+
+No account or login. No network use except the App Store for purchases.

@@ -1,0 +1,9 @@
+ReviewReply 2.0 izgrađen je iz temelja.
+
+- Novi dizajn koji je lakši za čitanje
+- Odgovori na jeziku recenzije kada ga Apple Intelligence podržava
+- Jasne poruke kada je Apple Intelligence isključen, preuzima se ili nije dostupan na vašem uređaju
+- Proširenje za dijeljenje sprema odgovore u vašu povijest
+- Postavke prikazuju vaš plan te omogućuju vraćanje kupnji i upravljanje pretplatom
+- Proširenje tipkovnice je uklonjeno
+- Dostupno na engleskom, španjolskom, njemačkom, francuskom, portugalskom (Brazil) i turskom

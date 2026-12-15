@@ -1,0 +1,27 @@
+Requer Apple Intelligence: um iPhone ou iPad compatível com Apple Intelligence, com Apple Intelligence ativa.
+
+O ReviewReply ajuda proprietários de pequenos negócios a responder às avaliações de clientes com uma voz calma e profissional.
+
+Cole uma avaliação do Google, Yelp, App Store, TripAdvisor ou de qualquer outro local. O ReviewReply escreve uma resposta para cada um dos seus tons (Pedido de Desculpa, Profissional e Grato para começar), para que possa escolher a mais adequada, copiá-la e publicá-la.
+
+NO DISPOSITIVO E PRIVADO
+As respostas são escritas pelo modelo integrado da Apple no seu dispositivo. O texto da avaliação não é carregado, não fica guardado em nenhum servidor e não é partilhado. Sem conta, sem analítica.
+
+OS SEUS TONS
+Edite os três tons iniciais ou escreva os seus com as suas próprias instruções: firme, caloroso, curto, formal — o que melhor se ajustar ao seu negócio.
+
+HISTÓRICO
+Cada avaliação e as respetivas respostas ficam guardadas no seu dispositivo. Pesquise, marque favoritas e reutilize as suas melhores respostas.
+
+EXTENSÃO DE PARTILHA
+Selecione o texto de uma avaliação noutra aplicação, toque em Partilhar e escolha ReviewReply para obter respostas sem mudar de aplicação.
+
+RESPOSTAS NO IDIOMA DA AVALIAÇÃO
+O ReviewReply responde no idioma da avaliação quando a Apple Intelligence suporta esse idioma.
+
+PREÇOS
+Grátis: 1 resposta por dia.
+ReviewReply Pro: respostas ilimitadas. Subscrição mensal ou anual; o plano anual pode incluir um período experimental gratuito para novos subscritores. Os preços são apresentados na aplicação antes da compra.
+
+Termos de Utilização: https://fluxrtx18-source.github.io/reviewreply/terms/
+Política de Privacidade: https://fluxrtx18-source.github.io/reviewreply/privacy/

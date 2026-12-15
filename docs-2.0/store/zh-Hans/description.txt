@@ -1,0 +1,27 @@
+需要 Apple Intelligence：支持 Apple Intelligence 且已开启 Apple Intelligence 的 iPhone 或 iPad。
+
+ReviewReply 帮助小型企业主以冷静、专业的口吻回复客户评价。
+
+粘贴来自 Google、Yelp、App Store、TripAdvisor 或其他平台的评价。ReviewReply 会按你的每种语气各写一条回复（初始提供“致歉”“专业”和“感谢”三种），方便你挑选最合适的一条，复制并发布。
+
+设备端处理，保护隐私
+回复由 Apple 设备端模型直接生成。你的评价内容不会上传，不会存储在服务器上，也不会被共享。无需账号，无数据分析追踪。
+
+你的专属语气
+编辑三种初始语气，或按你的要求自建语气：坚定、温暖、简短、正式，怎么适合你的生意就怎么来。
+
+历史记录
+每条评价及其回复都保存在你的设备上。支持搜索、收藏，方便随时复用你最满意的回复。
+
+共享扩展
+在其他 App 中选中评价文本，轻点“共享”并选择 ReviewReply，无需切换 App 即可获取回复。
+
+按评价语言回复
+只要 Apple Intelligence 支持评价所用的语言，ReviewReply 就会使用该语言回复。
+
+价格说明
+免费版：每天 1 条回复。
+ReviewReply Pro：不限回复次数。提供按月或按年订阅；新订阅用户选择年付方案可能享有免费试用期。购买前会在 App 内显示具体价格。
+
+使用条款: https://fluxrtx18-source.github.io/reviewreply/terms/
+隐私政策: https://fluxrtx18-source.github.io/reviewreply/privacy/

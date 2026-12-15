@@ -1,0 +1,27 @@
+Apple Intelligence 필요: Apple Intelligence를 지원하는 iPhone 또는 iPad에서 Apple Intelligence가 켜져 있어야 합니다.
+
+ReviewReply는 소상공인이 고객 리뷰에 차분하고 전문적인 어조로 답변할 수 있도록 돕습니다.
+
+Google, Yelp, App Store, TripAdvisor 등 어디서나 리뷰를 붙여넣으세요. ReviewReply가 설정된 각 어조(기본으로 사과, 전문적, 감사 어조 제공)에 맞춰 답변을 하나씩 작성하므로, 가장 잘 맞는 답변을 골라 복사해 바로 게시할 수 있습니다.
+
+기기 내 처리 및 개인정보 보호
+답변은 기기에서 실행되는 Apple의 온디바이스 모델이 작성합니다. 리뷰 내용은 업로드되지 않으며 서버에 저장되거나 공유되지 않습니다. 계정도, 분석 도구도 없습니다.
+
+나만의 어조
+기본 어조 세 가지를 수정하거나 직접 지침을 작성해 새 어조를 만들 수 있습니다. 단호하게, 따뜻하게, 간결하게, 격식 있게 등 매장에 맞게 설정하세요.
+
+기록
+모든 리뷰와 답변은 기기에 저장됩니다. 검색하고 즐겨찾기에 표시해 가장 잘 쓴 답변을 다시 활용하세요.
+
+공유 확장 프로그램
+다른 앱에서 리뷰 텍스트를 선택하고 공유를 탭한 뒤 ReviewReply를 선택하면 앱을 전환하지 않고도 답변을 받을 수 있습니다.
+
+리뷰 언어로 답변
+Apple Intelligence가 지원하는 언어라면 ReviewReply가 해당 리뷰의 언어로 답변합니다.
+
+요금
+무료: 하루 1회 답변.
+ReviewReply Pro: 무제한 답변. 월간 또는 연간 구독으로 이용할 수 있으며, 연간 플랜은 신규 구독자에게 무료 체험을 제공할 수 있습니다. 가격은 구매 전 앱에서 확인할 수 있습니다.
+
+이용약관: https://fluxrtx18-source.github.io/reviewreply/terms/
+개인정보 처리방침: https://fluxrtx18-source.github.io/reviewreply/privacy/
