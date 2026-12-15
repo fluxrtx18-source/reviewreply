@@ -23,7 +23,10 @@ struct ComposeView: View {
     private enum Field { case review, platform }
     @FocusState private var focus: Field?
     @State private var showTones = false
-    private var editorFocused: Bool { focus != nil }
+    /// Tracks the on-screen keyboard: it can close while a field keeps focus (a tap on the stars,
+    /// an interactive scroll dismiss), and the compact typing layout must follow the keyboard, not focus.
+    @State private var keyboardVisible = false
+    private var editorFocused: Bool { focus != nil && keyboardVisible }
 
     init(env: AppEnvironment, draft: Binding<InboxItem?>, openTones: @escaping () -> Void) {
         self.env = env
@@ -93,6 +96,14 @@ struct ComposeView: View {
                 quotaTick += 1
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+            // A hardware keyboard on iPad shows only the short shortcuts bar; that is not the software keyboard.
+            let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect ?? .zero
+            // The frame also changes while the keyboard slides off screen; only an on-screen frame counts.
+            let screenHeight = (note.object as? UIScreen)?.bounds.height ?? .infinity
+            keyboardVisible = frame.height > 120 && frame.minY < screenHeight - 1
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
         .onChange(of: draft, initial: true) { _, _ in applyDraft() }
         .onChange(of: reviewText) { _, new in
             guard new.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
