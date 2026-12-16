@@ -17,7 +17,7 @@ struct RootTabView: View {
     var body: some View {
         TabView(selection: $selection) {
             Tab(value: Screen.compose) {
-                ComposeView(env: env, draft: $draft) { selection = .settings }
+                ComposeView(env: env, draft: $draft, draftsConsumed: importInbox) { selection = .settings }
             } label: { tabLabel("Compose", "square.and.pencil") }
             Tab(value: Screen.history) { HistoryView(env: env, onWriteReply: { selection = .compose }) } label: { tabLabel("History", "clock") }
             Tab(value: Screen.settings) { SettingsView(env: env) } label: { tabLabel("Settings", "gearshape") }
@@ -43,7 +43,8 @@ struct RootTabView: View {
             .withRenderingMode(.alwaysTemplate)
     }
 
-    /// Imports finished share results; the first K6 draft opens pre-filled in Compose.
+    /// Imports finished share results; the oldest unconsumed K6 draft opens pre-filled in Compose;
+    /// Compose calls this again after each draft is consumed, so the next one follows.
     private func importInbox() {
         guard let result = try? env.inbox?.importPending(into: context) else { return }
         if draft == nil, let d = result.drafts.first {

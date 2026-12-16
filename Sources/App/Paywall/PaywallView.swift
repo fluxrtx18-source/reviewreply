@@ -44,7 +44,7 @@ struct PaywallView: View {
                         .foregroundStyle(Theme.marigold).padding(.top, Theme.Spacing.xl)
                     Text("Unlimited replies").font(Theme.display()).foregroundStyle(Theme.cream)
                         .accessibilityAddTraits(.isHeader)
-                    Text("Free: 1 generation per day, up to \(ToneValidation.maxEnabledTones) replies")
+                    Text("Free: 1 review per day, up to \(ToneValidation.maxEnabledTones) replies")
                         .foregroundStyle(Theme.creamSecondary)
                     if store.isPro { proCard } else { comparison; purchaseSection }
                     // Pushes the buy block and the legal row to the bottom; at accessibility sizes everything just scrolls.
@@ -82,7 +82,7 @@ struct PaywallView: View {
     @ViewBuilder private var comparison: some View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
         layout {
-            column("Free", "1 generation a day")
+            column("Free", "1 review a day")
             Rectangle().fill(Theme.cream.opacity(0.14)).frame(width: typeSize.isAccessibilitySize ? nil : 1,
                                                              height: typeSize.isAccessibilitySize ? 1 : nil)
             column("Pro", "Unlimited", systemImage: "infinity", valueTint: Theme.marigold)
@@ -214,6 +214,9 @@ struct PaywallView: View {
         return Text(text).font(.caption).foregroundStyle(Theme.cream.opacity(0.65)).multilineTextAlignment(.center)
     }
 
+    /// .footnote is 12 pt below Large; the legal row must stay >= 13 pt (SPEC).
+    @ScaledMetric(relativeTo: .footnote) private var legalSize: CGFloat = 13
+
     private var legalLinks: some View {
         VStack(spacing: 0) {
             ViewThatFits(in: .horizontal) {
@@ -226,7 +229,7 @@ struct PaywallView: View {
             }
             RestoreResult(onGreen: true)
         }
-        .font(.footnote.weight(.semibold)).tint(Theme.creamSecondary).foregroundStyle(Theme.creamSecondary)
+        .font(.system(size: max(13, legalSize), weight: .semibold)).tint(Theme.creamSecondary).foregroundStyle(Theme.creamSecondary)
         .frame(maxWidth: .infinity)
     }
 

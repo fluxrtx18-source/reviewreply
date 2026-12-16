@@ -34,6 +34,9 @@ final class ReviewSession {
     var createdAt: Date
     /// J2: tones that failed in the last charged generation of this review; only these can be retried free.
     var freeRetryTones: [ToneSnapshot] = []
+    /// Tone id string -> language code of the charged attempt where that tone last failed. A free retry uses it, so a later
+    /// regenerate (which changes `languageCode`) cannot change the retry language. Missing entry = legacy, use `languageCode`.
+    var freeRetryLanguages: [String: String] = [:]
     @Relationship(deleteRule: .cascade, inverse: \SavedResponse.session)
     var responses: [SavedResponse] = []
 

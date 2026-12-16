@@ -2,6 +2,28 @@ import Foundation
 import Observation
 import StoreKit
 
+/// Purchase and restore failures shown to the user: three catalog messages instead of StoreKit's raw text.
+enum StoreFailure: Equatable {
+    case network, unavailable, other
+
+    init(_ error: Error) {
+        switch error {
+        case is URLError, StoreKitError.networkError: self = .network
+        case Product.PurchaseError.purchaseNotAllowed, Product.PurchaseError.productUnavailable,
+             StoreKitError.notAvailableInStorefront: self = .unavailable
+        default: self = .other
+        }
+    }
+
+    var message: String {
+        switch self {
+        case .network: String(localized: "No connection. Check your internet and try again.")
+        case .unavailable: String(localized: "This purchase isn't available right now. Try again later.")
+        case .other: String(localized: "Something went wrong. Please try again.")
+        }
+    }
+}
+
 /// Pro state, products and purchase flow. The snapshot is mirrored into the App Group for the extension.
 @MainActor @Observable
 final class EntitlementStore {
@@ -109,7 +131,7 @@ final class EntitlementStore {
                 purchaseState = .idle
             }
         } catch {
-            purchaseState = .failed(error.localizedDescription)
+            purchaseState = .failed(StoreFailure(error).message)
         }
     }
 
@@ -123,7 +145,7 @@ final class EntitlementStore {
         } catch StoreKitError.userCancelled {
             restoreState = .idle
         } catch {
-            restoreState = .failed(error.localizedDescription)
+            restoreState = .failed(StoreFailure(error).message)
         }
     }
 

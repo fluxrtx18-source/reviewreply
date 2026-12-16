@@ -53,7 +53,7 @@ struct ReplyFlowStatus: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Label(error.message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning)
                     if ReplyFlow.showsFreeUnusedNote(for: error, isPro: entitlements.isPro, freeRetry: freeRetry) {
-                        Text("Your free generation wasn't used.").font(.footnote).foregroundStyle(Theme.secondaryText)
+                        Text("Your free review wasn't used.").font(.footnote).foregroundStyle(Theme.secondaryText)
                     }
                     if case .unavailable = error {} else {
                         Button("Retry", action: retry).frame(minHeight: Theme.minTapHeight)
@@ -62,8 +62,9 @@ struct ReplyFlowStatus: View {
                 .card()
             case .limitReached where !entitlements.isPro:
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                    Text("Today's free generation is used.").font(Theme.headline()).foregroundStyle(Theme.text)
-                    Text("Pro gives you unlimited replies.").foregroundStyle(Theme.secondaryText)
+                    Text("Today's free review is used.").font(Theme.headline()).foregroundStyle(Theme.text)
+                    Text("Regenerating counts as a new review.").foregroundStyle(Theme.secondaryText)
+                    Text("Pro removes the daily limit.").foregroundStyle(Theme.secondaryText)
                     Button("See Pro") { showPaywall = true }.font(Theme.headline()).frame(minHeight: Theme.minTapHeight)
                 }
                 .card()

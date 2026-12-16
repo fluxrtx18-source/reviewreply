@@ -82,7 +82,7 @@ struct OnboardingView: View {
                 if store.isPro {
                     Label("You have ReviewReply Pro. Thank you.", systemImage: "checkmark.seal.fill").font(Theme.headline()).foregroundStyle(Theme.success).card()
                 } else {
-                    Text("The free plan includes 1 generation per day, up to \(ToneValidation.maxEnabledTones) replies.").foregroundStyle(Theme.secondaryText)
+                    Text("The free plan includes 1 review per day, up to \(ToneValidation.maxEnabledTones) replies.").foregroundStyle(Theme.secondaryText)
                 }
             } else {
                 AvailabilityBanner(availability: availability) { availability = AIAvailability.current() }

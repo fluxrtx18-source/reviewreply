@@ -548,36 +548,36 @@
         }
       }
     },
-    "1 generation a day" : {
+    "1 review a day" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 generación al día"
+            "value" : "1 reseña al día"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 Generierung pro Tag"
+            "value" : "1 Bewertung pro Tag"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 génération par jour"
+            "value" : "1 avis par jour"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 geração por dia"
+            "value" : "1 avaliação por dia"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Günde 1 üretim"
+            "value" : "Günde 1 yorum"
           }
         }
       }
@@ -1809,104 +1809,104 @@
         }
       }
     },
-    "Free: 1 generation left today" : {
+    "Free: 1 review left today" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis: te queda 1 generación hoy"
+            "value" : "Gratis: te queda 1 reseña hoy"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos: heute noch 1 Generierung"
+            "value" : "Kostenlos: heute noch 1 Bewertung"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit : 1 génération restante aujourd’hui"
+            "value" : "Gratuit : 1 avis restant aujourd’hui"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis: resta 1 geração hoje"
+            "value" : "Grátis: resta 1 avaliação hoje"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz: bugün 1 hakkınız var"
+            "value" : "Ücretsiz: bugün 1 yorum hakkınız var"
           }
         }
       }
     },
-    "Free: 1 generation per day, up to %lld replies" : {
+    "Free: 1 review per day, up to %lld replies" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis: 1 generación al día, hasta %lld respuestas"
+            "value" : "Gratis: 1 reseña al día, hasta %lld respuestas"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos: 1 Generierung pro Tag, bis zu %lld Antworten"
+            "value" : "Kostenlos: 1 Bewertung pro Tag, bis zu %lld Antworten"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit : 1 génération par jour, jusqu’à %lld réponses"
+            "value" : "Gratuit : 1 avis par jour, jusqu’à %lld réponses"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis: 1 geração por dia, até %lld respostas"
+            "value" : "Grátis: 1 avaliação por dia, até %lld respostas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz: günde 1 kullanım, her seferde en fazla %lld yanıt"
+            "value" : "Ücretsiz: günde 1 yorum, en fazla %lld yanıt"
           }
         }
       }
     },
-    "Free: today's generation is used" : {
+    "Free: today's review is used" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis: la generación de hoy ya se usó"
+            "value" : "Gratis: la reseña de hoy ya se usó"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos: die heutige Generierung ist verbraucht"
+            "value" : "Kostenlos: die heutige Bewertung ist verbraucht"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit : la génération du jour est utilisée"
+            "value" : "Gratuit : l’avis du jour est utilisé"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis: a geração de hoje já foi usada"
+            "value" : "Grátis: a avaliação de hoje já foi usada"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz: bugünkü hakkınız kullanıldı"
+            "value" : "Ücretsiz: bugünkü yorum hakkı kullanıldı"
           }
         }
       }
@@ -2281,6 +2281,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sonraki"
+          }
+        }
+      }
+    },
+    "No connection. Check your internet and try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión. Revisa tu conexión a internet e inténtalo de nuevo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune connexion. Vérifiez votre connexion internet et réessayez."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão. Verifique sua internet e tente novamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantı yok. İnternet bağlantını kontrol edip tekrar dene."
           }
         }
       }
@@ -3067,36 +3101,36 @@
         }
       }
     },
-    "Pro gives you unlimited replies." : {
+    "Pro removes the daily limit." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro te da respuestas ilimitadas."
+            "value" : "Pro elimina el límite diario."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit Pro erhältst du unbegrenzt viele Antworten."
+            "value" : "Mit Pro entfällt das Tageslimit."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro vous offre des réponses illimitées."
+            "value" : "Pro supprime la limite quotidienne."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pro oferece respostas ilimitadas."
+            "value" : "O Pro remove o limite diário."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro ile sınırsız yanıt alırsınız."
+            "value" : "Pro ile günlük sınır kalkar."
           }
         }
       }
@@ -3199,6 +3233,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeniden oluştur"
+          }
+        }
+      }
+    },
+    "Regenerating counts as a new review." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regenerar cuenta como una reseña nueva."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu erzeugen zählt als neue Bewertung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Régénérer compte comme un nouvel avis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerar novamente conta como uma nova avaliação."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden oluşturma yeni bir yorum sayılır."
           }
         }
       }
@@ -3403,6 +3471,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yazdığınız yanıtlar burada görünür."
+          }
+        }
+      }
+    },
+    "Replies, favorites and custom tones from ReviewReply 1.0 are not carried over to 2.0." : {
+      "comment" : "History empty state. Fact line for 1.0 upgraders, shown to everyone (no 1.0 detection). Non-en values are Claude translations pending native review.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las respuestas, favoritos y tonos personalizados de ReviewReply 1.0 no se transfieren a la versión 2.0."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Antworten, Favoriten und eigene Tonfälle aus ReviewReply 1.0 werden nicht in Version 2.0 übernommen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les réponses, favoris et tons personnalisés de ReviewReply 1.0 ne sont pas repris dans la version 2.0."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As respostas, favoritos e tons personalizados do ReviewReply 1.0 não são transferidos para a versão 2.0."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ReviewReply 1.0’daki yanıtlar, favoriler ve özel tonlar 2.0’a aktarılmaz."
           }
         }
       }
@@ -4025,6 +4128,40 @@
         }
       }
     },
+    "Something went wrong. Please try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo salió mal. Inténtalo de nuevo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une erreur s’est produite. Veuillez réessayer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo deu errado. Tente novamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir şeyler ters gitti. Lütfen tekrar dene."
+          }
+        }
+      }
+    },
     "Star rating (optional)" : {
       "localizations" : {
         "es" : {
@@ -4433,36 +4570,36 @@
         }
       }
     },
-    "The free plan includes 1 generation per day, up to %lld replies." : {
+    "The free plan includes 1 review per day, up to %lld replies." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El plan gratuito incluye 1 generación al día, hasta %lld respuestas."
+            "value" : "El plan gratuito incluye 1 reseña al día, hasta %lld respuestas."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der kostenlose Tarif umfasst 1 Generierung pro Tag mit bis zu %lld Antworten."
+            "value" : "Der kostenlose Tarif umfasst 1 Bewertung pro Tag mit bis zu %lld Antworten."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’offre gratuite inclut 1 génération par jour, jusqu’à %lld réponses."
+            "value" : "L’offre gratuite inclut 1 avis par jour, jusqu’à %lld réponses."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O plano gratuito inclui 1 geração por dia, com até %lld respostas."
+            "value" : "O plano gratuito inclui 1 avaliação por dia, com até %lld respostas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz planda günde 1 kullanım hakkı vardır; her seferde en fazla %lld yanıt."
+            "value" : "Ücretsiz planda günde 1 yorum hakkı vardır; her seferde en fazla %lld yanıt."
           }
         }
       }
@@ -4671,6 +4808,40 @@
         }
       }
     },
+    "This purchase isn't available right now. Try again later." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta compra no está disponible ahora mismo. Inténtalo de nuevo más tarde."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Kauf ist momentan nicht verfügbar. Versuche es später erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet achat n’est pas disponible pour le moment. Réessayez plus tard."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta compra não está disponível no momento. Tente novamente mais tarde."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu satın alma şu anda kullanılamıyor. Daha sonra tekrar dene."
+          }
+        }
+      }
+    },
     "This review is too long. Shorten it and try again." : {
       "localizations" : {
         "es" : {
@@ -4705,70 +4876,70 @@
         }
       }
     },
-    "Today's free generation is used." : {
+    "Today's free review is used." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La generación gratuita de hoy ya se usó."
+            "value" : "La reseña gratuita de hoy ya se usó."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die kostenlose Generierung für heute ist verbraucht."
+            "value" : "Die kostenlose Bewertung für heute ist verbraucht."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La génération gratuite du jour est utilisée."
+            "value" : "L’avis gratuit du jour est utilisé."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A geração grátis de hoje já foi usada."
+            "value" : "A avaliação grátis de hoje já foi usada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bugünkü ücretsiz hakkınız kullanıldı."
+            "value" : "Bugünkü ücretsiz yorum hakkı kullanıldı."
           }
         }
       }
     },
-    "Today's free generation is used. Your review is saved in ReviewReply." : {
+    "Today's free review is used. Your review is saved in ReviewReply." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La generación gratuita de hoy ya se usó. Tu reseña está guardada en ReviewReply."
+            "value" : "La reseña gratuita de hoy ya se usó. Tu reseña está guardada en ReviewReply."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die kostenlose Generierung für heute ist verbraucht. Deine Bewertung ist in ReviewReply gespeichert."
+            "value" : "Die kostenlose Bewertung für heute ist verbraucht. Deine Bewertung ist in ReviewReply gespeichert."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La génération gratuite du jour est utilisée. Votre avis est enregistré dans ReviewReply."
+            "value" : "L’avis gratuit du jour est utilisé. Votre avis est enregistré dans ReviewReply."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A geração grátis de hoje já foi usada. Sua avaliação foi salva no ReviewReply."
+            "value" : "A avaliação grátis de hoje já foi usada. Sua avaliação foi salva no ReviewReply."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bugünkü ücretsiz hakkınız kullanıldı. Yorumunuz ReviewReply’da kayıtlı."
+            "value" : "Bugünkü ücretsiz yorum hakkı kullanıldı. Yorumunuz ReviewReply’da kayıtlı."
           }
         }
       }
@@ -5607,36 +5778,36 @@
         }
       }
     },
-    "Your free generation wasn't used." : {
+    "Your free review wasn't used." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se ha usado tu generación gratuita."
+            "value" : "No se ha usado tu reseña gratuita."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine kostenlose Generierung wurde nicht verbraucht."
+            "value" : "Deine kostenlose Bewertung wurde nicht verbraucht."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta génération gratuite n'a pas été utilisée."
+            "value" : "Votre avis gratuit n’a pas été utilisé."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua geração grátis não foi usada."
+            "value" : "Sua avaliação grátis não foi usada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz hakkınız kullanılmadı."
+            "value" : "Ücretsiz yorum hakkınız kullanılmadı."
           }
         }
       }

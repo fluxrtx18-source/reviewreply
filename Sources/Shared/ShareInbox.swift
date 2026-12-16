@@ -26,8 +26,14 @@ struct InboxItem: Codable, Equatable, Sendable {
 
 struct ShareInbox: Sendable {
     let directory: URL
+    /// App-side only (the Share extension never reads it): holds the skip list of consumed but undeletable drafts.
+    // UserDefaults is documented thread-safe but not marked Sendable.
+    nonisolated(unsafe) let defaults: UserDefaults
 
-    init(directory: URL) { self.directory = directory }
+    init(directory: URL, defaults: UserDefaults = AppGroup.defaults) {
+        self.directory = directory
+        self.defaults = defaults
+    }
 
     static var `default`: ShareInbox? {
         AppGroup.containerURL.map { ShareInbox(directory: $0.appending(path: "ShareInbox")) }
@@ -50,8 +56,29 @@ struct ShareInbox: Sendable {
             .sorted { $0.item.createdAt < $1.item.createdAt }
     }
 
-    func remove(id: UUID) {
-        try? FileManager.default.removeItem(at: directory.appending(path: "\(id.uuidString).json"))
+    /// Returns true when the file is gone afterwards (removed now or already missing).
+    @discardableResult
+    func remove(id: UUID) -> Bool {
+        let url = directory.appending(path: "\(id.uuidString).json")
+        do { try FileManager.default.removeItem(at: url); return true }
+        // Only a confirmed "no such file" counts as gone; a permission error must not drop a consumed draft's record.
+        catch let e as CocoaError where e.code == .fileNoSuchFile { return true }
+        catch { return false }
+    }
+
+    private var skipped: [String] {
+        get { defaults.stringArray(forKey: AppGroup.Key.consumedDrafts) ?? [] }
+        // No cap needed: an id stays only while its draft file still exists, so the list never outgrows the inbox.
+        nonmutating set { defaults.set(newValue, forKey: AppGroup.Key.consumedDrafts) }
+    }
+
+    /// A draft the user is done with. If its file cannot be deleted, remember the id so `importPending` never
+    /// returns it again (otherwise the same oldest draft would hide every newer one).
+    func consume(id: UUID) {
+        guard !remove(id: id) else { return }
+        var list = skipped
+        if !list.contains(id.uuidString) { list.append(id.uuidString) }
+        skipped = list
     }
 
     struct ImportResult: Equatable { var imported: Int; var drafts: [InboxItem] }
@@ -61,11 +88,16 @@ struct ShareInbox: Sendable {
     /// `afterSave` is a test hook that runs between the save and the cleanup.
     @MainActor
     func importPending(into context: ModelContext, afterSave: () -> Void = {}) throws -> ImportResult {
+        // Retry the deletions that failed earlier; ids whose file is gone leave the list.
+        let recorded = skipped
+        let kept = recorded.filter { UUID(uuidString: $0).map { !remove(id: $0) } ?? false }
+        if kept != recorded { skipped = kept }
+        let skip = Set(kept)
         let batch = pending()
         var imported = 0
         var drafts: [InboxItem] = []
         for (_, item) in batch {
-            if item.isDraft { drafts.append(item); continue }
+            if item.isDraft { if !skip.contains(item.id.uuidString) { drafts.append(item) }; continue }
             let id = item.id
             let exists = try context.fetchCount(FetchDescriptor<ReviewSession>(predicate: #Predicate { $0.id == id })) > 0
             if !exists {
@@ -73,6 +105,8 @@ struct ShareInbox: Sendable {
                                             customPlatformName: item.customPlatformName, reviewText: item.reviewText,
                                             starRating: item.starRating, languageCode: item.languageCode, createdAt: item.createdAt)
                 session.freeRetryTones = item.failedTones ?? []
+                // The tones failed in this item's language; a later regenerate may change the session's.
+                if let code = item.languageCode { session.freeRetryLanguages = Dictionary(session.freeRetryTones.map { ($0.id.uuidString, code) }, uniquingKeysWith: { a, _ in a }) }
                 context.insert(session)
                 for (i, r) in item.replies.enumerated() {
                     // Same offset as ReplyFlow: keeps the tone order when responses are sorted by createdAt.

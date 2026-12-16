@@ -58,6 +58,10 @@ struct ResponsesView: View {
                         Text("Replied in \(lang.displayName)").font(.footnote).foregroundStyle(Theme.secondaryText)
                     }
                     if !responses.isEmpty { AIDisclosureNote() }
+                    // Free users learn this before tapping Regenerate in the toolbar.
+                    if !entitlements.isPro {
+                        Text("Regenerating counts as a new review.").font(.footnote).foregroundStyle(Theme.secondaryText)
+                    }
                     ReplyFlowStatus(phase: flow.phase, freeRetry: lastWasFreeRetry, retry: lastWasFreeRetry ? retryFailed : regenerate)
                         .padding(.top, Theme.Spacing.s)
                     if tooManyTones {
@@ -184,7 +188,8 @@ struct ResponsesView: View {
     /// J2: the failed tones of this review, with the original inputs, at no charge.
     private func retryFailed() {
         guard !sessionGone else { dismiss(); return }
-        let snapshots = session.pendingFreeRetryTones
+        // Same group ReplyFlow sends, so the placeholders match the tones being written.
+        let snapshots = session.nextFreeRetryGroup.tones
         lastWasFreeRetry = true
         submittedNames = snapshots.map(\.name)
         Task {

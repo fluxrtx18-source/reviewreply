@@ -8,6 +8,7 @@ struct ComposeView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(EntitlementStore.self) private var entitlements
     @Query(sort: \ToneConfig.sortOrder) private var tones: [ToneConfig]
     @State private var flow: ReplyFlow
@@ -28,9 +29,13 @@ struct ComposeView: View {
     @State private var keyboardVisible = false
     private var editorFocused: Bool { focus != nil && keyboardVisible }
 
-    init(env: AppEnvironment, draft: Binding<InboxItem?>, openTones: @escaping () -> Void) {
+    /// Called after a draft file was removed, so the root can surface the next pending draft (D-04).
+    private let draftsConsumed: () -> Void
+
+    init(env: AppEnvironment, draft: Binding<InboxItem?>, draftsConsumed: @escaping () -> Void, openTones: @escaping () -> Void) {
         self.env = env
         _draft = draft
+        self.draftsConsumed = draftsConsumed
         self.openTones = openTones
         _flow = State(initialValue: ReplyFlow(generator: env.generator, defaults: env.defaults, gate: env.gate))
         _availability = State(initialValue: env.generator.availability())
@@ -61,6 +66,12 @@ struct ComposeView: View {
                         writingThread(count: n).padding(.top, Theme.Spacing.m).readableContentWidth()
                     } else {
                         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                            if typeSize.isAccessibilitySize && !editorFocused {
+                                Text("Reply to a review").font(Theme.display()).foregroundStyle(Theme.text)
+                                    .accessibilityAddTraits(.isHeader)
+                                Text("Paste it in. Get one reply for each of your tones.")
+                                    .font(.subheadline).foregroundStyle(Theme.secondaryText)
+                            }
                             if platform == .other {
                                 TextField("Platform name", text: $customPlatform)
                                     .focused($focus, equals: .platform)
@@ -109,7 +120,11 @@ struct ComposeView: View {
             flow.clearFailure() // the old error was about the old text
             guard new.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
             // Clearing the editor is the explicit discard (deferred while a generation is running).
-            if let id = ownership.editorCleared(generating: flow.isGenerating) { env.inbox?.remove(id: id) }
+            if let id = ownership.editorCleared(generating: flow.isGenerating) {
+                // An undeletable file is remembered as consumed, so the next draft still surfaces.
+                env.inbox?.consume(id: id)
+                draftsConsumed()
+            }
             applyDraft()
         }
     }
@@ -117,7 +132,8 @@ struct ComposeView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             // Collapsed while typing so the editor keeps the room.
-            if !editorFocused {
+            // At accessibility sizes the title scrolls with the content, so the fixed header does not crowd out the editor.
+            if !editorFocused && !typeSize.isAccessibilitySize {
                 Text("Reply to a review").font(Theme.display()).foregroundStyle(Theme.cream)
                 Text("Paste it in. Get one reply for each of your tones.")
                     .font(.subheadline).foregroundStyle(Theme.creamSecondary)
@@ -267,9 +283,9 @@ struct ComposeView: View {
                 if availability.isAvailable {
                     VStack(spacing: Theme.Spacing.s) {
                         if !editorFocused {
-                            if limitHit { caption("Today's free generation is used.") }
+                            if limitHit { caption("Today's free review is used.") }
                             else if isEmpty { caption("Paste a review to start") }
-                            else if !entitlements.isPro { caption("Free: 1 generation left today") }
+                            else if !entitlements.isPro { caption("Free: 1 review left today") }
                         }
                         if limitHit {
                             Button("See Pro") { showPaywall = true }.buttonStyle(PrimaryButtonStyle())
@@ -329,13 +345,16 @@ struct ComposeView: View {
                                           starRating: submittedRating, tones: snapshots, isPro: entitlements.isPro, context: context)
             // A model that went away mid-generation shows the banner with its steps, not only the card.
             availability = env.generator.availability()
-            for id in ownership.generationEnded(submitted: draftID, saved: out != nil) { env.inbox?.remove(id: id) }
+            let consumed = ownership.generationEnded(submitted: draftID, saved: out != nil)
+            for id in consumed { env.inbox?.consume(id: id) }
             if let out {
                 route = ResponsesRoute(session: out.session, failures: out.failures)
                 // Keep anything the user typed while the model was working.
                 if reviewText == submittedText { reviewText = "" }
                 if rating == submittedRating { rating = nil }
             }
+            // After the editor was emptied above, so the next draft applies at once.
+            if !consumed.isEmpty { draftsConsumed() }
             applyDraft()
         }
     }

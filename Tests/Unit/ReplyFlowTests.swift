@@ -40,6 +40,45 @@ private final class SlowGenerator: ReplyGenerating {
 
 private let toneA = ToneSnapshot(id: UUID(), name: "A", emoji: "🙏", instruction: "a")
 private let toneB = ToneSnapshot(id: UUID(), name: "B", emoji: "💼", instruction: "b")
+private let toneC = ToneSnapshot(id: UUID(), name: "C", emoji: "🎯", instruction: "c")
+private let english = ReplyLanguage(code: "en", isFallback: false)
+
+/// Flow whose language and failing tones the test can change between calls; records every request.
+private final class RigState: Sendable {
+    let failing = Mutex(Set<UUID>())
+    let language = Mutex(english)
+    let seen = Mutex<[ReplyRequest]>([])
+}
+
+@MainActor
+private final class RetryRig {
+    let defaults = makeDefaults()
+    let context: ModelContext
+    let flow: ReplyFlow
+    let state = RigState()
+    var limiter: UsageLimiter { UsageLimiter(defaults: defaults) }
+
+    init() throws {
+        context = ModelContext(try DataStore.inMemory(defaults: defaults))
+        let state = state
+        let gen = FakeGenerator { req in
+            state.seen.withLock { $0.append(req) }
+            let bad = state.failing.withLock { $0 }
+            return req.tones.map { bad.contains($0.id) ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        }
+        flow = ReplyFlow(generator: gen, defaults: defaults, resolveLanguage: { _ in state.language.withLock { $0 } })
+    }
+
+    func charged(_ tones: [ToneSnapshot], replacing: ReviewSession? = nil) async -> ReplyFlow.Output? {
+        await flow.generate(reviewText: "Too slow.", platform: .google, customPlatformName: nil, starRating: 2,
+                            tones: tones, isPro: replacing != nil, context: context, replacing: replacing)
+    }
+    func freeRetry(_ session: ReviewSession, now: Date = .now) async -> ReplyFlow.Output? {
+        await flow.generate(reviewText: "", platform: .google, customPlatformName: nil, starRating: nil, tones: [],
+                            isPro: false, context: context, replacing: session, freeRetry: true, now: now)
+    }
+    func pending(_ s: ReviewSession) -> Set<UUID> { Set(s.pendingFreeRetryTones.map(\.id)) }
+}
 
 @MainActor
 private struct Harness {
@@ -132,6 +171,136 @@ private struct Harness {
                                              tones: [], isPro: false, context: context, replacing: first.session, freeRetry: true))
         #expect(seen.withLock { $0.last }?.language.code == "en")
         #expect(first.session.languageCode == "en")
+    }
+
+    // J2 (owner 2026-12-16): one free SUCCESSFUL reply per failed tone; a technical failure does not use it up.
+    @Test func failedFreeRetriesKeepTonesPendingAndNeverCharge() async throws {
+        let r = try RetryRig()
+        r.state.failing.withLock { $0 = [toneB.id, toneC.id] }
+        let first = try #require(await r.charged([toneA, toneB, toneC]))
+        let stamp = r.defaults.string(forKey: AppGroup.Key.lastFreeReplyDay)
+        #expect(!r.limiter.canGenerate(isPro: false))
+        // Retries run on a later day, so a wrong charge would move the stamp and use up that day's review (Codex r1).
+        let later = Date.now.addingTimeInterval(2 * 86_400)
+        #expect(r.limiter.canGenerate(isPro: false, now: later))
+        // Repeated failed retries are allowed: nothing is saved, the tones stay pending, the quota is untouched.
+        for _ in 0..<3 {
+            #expect(await r.freeRetry(first.session, now: later) == nil)
+            #expect(r.flow.phase == .failed(.invalidOutput))
+            #expect(r.pending(first.session) == [toneB.id, toneC.id])
+            #expect(first.session.responses.count == 1)
+            #expect(r.defaults.string(forKey: AppGroup.Key.lastFreeReplyDay) == stamp)
+        }
+        // Partial retry: B succeeds and leaves, C fails and stays.
+        r.state.failing.withLock { $0 = [toneC.id] }
+        let partial = try #require(await r.freeRetry(first.session, now: later))
+        #expect(partial.failures.map(\.tone.id) == [toneC.id])
+        #expect(r.pending(first.session) == [toneC.id])
+        #expect(first.session.responses.count == 2)
+        #expect(r.state.seen.withLock { $0.last }?.tones.map(\.id) == [toneB.id, toneC.id])
+        // C succeeds later; after that no tone is offered and no model call happens.
+        r.state.failing.withLock { $0 = [] }
+        _ = try #require(await r.freeRetry(first.session, now: later))
+        #expect(r.pending(first.session).isEmpty && first.session.responses.count == 3)
+        let calls = r.state.seen.withLock { $0.count }
+        #expect(await r.freeRetry(first.session, now: later) == nil)
+        #expect(r.state.seen.withLock { $0.count } == calls)
+        #expect(r.defaults.string(forKey: AppGroup.Key.lastFreeReplyDay) == stamp)
+        #expect(r.limiter.canGenerate(isPro: false, now: later))
+    }
+
+    // P2-02: the retry language is the one of the charged attempt where the tone last failed.
+    @Test func freeRetryUsesTheLanguageWhereTheToneFailedEvenAfterARegenerate() async throws {
+        let r = try RetryRig()
+        r.state.failing.withLock { $0 = [toneB.id] }
+        let first = try #require(await r.charged([toneA, toneB]))                       // en: B fails
+        r.state.language.withLock { $0 = german }
+        r.state.failing.withLock { $0 = [] }
+        _ = try #require(await r.charged([toneA], replacing: first.session))            // de, B not included
+        #expect(first.session.languageCode == german.code)
+        #expect(r.pending(first.session) == [toneB.id])
+        _ = try #require(await r.freeRetry(first.session))
+        #expect(r.state.seen.withLock { $0.last }?.language.code == "en")
+        #expect(first.session.languageCode == german.code)
+    }
+
+    @Test func tonesPendingInDifferentLanguagesRetryInGroups() async throws {
+        let r = try RetryRig()
+        r.state.failing.withLock { $0 = [toneB.id] }
+        let first = try #require(await r.charged([toneA, toneB]))                       // en: B fails
+        r.state.language.withLock { $0 = german }
+        r.state.failing.withLock { $0 = [toneC.id] }
+        _ = try #require(await r.charged([toneA, toneC], replacing: first.session))     // de: C fails
+        #expect(r.pending(first.session) == [toneB.id, toneC.id])
+        r.state.failing.withLock { $0 = [] }
+        // First pending tone (B, en) decides the group; C (de) stays pending and "Try again" stays available.
+        _ = try #require(await r.freeRetry(first.session))
+        var last = try #require(r.state.seen.withLock { $0.last })
+        #expect(last.tones.map(\.id) == [toneB.id] && last.language.code == "en")
+        #expect(r.pending(first.session) == [toneC.id])
+        _ = try #require(await r.freeRetry(first.session))
+        last = try #require(r.state.seen.withLock { $0.last })
+        #expect(last.tones.map(\.id) == [toneC.id] && last.language.code == german.code)
+        #expect(r.pending(first.session).isEmpty)
+    }
+
+    // Codex r1: a language group that keeps failing moves behind the others, so the next tap tries the next group.
+    @Test func aGroupThatKeepsFailingDoesNotBlockTheNext() async throws {
+        let r = try RetryRig()
+        r.state.failing.withLock { $0 = [toneB.id] }
+        let first = try #require(await r.charged([toneA, toneB]))                       // en: B fails
+        r.state.language.withLock { $0 = german }
+        r.state.failing.withLock { $0 = [toneB.id, toneC.id] }
+        _ = try #require(await r.charged([toneA, toneC], replacing: first.session))     // de: C fails
+        // B keeps failing; the next tap must reach C (de) instead of B again.
+        #expect(await r.freeRetry(first.session) == nil)
+        #expect(r.state.seen.withLock { $0.last }?.tones.map(\.id) == [toneB.id])
+        r.state.failing.withLock { $0 = [toneB.id] }
+        let out = try #require(await r.freeRetry(first.session))
+        let last = try #require(r.state.seen.withLock { $0.last })
+        #expect(last.tones.map(\.id) == [toneC.id] && last.language.code == german.code)
+        #expect(out.failures.isEmpty && r.pending(first.session) == [toneB.id])
+        // B is still pending in its own language; nothing was charged.
+        #expect(first.session.freeRetryLanguage(for: toneB) == "en")
+        #expect(await r.freeRetry(first.session) == nil)
+        #expect(r.state.seen.withLock { $0.last }?.tones.map(\.id) == [toneB.id])
+    }
+
+    // Codex r2: failures from several charged attempts can exceed the tone limit; each tap sends at most five.
+    @Test func moreThanFivePendingTonesRetryInBatches() async throws {
+        let r = try RetryRig()
+        let extra = (0..<8).map { ToneSnapshot(id: UUID(), name: "T\($0)", emoji: "🙂", instruction: "t\($0)") }
+        r.state.failing.withLock { $0 = Set(extra.map(\.id)) }
+        let first = try #require(await r.charged([toneA] + extra[0..<4]))
+        _ = try #require(await r.charged([toneA] + extra[4..<8], replacing: first.session))
+        #expect(r.pending(first.session) == Set(extra.map(\.id)))
+        r.state.failing.withLock { $0 = [] }
+        let one = try #require(await r.freeRetry(first.session))
+        #expect(r.state.seen.withLock { $0.last }?.tones.count == ToneValidation.maxEnabledTones && one.failures.isEmpty)
+        #expect(r.pending(first.session).count == 3)
+        _ = try #require(await r.freeRetry(first.session))
+        #expect(r.pending(first.session).isEmpty)
+    }
+
+    @Test func tonePendingAgainInALaterChargedAttemptTakesThatLanguage() async throws {
+        let r = try RetryRig()
+        r.state.failing.withLock { $0 = [toneB.id] }
+        let first = try #require(await r.charged([toneA, toneB]))                       // en: B fails
+        r.state.language.withLock { $0 = german }
+        _ = try #require(await r.charged([toneA, toneB], replacing: first.session))     // de: B fails again
+        r.state.failing.withLock { $0 = [] }
+        _ = try #require(await r.freeRetry(first.session))
+        #expect(r.state.seen.withLock { $0.last }?.language.code == german.code)
+    }
+
+    @Test func legacyPendingToneWithoutRecordedLanguageUsesTheSessionLanguage() async throws {
+        let r = try RetryRig()
+        r.state.failing.withLock { $0 = [toneB.id] }
+        let first = try #require(await r.charged([toneA, toneB]))
+        first.session.freeRetryLanguages = [:]                                            // data written before the map existed
+        r.state.failing.withLock { $0 = [] }
+        _ = try #require(await r.freeRetry(first.session))
+        #expect(r.state.seen.withLock { $0.last }?.language.code == "en")
     }
 
     @Test func regenerateKeepsOutstandingFreeRetryTones() async throws {

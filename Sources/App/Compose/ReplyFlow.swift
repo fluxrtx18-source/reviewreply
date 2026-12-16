@@ -70,9 +70,12 @@ final class ReplyFlow {
             source = live
         }
         var tones = tones
+        var retryLanguage: String?
         if let source {
-            tones = source.pendingFreeRetryTones
-            guard !tones.isEmpty else { phase = .idle; return nil }
+            let group = source.nextFreeRetryGroup
+            guard !group.tones.isEmpty else { phase = .idle; return nil }
+            retryLanguage = group.language
+            tones = group.tones
         }
         let reviewText = source?.reviewText ?? reviewText
         let platform = source?.platform ?? platform
@@ -87,8 +90,8 @@ final class ReplyFlow {
         guard availability.isAvailable else { phase = .failed(.unavailable(availability)); return nil }
         guard !tones.isEmpty else { phase = .failed(.noTones); return nil }
         guard freeRetry || limiter.canGenerate(isPro: isPro, now: now) else { phase = .limitReached; return nil }
-        // J2: a free retry keeps the review's original reply language, even if the app language changed since.
-        let stored = source?.languageCode.map { ReplyLanguage(code: $0, isFallback: false) }
+        // J2: a free retry keeps the language its tones failed in, even if the app language or a regenerate changed it since.
+        let stored = retryLanguage.map { ReplyLanguage(code: $0, isFallback: false) }
         guard let language = stored ?? resolveLanguage(text) else { phase = .failed(.unsupportedLanguage); return nil }
 
         let existingID = existing?.id
@@ -98,6 +101,8 @@ final class ReplyFlow {
         let replies: [GeneratedReply]
         do { replies = try await generator.generate(request) }
         catch {
+            // A cancel is the user's choice, not a failing group: keep the order.
+            if freeRetry && !(error is CancellationError) && (error as? ReplyError) != .cancelled { moveBehindOtherPending(tones, of: existingID, context: context) }
             // Same mapping as ShareFlow: a cancelled task is not a bad reply.
             phase = .failed(error is CancellationError ? .cancelled : error as? ReplyError ?? .invalidOutput)
             return nil
@@ -111,7 +116,10 @@ final class ReplyFlow {
             case .failure(let e): failures.append(ToneFailure(tone: r.tone, error: e))
             }
         }
-        guard !good.isEmpty else { phase = .failed(failures.first?.error ?? .invalidOutput); return nil }
+        guard !good.isEmpty else {
+            if freeRetry { moveBehindOtherPending(tones, of: existingID, context: context) }
+            phase = .failed(failures.first?.error ?? .invalidOutput); return nil
+        }
 
         let session: ReviewSession
         if let existingID {
@@ -122,17 +130,27 @@ final class ReplyFlow {
             // Only tones that got a new reply are replaced; favorites and tones that failed this time stay.
             let renewed = Set(good.map(\.tone.id))
             for old in live.responses where !old.isFavorite && old.toneID.map(renewed.contains) == true { context.delete(old) }
-            session.languageCode = language.code
+            // Outstanding legacy tones keep the language they failed in before the session language moves on.
+            if let old = live.languageCode {
+                for t in live.pendingFreeRetryTones where live.freeRetryLanguages[t.id.uuidString] == nil {
+                    live.freeRetryLanguages[t.id.uuidString] = old
+                }
+            }
+            // A free retry runs in an older language; it must not move the session's language.
+            if !freeRetry { session.languageCode = language.code }
             // A tone leaves the free set once it has a reply, so each gets at most one free success.
-            // Outstanding failed tones are kept across regenerations; new failures are added, answered ones drop out.
-            let succeeded = Set(good.map(\.tone.id))
-            var merged = session.freeRetryTones.filter { !succeeded.contains($0.id) }
-            for f in failures where !merged.contains(where: { $0.id == f.tone.id }) { merged.append(f.tone) }
+            // Outstanding failed tones are kept across regenerations; answered ones drop out. Tones that failed this
+            // time go last, so a group that keeps failing cannot block the next language group (J2).
+            let succeeded = Set(good.map(\.tone.id)), failedNow = Set(failures.map(\.tone.id))
+            let merged = session.freeRetryTones.filter { !succeeded.contains($0.id) && !failedNow.contains($0.id) } + failures.map(\.tone)
             session.freeRetryTones = merged
+            for f in failures { session.freeRetryLanguages[f.tone.id.uuidString] = language.code }
+            session.freeRetryLanguages = session.freeRetryLanguages.filter { k, _ in merged.contains { $0.id.uuidString == k } }
         } else {
             session = ReviewSession(platform: platform, customPlatformName: customPlatformName, reviewText: text,
                                     starRating: starRating, languageCode: language.code)
             session.freeRetryTones = failures.map(\.tone)
+            session.freeRetryLanguages = Dictionary(failures.map { ($0.tone.id.uuidString, language.code) }, uniquingKeysWith: { a, _ in a })
             context.insert(session)
         }
         let base = Date.now
@@ -151,6 +169,16 @@ final class ReplyFlow {
         phase = .idle
         return Output(session: session, failures: failures)
     }
+
+    /// J2: a free retry that saved nothing still moves its tones behind the other pending ones, so a language group
+    /// that keeps failing cannot block the next. Only the order changes; nothing is charged.
+    private func moveBehindOtherPending(_ tones: [ToneSnapshot], of id: UUID?, context: ModelContext) {
+        guard let id, let live = try? context.fetch(FetchDescriptor<ReviewSession>(predicate: #Predicate { $0.id == id })).first,
+              !live.isDeleted else { return }
+        let ids = Set(tones.map(\.id))
+        live.freeRetryTones = live.freeRetryTones.filter { !ids.contains($0.id) } + live.freeRetryTones.filter { ids.contains($0.id) }
+        do { try context.save() } catch { context.rollback() }
+    }
 }
 
 extension ReviewSession {
@@ -160,6 +188,16 @@ extension ReviewSession {
         let rank = Dictionary(toneOrder.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
         func key(_ r: SavedResponse) -> Int { r.toneID.flatMap { rank[$0] } ?? .max }
         return responses.sorted { (key($0), $0.createdAt) < (key($1), $1.createdAt) }
+    }
+    /// Language a free retry of this tone must use: where it last failed, else the session's (legacy data).
+    func freeRetryLanguage(for tone: ToneSnapshot) -> String? { freeRetryLanguages[tone.id.uuidString] ?? languageCode }
+    /// What one free-retry tap sends: the first pending tone's language group, at most the request's tone limit.
+    /// Tones that failed in another language, or past the limit, stay pending for the next tap (J2, P2-02). Failures
+    /// can pile up across charged regenerates with other tones, so the pending set itself can exceed the limit.
+    var nextFreeRetryGroup: (language: String?, tones: [ToneSnapshot]) {
+        guard let first = pendingFreeRetryTones.first else { return (nil, []) }
+        let code = freeRetryLanguage(for: first)
+        return (code, Array(pendingFreeRetryTones.filter { freeRetryLanguage(for: $0) == code }.prefix(ToneValidation.maxEnabledTones)))
     }
     /// Stored failed tones that still have no reply, without duplicates.
     var pendingFreeRetryTones: [ToneSnapshot] {

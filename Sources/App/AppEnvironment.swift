@@ -22,7 +22,7 @@ struct AppEnvironment {
             .mapError { DataStoreError.openFailed(String(describing: $0)) }
         let dir = FileManager.default.temporaryDirectory.appending(path: "reviewreply-testing-\(UUID().uuidString)")
         return AppEnvironment(container: container, generator: generator, defaults: defaults,
-                              inbox: ShareInbox(directory: dir.appending(path: "ShareInbox")), snapshotDirectory: dir,
+                              inbox: ShareInbox(directory: dir.appending(path: "ShareInbox"), defaults: defaults), snapshotDirectory: dir,
                               recoveryRoot: nil)
     }
 

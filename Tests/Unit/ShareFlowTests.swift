@@ -33,12 +33,12 @@ private struct Harness {
     let defaults = makeDefaults()
     let dir = makeTempDir()
     let flow: ShareFlow
-    var inbox: ShareInbox { ShareInbox(directory: dir.appending(path: "ShareInbox")) }
+    var inbox: ShareInbox { ShareInbox(directory: dir.appending(path: "ShareInbox"), defaults: makeDefaults()) }
 
     init(_ gen: Gen, text: String = "Slow service", tonesDirectory: URL? = nil, withInbox: Bool = true,
          language: ReplyLanguage = german) {
         flow = ShareFlow(text: text, generator: gen, defaults: defaults,
-                         inbox: withInbox ? ShareInbox(directory: dir.appending(path: "ShareInbox")) : nil,
+                         inbox: withInbox ? ShareInbox(directory: dir.appending(path: "ShareInbox"), defaults: makeDefaults()) : nil,
                          tonesDirectory: tonesDirectory, resolveLanguage: { _ in language })
     }
 }

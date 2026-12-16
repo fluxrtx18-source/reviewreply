@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import StoreKit
 @testable import ReviewReply
 
 struct EntitlementSnapshotTests {
@@ -219,6 +220,28 @@ struct DraftOwnershipTests {
         o.apply(a)
         #expect(o.generationEnded(submitted: a, saved: false).isEmpty)
         #expect(o.applied == a)
+    }
+}
+
+struct StoreFailureTests {
+    @Test func networkErrors() {
+        #expect(StoreFailure(URLError(.notConnectedToInternet)) == .network)
+        #expect(StoreFailure(URLError(.timedOut)) == .network)
+        #expect(StoreFailure(StoreKitError.networkError(URLError(.networkConnectionLost))) == .network)
+    }
+    @Test func unavailableErrors() {
+        #expect(StoreFailure(Product.PurchaseError.purchaseNotAllowed) == .unavailable)
+        #expect(StoreFailure(Product.PurchaseError.productUnavailable) == .unavailable)
+        #expect(StoreFailure(StoreKitError.notAvailableInStorefront) == .unavailable)
+    }
+    @Test func everythingElseIsOther() {
+        #expect(StoreFailure(StoreKitError.unknown) == .other)
+        #expect(StoreFailure(CocoaError(.fileNoSuchFile)) == .other)
+    }
+    @Test func messageNeverLeaksSystemText() {
+        let e = URLError(.notConnectedToInternet)
+        #expect(StoreFailure(e).message != e.localizedDescription)
+        #expect(Set([StoreFailure.network, .unavailable, .other].map(\.message)).count == 3)
     }
 }
 

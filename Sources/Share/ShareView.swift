@@ -65,8 +65,8 @@ struct ShareView: View {
         case .failed(let error):
             Label(error.message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning).card()
         case .limitReached:
-            if flow.persistenceFailed { Text("Today's free generation is used.").foregroundStyle(Theme.text).card() }
-            else { Text("Today's free generation is used. Your review is saved in ReviewReply.").foregroundStyle(Theme.text).card() }
+            if flow.persistenceFailed { Text("Today's free review is used.").foregroundStyle(Theme.text).card() }
+            else { Text("Today's free review is used. Your review is saved in ReviewReply.").foregroundStyle(Theme.text).card() }
         case .draftSaved:
             if !flow.persistenceFailed { Text("Your review is saved in ReviewReply.").foregroundStyle(Theme.text).card() }
         case .done:

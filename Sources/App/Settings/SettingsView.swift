@@ -30,7 +30,7 @@ struct SettingsView: View {
                     if store.isPro {
                         Label("ReviewReply Pro", systemImage: "checkmark.seal.fill").foregroundStyle(Theme.success)
                     } else {
-                        Text(freeLeft ? "Free: 1 generation left today" : "Free: today's generation is used")
+                        Text(freeLeft ? "Free: 1 review left today" : "Free: today's review is used")
                         Button("Upgrade to Pro") { showPaywall = true }
                             .buttonStyle(PrimaryButtonStyle())
                             .listRowSeparator(.hidden)

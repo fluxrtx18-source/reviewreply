@@ -106,6 +106,8 @@ struct HistoryView: View {
                 Image(systemName: "clock").font(.system(size: 44)).foregroundStyle(Theme.accent).accessibilityHidden(true)
                 Text("No replies yet").font(.system(.title3, design: .rounded, weight: .semibold)).foregroundStyle(Theme.text)
                 Text("Replies you write appear here.").foregroundStyle(Theme.secondaryText).multilineTextAlignment(.center)
+                Text("Replies, favorites and custom tones from ReviewReply 1.0 are not carried over to 2.0.")
+                    .font(.footnote).foregroundStyle(Theme.secondaryText).multilineTextAlignment(.center)
                 Button("Write a reply", action: onWriteReply).buttonStyle(ForestCapsuleStyle()).padding(.top, Theme.Spacing.s)
             }
             .padding(Theme.Spacing.l)
