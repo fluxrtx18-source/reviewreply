@@ -20,9 +20,10 @@ REACTIES IN DE TAAL VAN DE BEOORDELING
 ReviewReply antwoordt in de taal van de beoordeling wanneer Apple Intelligence die taal ondersteunt.
 
 PRIJZEN
-Gratis: één generatie per dag, tot vijf reacties.
+Gratis: één beoordeling per dag, tot vijf reacties.
 ReviewReply Pro: onbeperkt reacties. Maand- of jaarabonnement; het jaarabonnement kan een gratis proefperiode voor nieuwe abonnees bevatten. Prijzen worden vóór aankoop in de app getoond.
 De interface van de app is beschikbaar in het Engels, Spaans, Duits, Frans, Portugees (Brazilië) en Turks.
 
 Gebruiksvoorwaarden: https://fluxrtx18-source.github.io/reviewreply/terms/
+Standaard licentieovereenkomst voor eindgebruikers van Apple (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacybeleid: https://fluxrtx18-source.github.io/reviewreply/privacy/

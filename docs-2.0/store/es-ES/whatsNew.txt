@@ -6,5 +6,5 @@ ReviewReply 2.0 está reconstruida desde cero.
 - La extensión para compartir guarda sus respuestas en tu historial
 - Ajustes muestra tu plan y te permite restaurar compras y gestionar tu suscripción
 - La extensión de teclado se ha sustituido por la extensión para compartir
-- La versión 2.0 empieza con el historial vacío: no se muestran las respuestas, los favoritos ni los tonos personalizados de la versión 1. Tu suscripción sigue activa.
+- La versión 2.0 empieza con el historial vacío: no se muestran las respuestas, los favoritos ni los tonos personalizados de la versión 1.
 - Disponible en inglés, español, alemán, francés, portugués (Brasil) y turco

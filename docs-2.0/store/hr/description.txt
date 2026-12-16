@@ -20,9 +20,10 @@ ODGOVORI NA JEZIKU RECENZIJE
 ReviewReply odgovara na jeziku recenzije kada Apple Intelligence podržava taj jezik.
 
 CIJENE
-Besplatno: jedno generiranje dnevno, do pet odgovora.
+Besplatno: jedna recenzija dnevno, do pet odgovora.
 ReviewReply Pro: neograničeni odgovori. Mjesečna ili godišnja pretplata; godišnji plan može uključivati besplatno probno razdoblje za nove pretplatnike. Cijene se prikazuju u aplikaciji prije kupnje.
 Sučelje aplikacije dostupno je na engleskom, španjolskom, njemačkom, francuskom, portugalskom (Brazil) i turskom.
 
 Uvjeti korištenja: https://fluxrtx18-source.github.io/reviewreply/terms/
+Appleov standardni ugovor o licenci (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Pravila privatnosti: https://fluxrtx18-source.github.io/reviewreply/privacy/

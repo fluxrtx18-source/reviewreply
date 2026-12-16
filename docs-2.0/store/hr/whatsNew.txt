@@ -6,5 +6,5 @@ ReviewReply 2.0 izgrađen je iz temelja.
 - Proširenje za dijeljenje sprema odgovore u vašu povijest
 - Postavke prikazuju vaš plan te omogućuju vraćanje kupnji i upravljanje pretplatom
 - Proširenje tipkovnice zamijenjeno je proširenjem za dijeljenje
-- Verzija 2.0 počinje s praznom povijesti: odgovori, favoriti i prilagođeni tonovi iz verzije 1 ne prikazuju se. Vaša pretplata ostaje aktivna.
+- Verzija 2.0 počinje s praznom povijesti: odgovori, favoriti i prilagođeni tonovi iz verzije 1 ne prikazuju se.
 - Dostupno na engleskom, španjolskom, njemačkom, francuskom, portugalskom (Brazil) i turskom

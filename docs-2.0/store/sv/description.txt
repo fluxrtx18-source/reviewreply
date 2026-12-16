@@ -20,9 +20,10 @@ SVAR PÅ RECENSIONENS SPRÅK
 ReviewReply svarar på recensionens språk när Apple Intelligence stöder det språket.
 
 PRISER
-Gratis: en generering om dagen, upp till fem svar.
+Gratis: en recension om dagen, upp till fem svar.
 ReviewReply Pro: obegränsat antal svar. Månads- eller årsabonnemang; årsplanen kan innehålla en kostnadsfri provperiod för nya prenumeranter. Priser visas i appen innan du köper.
 Appens gränssnitt finns på engelska, spanska, tyska, franska, portugisiska (Brasilien) och turkiska.
 
 Användarvillkor: https://fluxrtx18-source.github.io/reviewreply/terms/
+Apples standardlicensavtal (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Integritetspolicy: https://fluxrtx18-source.github.io/reviewreply/privacy/

@@ -6,5 +6,5 @@ ReviewReply 2.0 dibina semula dari awal.
 - Sambungan kongsi menyimpan balasannya ke sejarah anda
 - Tetapan memaparkan pelan anda, membolehkan anda memulihkan pembelian dan mengurus langganan anda
 - Sambungan papan kekunci telah digantikan dengan sambungan kongsi
-- Versi 2.0 bermula dengan sejarah kosong: balasan, kegemaran dan nada tersuai daripada versi 1 tidak dipaparkan. Langganan anda kekal aktif.
+- Versi 2.0 bermula dengan sejarah kosong: balasan, kegemaran dan nada tersuai daripada versi 1 tidak dipaparkan.
 - Tersedia dalam bahasa Inggeris, Sepanyol, Jerman, Perancis, Portugis (Brazil) dan Turki

@@ -6,5 +6,5 @@ ReviewReply 2.0 wurde von Grund auf neu entwickelt.
 - Die Teilen-Erweiterung speichert Antworten im Verlauf
 - Die Einstellungen zeigen Ihren Tarif und ermöglichen es, Käufe wiederherzustellen und Ihr Abo zu verwalten
 - Die Tastaturerweiterung wurde durch die Teilen-Erweiterung ersetzt
-- Version 2.0 beginnt mit einem leeren Verlauf: Antworten, Favoriten und eigene Tonfälle aus Version 1 werden nicht angezeigt. Ihr Abo bleibt aktiv.
+- Version 2.0 beginnt mit einem leeren Verlauf: Antworten, Favoriten und eigene Tonfälle aus Version 1 werden nicht angezeigt.
 - Verfügbar auf Englisch, Spanisch, Deutsch, Französisch, Portugiesisch (Brasilien) und Türkisch

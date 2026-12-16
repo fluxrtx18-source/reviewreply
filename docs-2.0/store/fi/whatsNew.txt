@@ -6,5 +6,5 @@ ReviewReply 2.0 on rakennettu alusta asti uudelleen.
 - Jakolaajennus tallentaa vastauksensa historiaasi
 - Asetukset näyttää tilauksesi ja antaa sinun palauttaa ostokset ja hallita tilaustasi
 - Näppäimistölaajennus on korvattu jakolaajennuksella
-- Versio 2.0 alkaa tyhjällä historialla: version 1 vastauksia, suosikkeja ja omia sävyjä ei näytetä. Tilauksesi pysyy voimassa.
+- Versio 2.0 alkaa tyhjällä historialla: version 1 vastauksia, suosikkeja ja omia sävyjä ei näytetä.
 - Saatavilla englanniksi, espanjaksi, saksaksi, ranskaksi, portugaliksi (Brasilia) ja turkiksi

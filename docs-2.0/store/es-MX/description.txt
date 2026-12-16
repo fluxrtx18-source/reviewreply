@@ -20,8 +20,9 @@ RESPUESTAS EN EL IDIOMA DE LA RESEÑA
 ReviewReply responde en el idioma de la reseña cuando Apple Intelligence es compatible con ese idioma.
 
 PRECIOS
-Gratis: una generación al día, hasta cinco respuestas.
+Gratis: una reseña al día, hasta cinco respuestas.
 ReviewReply Pro: respuestas ilimitadas. Suscripción mensual o anual; el plan anual puede incluir una prueba gratis para nuevos suscriptores. Los precios se muestran en la app antes de comprar.
 
 Términos de uso: https://fluxrtx18-source.github.io/reviewreply/terms/
+Acuerdo de licencia de usuario final estándar de Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de privacidad: https://fluxrtx18-source.github.io/reviewreply/privacy/

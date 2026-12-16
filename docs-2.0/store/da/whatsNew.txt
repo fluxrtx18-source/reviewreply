@@ -6,5 +6,5 @@ ReviewReply 2.0 er bygget helt forfra.
 - Delingsudvidelsen gemmer sine svar i din historik
 - Indstillinger viser dit abonnement og lader dig gendanne køb og administrere dit abonnement
 - Tastaturudvidelsen er erstattet af delingsudvidelsen
-- Version 2.0 starter med en tom historik: svar, favoritter og egne toner fra version 1 vises ikke. Dit abonnement forbliver aktivt.
+- Version 2.0 starter med en tom historik: svar, favoritter og egne toner fra version 1 vises ikke.
 - Tilgængelig på engelsk, spansk, tysk, fransk, portugisisk (Brasilien) og tyrkisk

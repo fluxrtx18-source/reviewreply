@@ -20,9 +20,10 @@ Google, Yelp, App Store, TripAdvisor 등 어디서나 리뷰를 붙여넣으세�
 Apple Intelligence가 지원하는 언어라면 ReviewReply가 해당 리뷰의 언어로 답변합니다.
 
 요금
-무료: 하루 1회 생성, 최대 5개 답변.
+무료: 하루 리뷰 1개, 최대 5개 답변.
 ReviewReply Pro: 무제한 답변. 월간 또는 연간 구독으로 이용할 수 있으며, 연간 플랜은 신규 구독자에게 무료 체험을 제공할 수 있습니다. 가격은 구매 전 앱에서 확인할 수 있습니다.
 앱 인터페이스는 영어, 스페인어, 독일어, 프랑스어, 포르투갈어(브라질), 튀르키예어로 제공됩니다.
 
 이용약관: https://fluxrtx18-source.github.io/reviewreply/terms/
+Apple 표준 최종 사용자 사용권 계약(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 개인정보 처리방침: https://fluxrtx18-source.github.io/reviewreply/privacy/

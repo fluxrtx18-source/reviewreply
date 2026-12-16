@@ -20,9 +20,10 @@ VASTAUKSET ARVION KIELELLÄ
 ReviewReply vastaa arvion kielellä, kun Apple Intelligence tukee kyseistä kieltä.
 
 HINNOITTELU
-Ilmainen: yksi luonti päivässä, enintään viisi vastausta.
+Ilmainen: yksi arvio päivässä, enintään viisi vastausta.
 ReviewReply Pro: rajattomasti vastauksia. Kuukausi- tai vuositilaus; vuositilaus voi sisältää maksuttoman kokeilujakson uusille tilaajille. Hinnat näytetään sovelluksessa ennen ostoa.
 Sovelluksen käyttöliittymä on saatavilla englanniksi, espanjaksi, saksaksi, ranskaksi, portugaliksi (Brasilia) ja turkiksi.
 
 Käyttöehdot: https://fluxrtx18-source.github.io/reviewreply/terms/
+Applen vakiomuotoinen loppukäyttäjän lisenssisopimus: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Tietosuojakäytäntö: https://fluxrtx18-source.github.io/reviewreply/privacy/

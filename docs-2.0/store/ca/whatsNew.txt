@@ -6,5 +6,5 @@ ReviewReply 2.0 s'ha reconstruït des de zero.
 - L'extensió de compartició desa les respostes a l'historial
 - La configuració mostra el teu pla i et permet restaurar compres i gestionar la subscripció
 - L'extensió de teclat s'ha substituït per l'extensió de compartició
-- La versió 2.0 comença amb l'historial buit: no es mostren les respostes, els preferits ni els tons personalitzats de la versió 1. La teva subscripció continua activa.
+- La versió 2.0 comença amb l'historial buit: no es mostren les respostes, els preferits ni els tons personalitzats de la versió 1.
 - Disponible en anglès, espanyol, alemany, francès, portuguès (Brasil) i turc

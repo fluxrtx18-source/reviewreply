@@ -20,9 +20,10 @@ ReviewReply ช่วยเจ้าของธุรกิจขนาดเ�
 ReviewReply ตอบกลับในภาษาเดียวกับรีวิว เมื่อ Apple Intelligence รองรับภาษานั้น
 
 ราคา
-ฟรี: สร้างได้ 1 ครั้งต่อวัน สูงสุด 5 คำตอบ
+ฟรี: 1 รีวิวต่อวัน สูงสุด 5 คำตอบ
 ReviewReply Pro: คำตอบไม่จำกัด สมัครสมาชิกแบบรายเดือนหรือรายปี แผนรายปีอาจมีช่วงทดลองใช้ฟรีสำหรับผู้สมัครใหม่ ราคาจะแสดงในแอปก่อนที่คุณจะซื้อ
 อินเทอร์เฟซของแอปรองรับภาษาอังกฤษ สเปน เยอรมัน ฝรั่งเศส โปรตุเกส (บราซิล) และตุรกี
 
 ข้อกำหนดการใช้งาน: https://fluxrtx18-source.github.io/reviewreply/terms/
+ข้อตกลงใบอนุญาตผู้ใช้ปลายทางมาตรฐานของ Apple (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 นโยบายความเป็นส่วนตัว: https://fluxrtx18-source.github.io/reviewreply/privacy/
