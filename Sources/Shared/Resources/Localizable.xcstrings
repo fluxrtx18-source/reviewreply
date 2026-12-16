@@ -3475,36 +3475,36 @@
         }
       }
     },
-    "Respond calmly and professionally. Address the specific concern with facts, avoid defensiveness, and offer a clear next step." : {
+    "Respond calmly and professionally. Address each specific concern, avoid defensiveness, and offer one clear next step, such as inviting the customer to get in touch." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Responde con calma y profesionalidad. Aborda la inquietud concreta con hechos, evita ponerte a la defensiva y ofrece un siguiente paso claro."
+            "value" : "Responde con calma y profesionalidad. Aborda cada inquietud concreta, evita ponerte a la defensiva y ofrece un siguiente paso claro, como invitar al cliente a ponerse en contacto."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antworte ruhig und professionell. Gehe mit Fakten auf das konkrete Anliegen ein, vermeide Rechtfertigungen und biete einen klaren nächsten Schritt an."
+            "value" : "Antworte ruhig und professionell. Gehe auf jedes konkrete Anliegen ein, vermeide Rechtfertigungen und biete einen klaren nächsten Schritt an, etwa die Einladung, Kontakt aufzunehmen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Répondez avec calme et professionnalisme. Abordez la préoccupation précise avec des faits, évitez de vous justifier et proposez une prochaine étape claire."
+            "value" : "Répondez avec calme et professionnalisme. Traitez chaque préoccupation précise, évitez d’être sur la défensive et proposez une étape suivante claire, par exemple inviter le client à prendre contact."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Responda com calma e profissionalismo. Aborde a preocupação específica com fatos, evite a defensiva e ofereça um próximo passo claro."
+            "value" : "Responda com calma e profissionalismo. Aborde cada preocupação específica, evite ficar na defensiva e ofereça um próximo passo claro, como convidar o cliente a entrar em contato."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sakin ve profesyonel yanıt verin. Belirli şikayeti olgularla ele alın, savunmacı olmaktan kaçının ve net bir sonraki adım sunun."
+            "value" : "Sakin ve profesyonel yanıt verin. Her şikâyeti tek tek ele alın, savunmaya geçmeyin ve müşteriyi iletişime geçmeye davet etmek gibi net bir sonraki adım önerin."
           }
         }
       }
@@ -4297,36 +4297,36 @@
         }
       }
     },
-    "Thank the reviewer warmly for the feedback, acknowledge the points they raised, and express genuine appreciation." : {
+    "Thank the reviewer warmly for taking the time to give feedback. Acknowledge the specific points they raised, including any complaint, and say how the feedback helps." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agradece con calidez la opinión al autor de la reseña, reconoce los puntos que mencionó y expresa un aprecio sincero."
+            "value" : "Agradece con calidez al autor de la reseña que se haya tomado el tiempo de opinar. Reconoce los puntos concretos que menciona, incluida cualquier queja, y explica cómo ayuda su opinión."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedanke dich herzlich beim Verfasser für das Feedback, gehe auf die genannten Punkte ein und drücke aufrichtige Wertschätzung aus."
+            "value" : "Bedanke dich herzlich beim Verfasser dafür, dass er sich Zeit für sein Feedback genommen hat. Gehe auf die genannten Punkte ein, auch auf Kritik, und sage, wie das Feedback hilft."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remerciez chaleureusement l’auteur de l’avis pour son retour, reconnaissez les points soulevés et exprimez une reconnaissance sincère."
+            "value" : "Remerciez chaleureusement l’auteur de l’avis d’avoir pris le temps de donner son retour. Reconnaissez les points précis qu’il soulève, y compris une éventuelle critique, et dites en quoi ce retour aide."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agradeça calorosamente ao autor da avaliação pelo feedback, reconheça os pontos levantados e demonstre apreço genuíno."
+            "value" : "Agradeça calorosamente ao autor da avaliação por dedicar tempo a dar seu feedback. Reconheça os pontos específicos que ele levantou, incluindo qualquer reclamação, e diga como o feedback ajuda."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yorum sahibine geri bildirimi için içtenlikle teşekkür edin, dile getirdiği noktaları kabul edin ve gerçek bir takdir ifade edin."
+            "value" : "Yorum sahibine geri bildirim vermek için zaman ayırdığı için içtenlikle teşekkür edin. Varsa şikâyet dahil, değindiği belirli noktaları kabul edin ve geri bildirimin nasıl yardımcı olduğunu belirtin."
           }
         }
       }
@@ -5253,36 +5253,36 @@
         }
       }
     },
-    "Write a sincere, empathetic apology that acknowledges the customer's frustration, takes responsibility where appropriate, and offers a path forward." : {
+    "Write a sincere, empathetic apology for the customer's experience. Acknowledge how it affected them and offer a way forward, without admitting to anything they allege that the business has not confirmed." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escribe una disculpa sincera y empática que reconozca la frustración del cliente, asuma la responsabilidad cuando corresponda y ofrezca una forma de avanzar."
+            "value" : "Escribe una disculpa sincera y empática por la experiencia del cliente. Reconoce cómo le afectó y ofrece una solución, sin admitir nada de lo que alegue que el negocio no haya confirmado."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schreibe eine aufrichtige, einfühlsame Entschuldigung, die die Verärgerung des Kunden anerkennt, wo nötig Verantwortung übernimmt und einen Weg nach vorn anbietet."
+            "value" : "Schreibe eine aufrichtige, einfühlsame Entschuldigung für die Erfahrung des Kunden. Erkenne an, wie sie ihn getroffen hat, und zeige einen Weg nach vorn, ohne Vorwürfe einzuräumen, die das Unternehmen nicht bestätigt hat."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rédigez des excuses sincères et empathiques qui reconnaissent la frustration du client, assument la responsabilité lorsque c’est approprié et proposent une solution pour avancer."
+            "value" : "Rédigez des excuses sincères et empathiques pour l’expérience du client. Reconnaissez l’effet qu’elle a eu sur lui et proposez une suite, sans admettre ce qu’il affirme et que l’établissement n’a pas confirmé."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escreva um pedido de desculpas sincero e empático que reconheça a frustração do cliente, assuma a responsabilidade quando apropriado e ofereça um caminho a seguir."
+            "value" : "Escreva um pedido de desculpas sincero e empático pela experiência do cliente. Reconheça como isso o afetou e ofereça um caminho, sem admitir nada do que ele alega e que a empresa não confirmou."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Müşterinin hayal kırıklığını kabul eden, uygun olduğunda sorumluluk alan ve ileriye dönük bir yol sunan içten, empatik bir özür yazın."
+            "value" : "Müşterinin yaşadığı deneyim için içten ve empatik bir özür yazın. Bunun onu nasıl etkilediğini kabul edin ve bir çözüm yolu önerin; işletmenin doğrulamadığı iddiaları kabul etmeyin."
           }
         }
       }

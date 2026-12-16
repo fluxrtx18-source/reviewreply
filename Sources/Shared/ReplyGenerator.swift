@@ -96,6 +96,7 @@ struct FoundationModelsReplyGenerator: ReplyGenerating {
 
     static func map(_ error: Error) -> ReplyError {
         if error is CancellationError { return .cancelled }
+        if #available(iOS 27.0, macOS 27.0, *), let mapped = mapIOS27(error) { return mapped }
         guard let e = error as? LanguageModelSession.GenerationError else { return .unavailable(.unknown) }
         switch e {
         case .exceededContextWindowSize: return .contextTooLong
@@ -105,6 +106,31 @@ struct FoundationModelsReplyGenerator: ReplyGenerating {
         case .assetsUnavailable: return .unavailable(.modelNotReady)
         case .decodingFailure, .unsupportedGuide: return .invalidOutput
         @unknown default: return .unavailable(.unknown)
+        }
+    }
+
+    /// iOS 27 throws these types instead of `GenerationError` (seen on the iOS 27 SDK runtime: a guardrail hit arrives
+    /// as `LanguageModelError`). Without this, every model error read "Apple Intelligence is not available right now".
+    @available(iOS 27.0, macOS 27.0, *)
+    static func mapIOS27(_ error: Error) -> ReplyError? {
+        switch error {
+        case let e as LanguageModelError:
+            switch e {
+            case .contextSizeExceeded: return .contextTooLong
+            case .guardrailViolation, .refusal: return .guardrail
+            case .unsupportedLanguageOrLocale: return .unsupportedLanguage
+            case .rateLimited, .timeout: return .rateLimited
+            case .unsupportedGenerationGuide, .unsupportedCapability, .unsupportedTranscriptContent: return .invalidOutput
+            @unknown default: return .unavailable(.unknown)
+            }
+        case let e as LanguageModelSession.Error:
+            switch e {
+            case .concurrentRequests: return .rateLimited
+            @unknown default: return .unavailable(.unknown)
+            }
+        case is SystemLanguageModel.Error: return .unavailable(.modelNotReady)
+        case is GeneratedContent.ParsingError: return .invalidOutput
+        default: return nil
         }
     }
 }

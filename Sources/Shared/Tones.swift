@@ -15,15 +15,15 @@ enum DefaultTones {
             ToneSnapshot(
                 id: UUID(uuidString: "00000000-0000-4000-8000-000000000001")!,
                 name: String(localized: "Apologetic"), emoji: "🙏",
-                instruction: String(localized: "Write a sincere, empathetic apology that acknowledges the customer's frustration, takes responsibility where appropriate, and offers a path forward.")),
+                instruction: String(localized: "Write a sincere, empathetic apology for the customer's experience. Acknowledge how it affected them and offer a way forward, without admitting to anything they allege that the business has not confirmed.")),
             ToneSnapshot(
                 id: UUID(uuidString: "00000000-0000-4000-8000-000000000002")!,
                 name: String(localized: "Professional"), emoji: "💼",
-                instruction: String(localized: "Respond calmly and professionally. Address the specific concern with facts, avoid defensiveness, and offer a clear next step.")),
+                instruction: String(localized: "Respond calmly and professionally. Address each specific concern, avoid defensiveness, and offer one clear next step, such as inviting the customer to get in touch.")),
             ToneSnapshot(
                 id: UUID(uuidString: "00000000-0000-4000-8000-000000000003")!,
                 name: String(localized: "Grateful"), emoji: "🌟",
-                instruction: String(localized: "Thank the reviewer warmly for the feedback, acknowledge the points they raised, and express genuine appreciation."))
+                instruction: String(localized: "Thank the reviewer warmly for taking the time to give feedback. Acknowledge the specific points they raised, including any complaint, and say how the feedback helps."))
         ]
     }
 }
