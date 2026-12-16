@@ -6,4 +6,5 @@ ReviewReply 2.0 zostało zbudowane od podstaw na nowo.
 - Rozszerzenie udostępniania zapisuje odpowiedzi w Twojej historii
 - Ustawienia pokazują Twój plan i pozwalają przywrócić zakupy oraz zarządzać subskrypcją
 - Rozszerzenie klawiatury zastąpiono rozszerzeniem udostępniania
+- Wersja 2.0 zaczyna z pustą historią: odpowiedzi, ulubione i własne tony z wersji 1 nie są wyświetlane. Twoja subskrypcja pozostaje aktywna.
 - Dostępna po angielsku, hiszpańsku, niemiecku, francusku, portugalsku (Brazylia) i turecku

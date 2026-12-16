@@ -6,4 +6,5 @@ ReviewReply 2.0 dibangun ulang dari awal.
 - Ekstensi berbagi menyimpan balasannya ke riwayat Anda
 - Pengaturan menampilkan paket Anda, memungkinkan pemulihan pembelian, dan mengelola langganan Anda
 - Ekstensi papan ketik telah digantikan oleh ekstensi berbagi
+- Versi 2.0 dimulai dengan riwayat kosong: balasan, favorit, dan nada kustom dari versi 1 tidak ditampilkan. Langganan Anda tetap aktif.
 - Tersedia dalam bahasa Inggris, Spanyol, Jerman, Prancis, Portugis (Brasil), dan Turki

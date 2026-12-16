@@ -6,4 +6,5 @@ ReviewReply 2.0 je postavené od základu znovu.
 - Rozšíření pro sdílení ukládá odpovědi do vaší historie
 - Nastavení zobrazuje váš plán, umožňuje obnovit nákupy a spravovat předplatné
 - Rozšíření klávesnice bylo nahrazeno rozšířením pro sdílení
+- Verze 2.0 začíná s prázdnou historií: odpovědi, oblíbené a vlastní tóny z verze 1 se nezobrazují. Vaše předplatné zůstává aktivní.
 - K dispozici v angličtině, španělštině, němčině, francouzštině, portugalštině (Brazílie) a turečtině

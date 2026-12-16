@@ -6,4 +6,5 @@ ReviewReply 2.0 được xây dựng lại hoàn toàn từ đầu.
 - Tiện ích chia sẻ lưu các câu trả lời vào lịch sử của bạn
 - Mục Cài đặt hiển thị gói của bạn, cho phép khôi phục giao dịch mua và quản lý gói đăng ký
 - Tiện ích bàn phím đã được thay thế bằng tiện ích chia sẻ
+- Phiên bản 2.0 bắt đầu với lịch sử trống: câu trả lời, mục yêu thích và giọng điệu tùy chỉnh từ phiên bản 1 sẽ không hiển thị. Gói đăng ký của bạn vẫn hoạt động.
 - Có sẵn bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp, tiếng Bồ Đào Nha (Brazil) và tiếng Thổ Nhĩ Kỳ

@@ -6,4 +6,5 @@ ReviewReply 2.0 baştan sona yeniden inşa edildi.
 - Paylaşım uzantısı yanıtlarını geçmişinize kaydeder
 - Ayarlar planınızı gösterir, satın alımları geri yüklemenizi ve aboneliğinizi yönetmenizi sağlar
 - Klavye uzantısının yerini Paylaşım uzantısı aldı
+- 2.0 boş bir geçmişle başlar: 1. sürümdeki yanıtlar, favoriler ve özel tonlar gösterilmez. Aboneliğiniz aynen devam eder.
 - İngilizce, İspanyolca, Almanca, Fransızca, Portekizce (Brezilya) ve Türkçe olarak kullanılabilir

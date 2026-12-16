@@ -6,4 +6,5 @@ ReviewReply 2.0 är ombyggd från grunden.
 - Delningstillägget sparar sina svar i din historik
 - Inställningar visar din plan och låter dig återställa köp och hantera din prenumeration
 - Tangentbordstillägget har ersatts av delningstillägget
+- Version 2.0 börjar med en tom historik: svar, favoriter och egna toner från version 1 visas inte. Ditt abonnemang förblir aktivt.
 - Tillgänglig på engelska, spanska, tyska, franska, portugisiska (Brasilien) och turkiska

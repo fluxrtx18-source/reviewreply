@@ -6,4 +6,5 @@ ReviewReply 2.0 è stato ricostruito da zero.
 - L'estensione di condivisione salva le risposte nella cronologia
 - Impostazioni mostra il tuo piano e ti consente di ripristinare gli acquisti e gestire l'abbonamento
 - L'estensione tastiera è stata sostituita dall'estensione di condivisione
+- La versione 2.0 parte con la cronologia vuota: risposte, preferiti e toni personalizzati della versione 1 non vengono mostrati. Il tuo abbonamento resta attivo.
 - Disponibile in inglese, spagnolo, tedesco, francese, portoghese (Brasile) e turco

@@ -6,4 +6,5 @@ O ReviewReply 2.0 foi reconstruído do zero.
 - A extensão de compartilhamento salva suas respostas no histórico
 - Ajustes mostra seu plano, permite restaurar compras e gerenciar sua assinatura
 - A extensão de teclado foi substituída pela extensão de compartilhamento
+- A versão 2.0 começa com o histórico vazio: respostas, favoritos e tons personalizados da versão 1 não aparecem. Sua assinatura continua ativa.
 - Disponível em inglês, espanhol, alemão, francês, português (Brasil) e turco

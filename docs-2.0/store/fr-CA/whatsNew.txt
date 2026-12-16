@@ -6,4 +6,5 @@ ReviewReply 2.0 a été entièrement reconstruit.
 - L'extension de partage enregistre ses réponses dans votre historique
 - Réglages affiche votre forfait et vous permet de restaurer vos achats et de gérer votre abonnement
 - L'extension de clavier a été remplacée par l'extension de partage
+- La version 2.0 démarre avec un historique vide : les réponses, favoris et tons personnalisés de la version 1 ne s'affichent pas. Votre abonnement reste actif.
 - Disponible en anglais, espagnol, allemand, français, portugais (Brésil) et turc

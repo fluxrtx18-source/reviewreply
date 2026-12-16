@@ -6,4 +6,5 @@ A ReviewReply 2.0 alapjaitól újjáépült.
 - A megosztási bővítmény az előzmények közé menti a válaszait
 - A Beállítások megjeleníti a csomagját, lehetővé teszi a vásárlások visszaállítását és az előfizetés kezelését
 - A billentyűzetbővítményt a megosztási bővítmény váltotta fel
+- A 2.0-s verzió üres előzményekkel indul: az 1-es verzió válaszai, kedvencei és egyéni hangnemei nem jelennek meg. Az előfizetése aktív marad.
 - Elérhető angol, spanyol, német, francia, portugál (Brazília) és török nyelven

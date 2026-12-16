@@ -6,4 +6,5 @@ ReviewReply 2.0 is vanaf de grond opnieuw opgebouwd.
 - De deel-extensie slaat reacties op in je geschiedenis
 - Instellingen toont je abonnement en laat je aankopen herstellen en je abonnement beheren
 - De toetsenbordextensie is vervangen door de deel-extensie
+- Versie 2.0 begint met een lege geschiedenis: antwoorden, favorieten en eigen tonen uit versie 1 worden niet getoond. Je abonnement blijft actief.
 - Beschikbaar in het Engels, Spaans, Duits, Frans, Portugees (Brazilië) en Turks

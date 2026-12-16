@@ -6,4 +6,5 @@ ReviewReply 2.0 a fost reconstruit de la zero.
 - Extensia de partajare salvează răspunsurile în istoricul tău
 - Configurări îți arată planul și îți permite să restaurezi achizițiile și să îți gestionezi abonamentul
 - Extensia de tastatură a fost înlocuită cu extensia de partajare
+- Versiunea 2.0 pornește cu istoricul gol: răspunsurile, favoritele și tonurile personalizate din versiunea 1 nu sunt afișate. Abonamentul tău rămâne activ.
 - Disponibilă în engleză, spaniolă, germană, franceză, portugheză (Brazilia) și turcă
