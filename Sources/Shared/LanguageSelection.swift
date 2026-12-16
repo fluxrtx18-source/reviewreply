@@ -46,6 +46,14 @@ enum LanguageSelection {
         var words = 0
         tokenizer.enumerateTokens(in: text.startIndex..<text.endIndex) { _, _ in words += 1; return words < minWords }
         guard words >= minWords else { return nil }
+        // B-01: the constraint below maps unsupported Latin languages (id, cs, fi, ...) onto vi/es/sv/nb. A very confident
+        // unconstrained hit outside the candidates is returned as is, so supports() rejects it and the app language is used.
+        // shortcut: 0.99 sits between short English misread as Indonesian (0.92 max measured) and real id/cs/fi hits (>= 0.999); re-tune on a device.
+        let open = NLLanguageRecognizer()
+        open.processString(text)
+        if let (other, q) = open.languageHypotheses(withMaximum: 1).first, q >= 0.99, !candidates.contains(other) {
+            return other.rawValue
+        }
         let recognizer = NLLanguageRecognizer()
         recognizer.languageConstraints = candidates
         recognizer.processString(text)

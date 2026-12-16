@@ -25,7 +25,7 @@ struct ResponsesView: View {
 
     private var session: ReviewSession { route.session }
     private var sessionGone: Bool { session.modelContext == nil || session.isDeleted }
-    private var responses: [SavedResponse] { session.responses.sorted { $0.createdAt < $1.createdAt } }
+    private var responses: [SavedResponse] { session.orderedResponses(toneOrder: tones.map(\.id)) }
     private var enabledTones: [ToneConfig] { tones.filter(\.isEnabled) }
 
     /// K3: the reply is in the app language when the review's own language was not usable.
@@ -58,7 +58,7 @@ struct ResponsesView: View {
                         Text("Replied in \(lang.displayName)").font(.footnote).foregroundStyle(Theme.secondaryText)
                     }
                     if !responses.isEmpty { AIDisclosureNote() }
-                    ReplyFlowStatus(phase: flow.phase, retry: lastWasFreeRetry ? retryFailed : regenerate)
+                    ReplyFlowStatus(phase: flow.phase, freeRetry: lastWasFreeRetry, retry: lastWasFreeRetry ? retryFailed : regenerate)
                         .padding(.top, Theme.Spacing.s)
                     if tooManyTones {
                         Text("At most \(ToneValidation.maxEnabledTones) tones can be on. Turn some off in Settings.")

@@ -41,6 +41,7 @@ struct AvailabilityBanner: View {
 /// Error and free-limit cards for a `ReplyFlow`.
 struct ReplyFlowStatus: View {
     let phase: ReplyFlow.Phase
+    var freeRetry = false
     let retry: () -> Void
     @Environment(EntitlementStore.self) private var entitlements
     @State private var showPaywall = false
@@ -51,7 +52,7 @@ struct ReplyFlowStatus: View {
             case .failed(let error):
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Label(error.message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning)
-                    if !entitlements.isPro, [.guardrail, .rateLimited, .invalidOutput, .saveFailed].contains(error) {
+                    if ReplyFlow.showsFreeUnusedNote(for: error, isPro: entitlements.isPro, freeRetry: freeRetry) {
                         Text("Your free generation wasn't used.").font(.footnote).foregroundStyle(Theme.secondaryText)
                     }
                     if case .unavailable = error {} else {

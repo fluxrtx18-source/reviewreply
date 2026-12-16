@@ -12,6 +12,12 @@ final class ReplyFlow {
         case limitReached
     }
 
+    /// C-01/J9: the "free reply wasn't used" note is true only when this failure was the first, charged attempt.
+    /// A free retry runs after the review's own generation already used the day's reply.
+    static func showsFreeUnusedNote(for error: ReplyError, isPro: Bool, freeRetry: Bool) -> Bool {
+        !isPro && !freeRetry && [.guardrail, .rateLimited, .invalidOutput, .saveFailed].contains(error)
+    }
+
     struct ToneFailure: Identifiable {
         var tone: ToneSnapshot
         var error: ReplyError
@@ -29,6 +35,13 @@ final class ReplyFlow {
     private let gate: GenerationGate
     private let resolveLanguage: (String) -> ReplyLanguage?
 
+    /// Drops a stale failed card (the review changed, or the model came back). Never touches a running generation.
+    func clearFailure(onlyUnavailable: Bool = false) {
+        guard case .failed(let e) = phase else { return }
+        if onlyUnavailable { guard case .unavailable = e else { return } }
+        phase = .idle
+    }
+
     var isGenerating: Bool { if case .generating = phase { true } else { false } }
 
     init(generator: any ReplyGenerating, defaults: UserDefaults, gate: GenerationGate = GenerationGate(),
@@ -39,11 +52,13 @@ final class ReplyFlow {
         self.resolveLanguage = resolveLanguage
     }
 
+    /// `now` is the start time (default argument is read before the model call): the free reply counts for the day it began on.
     /// Returns nil when nothing was saved; `phase` then says why. With `replacing`, the old responses are
     /// deleted in the same save as the new ones (amendment 7), so a failure keeps them. Favorites are never deleted.
     func generate(reviewText: String, platform: ReviewPlatform, customPlatformName: String?, starRating: Int?,
                   tones: [ToneSnapshot], isPro: Bool, context: ModelContext,
-                  replacing existing: ReviewSession? = nil, freeRetry: Bool = false) async -> Output? {
+                  replacing existing: ReviewSession? = nil, freeRetry: Bool = false,
+                  now: Date = .now) async -> Output? {
         guard !isGenerating, gate.enter() else { return nil }
         defer { gate.leave() }
         // A free retry always uses the persisted review's original inputs and stored failed tones, never the caller's.
@@ -71,8 +86,10 @@ final class ReplyFlow {
         let availability = generator.availability()
         guard availability.isAvailable else { phase = .failed(.unavailable(availability)); return nil }
         guard !tones.isEmpty else { phase = .failed(.noTones); return nil }
-        guard freeRetry || limiter.canGenerate(isPro: isPro) else { phase = .limitReached; return nil }
-        guard let language = resolveLanguage(text) else { phase = .failed(.unsupportedLanguage); return nil }
+        guard freeRetry || limiter.canGenerate(isPro: isPro, now: now) else { phase = .limitReached; return nil }
+        // J2: a free retry keeps the review's original reply language, even if the app language changed since.
+        let stored = source?.languageCode.map { ReplyLanguage(code: $0, isFallback: false) }
+        guard let language = stored ?? resolveLanguage(text) else { phase = .failed(.unsupportedLanguage); return nil }
 
         let existingID = existing?.id
         phase = .generating(tones.count)
@@ -80,7 +97,11 @@ final class ReplyFlow {
                                    starRating: starRating, tones: tones, language: language)
         let replies: [GeneratedReply]
         do { replies = try await generator.generate(request) }
-        catch { phase = .failed(error as? ReplyError ?? .invalidOutput); return nil }
+        catch {
+            // Same mapping as ShareFlow: a cancelled task is not a bad reply.
+            phase = .failed(error is CancellationError ? .cancelled : error as? ReplyError ?? .invalidOutput)
+            return nil
+        }
 
         var good: [(tone: ToneSnapshot, text: String, keyPoints: [String])] = []
         var failures: [ToneFailure] = []
@@ -126,13 +147,20 @@ final class ReplyFlow {
         do { try context.save() }
         catch { context.rollback(); phase = .failed(.saveFailed); return nil }
 
-        if !isPro && !freeRetry { limiter.recordSuccess() }
+        if !isPro && !freeRetry { limiter.recordSuccess(now: now) }
         phase = .idle
         return Output(session: session, failures: failures)
     }
 }
 
 extension ReviewSession {
+    /// Tone order first (kept old replies and new ones interleave by tone), creation order within a tone;
+    /// replies of tones that no longer exist go last.
+    func orderedResponses(toneOrder: [UUID]) -> [SavedResponse] {
+        let rank = Dictionary(toneOrder.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+        func key(_ r: SavedResponse) -> Int { r.toneID.flatMap { rank[$0] } ?? .max }
+        return responses.sorted { (key($0), $0.createdAt) < (key($1), $1.createdAt) }
+    }
     /// Stored failed tones that still have no reply, without duplicates.
     var pendingFreeRetryTones: [ToneSnapshot] {
         let answered = Set(responses.compactMap(\.toneID))

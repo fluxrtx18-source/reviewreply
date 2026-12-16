@@ -79,7 +79,11 @@ struct OnboardingView: View {
             Text("Apple Intelligence").font(Theme.display()).foregroundStyle(Theme.text)
             if availability.isAvailable {
                 Label(availability.message, systemImage: "checkmark.circle.fill").font(Theme.headline()).foregroundStyle(Theme.success).card()
-                Text("The free plan includes 1 generation per day, up to \(ToneValidation.maxEnabledTones) replies.").foregroundStyle(Theme.secondaryText)
+                if store.isPro {
+                    Label("You have ReviewReply Pro. Thank you.", systemImage: "checkmark.seal.fill").font(Theme.headline()).foregroundStyle(Theme.success).card()
+                } else {
+                    Text("The free plan includes 1 generation per day, up to \(ToneValidation.maxEnabledTones) replies.").foregroundStyle(Theme.secondaryText)
+                }
             } else {
                 AvailabilityBanner(availability: availability) { availability = AIAvailability.current() }
             }
@@ -89,7 +93,7 @@ struct OnboardingView: View {
     @ViewBuilder private var footer: some View {
         if page < 2 {
             Button("Next") { if reduceMotion { page += 1 } else { withAnimation { page += 1 } } }.buttonStyle(PrimaryButtonStyle())
-        } else if availability.isAvailable {
+        } else if availability.isAvailable && !store.isPro { // Pro (or a reinstall) is not a new free user
             VStack(spacing: Theme.Spacing.s) {
                 Button("Start Free", action: onFinish).buttonStyle(PrimaryButtonStyle())
                 Button("See Pro") { showPaywall = true }.font(Theme.headline()).frame(minHeight: Theme.minTapHeight)

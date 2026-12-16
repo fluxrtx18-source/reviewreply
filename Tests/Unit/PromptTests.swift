@@ -136,6 +136,51 @@ struct LanguageSelectionTests {
     @Test func detectsRealText() {
         #expect(LanguageSelection.detectLanguage("Das Essen war ausgezeichnet und der Service sehr freundlich.") == "de")
     }
+
+    private static let modelLanguages: Set<String> = ["en", "es", "de", "fr", "it", "pt", "tr", "nl", "da", "nb", "no", "sv", "zh-Hans", "zh-Hant", "ja", "ko", "vi"]
+    private static func choose(_ text: String) -> ReplyLanguage? {
+        LanguageSelection.choose(reviewText: text, appLanguageCode: "en", detect: LanguageSelection.detectLanguage,
+                                 supports: { modelLanguages.contains($0) })
+    }
+
+    /// B-01 / K3: Latin-script languages the model lacks must not be mapped to a supported lookalike (vi, es, sv, nb); app language plus note instead.
+    @Test func unsupportedLatinLanguagesFallBackToTheAppLanguage() {
+        let samples = [
+            "Makanannya enak sekali tapi pelayanannya agak lambat, kami menunggu sekitar empat puluh menit.",
+            "Makanan di sini sedap tetapi perkhidmatan agak perlahan, kami terpaksa menunggu lama.",
+            "Obsluha byla velmi pomalá a jídlo přišlo studené, čekali jsme více než hodinu.",
+            "A kiszolgálás nagyon lassú volt, az étel hideg érkezett egy hosszú várakozás után.",
+            "El servei va ser molt lent i el menjar va arribar fred després d'una llarga espera.",
+            "Napakabagal ng serbisyo at malamig na dumating ang pagkain pagkatapos ng mahabang paghihintay.",
+            "Palvelu oli erittäin hidasta ja ruoka tuli kylmänä, odotimme yli tunnin pöytää.",
+            "Þjónustan var mjög hæg og maturinn kom kaldur eftir langa bið.",
+            "Usluga je bila vrlo spora, a hrana je stigla hladna nakon dugog čekanja.",
+        ]
+        for text in samples {
+            #expect(Self.choose(text) == ReplyLanguage(code: "en", isFallback: true), "\(text)")
+        }
+    }
+
+    /// The constraint exists because the unconstrained recognizer calls short English Indonesian (0.92); the fix must keep them English.
+    @Test func shortEnglishStaysEnglishNotFlagged() {
+        for text in ["Great hotel very clean", "Nice place good food", "Great hotel, loved it", "Loved the pizza here", "Best coffee in town"] {
+            #expect(Self.choose(text) == ReplyLanguage(code: "en", isFallback: false), "\(text)")
+        }
+    }
+
+    @Test func supportedLanguagesStillDetectThemselves() {
+        let cases = [("es", "La comida estaba muy buena pero el servicio fue lento, esperamos cuarenta minutos."),
+                     ("de", "Das Essen war toll, aber der Service war langsam, wir warteten vierzig Minuten."),
+                     ("fr", "Le service était lent mais la cuisine était excellente."),
+                     ("pt", "A comida estava ótima, mas o atendimento foi lento e esperamos quarenta minutos."),
+                     ("tr", "Yemekler çok güzeldi ama servis yavaştı, masa için kırk dakika bekledik."),
+                     ("it", "Il cibo era ottimo ma il servizio è stato lento, abbiamo aspettato quaranta minuti."),
+                     ("nl", "Het eten was heerlijk maar de bediening was traag, we wachtten veertig minuten."),
+                     ("ja", "料理はとても美味しかったですが、サービスが遅く、四十分待ちました。")]
+        for (code, text) in cases {
+            #expect(Self.choose(text) == ReplyLanguage(code: code, isFallback: false), "\(code)")
+        }
+    }
 }
 
 struct ToneValidationTests {

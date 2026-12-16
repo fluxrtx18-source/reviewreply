@@ -65,7 +65,7 @@ final class ShareFlow {
     /// Stops a running generation; nothing is saved and no free reply is used.
     func cancel() { task?.cancel() }
 
-    func generate() async {
+    func generate(now: Date = .now) async {
         guard canGenerate else { return }
         let review = trimmedText
         let platform = self.platform // immutable for this request; the picker is disabled while generating
@@ -78,7 +78,7 @@ final class ShareFlow {
         let isPro = EntitlementSnapshot.read(from: defaults).isPro()
         let tones = Array(TonesSnapshot.read(from: tonesDirectory).prefix(ToneValidation.maxEnabledTones))
         guard !tones.isEmpty else { phase = .failed(.noTones); return }
-        guard limiter.canGenerate(isPro: isPro) else {
+        guard limiter.canGenerate(isPro: isPro, now: now) else {
             persistenceFailed = !saveDraft(review, platform: platform)
             phase = .limitReached
             return
@@ -88,6 +88,7 @@ final class ShareFlow {
         phase = .generating(tones.count)
         replies = []
         failedToneNames = []
+        var failedTones: [ToneSnapshot] = []
         replyLanguage = nil
         let request = ReplyRequest(reviewText: review, platform: platform, customPlatformName: nil,
                                    starRating: nil, tones: tones, language: language)
@@ -104,7 +105,7 @@ final class ShareFlow {
             switch r.outcome {
             case .success(let t, let k):
                 replies.append(.init(toneID: r.tone.id, toneName: r.tone.name, toneEmoji: r.tone.emoji, text: t, keyPoints: k))
-            case .failure: failedToneNames.append(r.tone.name)
+            case .failure: failedToneNames.append(r.tone.name); failedTones.append(r.tone)
             }
         }
         // Cancelled by the user: nothing is persisted and the free reply stays unused.
@@ -114,9 +115,8 @@ final class ShareFlow {
         // The replies stay on screen even if the inbox write fails; the view then warns the user to copy them.
         persistenceFailed = !write(InboxItem(id: operationID, createdAt: .now, reviewText: review, platformRaw: platform.rawValue,
                                              customPlatformName: nil, starRating: nil, languageCode: language.code,
-                                             replies: replies, isDraft: false))
-        // shortcut: failed tones of a Share result are not carried into the inbox, so History offers no free retry (J2) for them; add them to InboxItem in 2.1 if users hit it.
-        if !isPro { limiter.recordSuccess() }
+                                             replies: replies, isDraft: false, failedTones: failedTones))
+        if !isPro { limiter.recordSuccess(now: now) }
         replyLanguage = language
         phase = .done
     }

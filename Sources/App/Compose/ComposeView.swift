@@ -72,8 +72,8 @@ struct ComposeView: View {
                             reviewCard
                             // The keyboard leaves room for the review card only.
                             if availability.isAvailable { if !editorFocused { tonesRow } }
-                            else { AvailabilityBanner(availability: availability) { availability = env.generator.availability() } }
-                            if case .failed = flow.phase { ReplyFlowStatus(phase: flow.phase, retry: generate) }
+                            else { AvailabilityBanner(availability: availability) { recheckAvailability() } }
+                            if case .failed = flow.phase, availability.isAvailable { ReplyFlowStatus(phase: flow.phase, retry: generate) }
                         }
                         .padding(.horizontal, Theme.Spacing.screenMargin)
                         .padding(.top, Theme.Spacing.m).padding(.bottom, Theme.Spacing.m)
@@ -89,7 +89,7 @@ struct ComposeView: View {
             .navigationDestination(isPresented: $showTones) { TonesView(snapshotDirectory: env.snapshotDirectory) }
         }
         .paywallPresentation(isPresented: $showPaywall)
-        .onChange(of: scenePhase) { _, p in if p == .active { availability = env.generator.availability(); quotaTick += 1 } }
+        .onChange(of: scenePhase) { _, p in if p == .active { recheckAvailability(); quotaTick += 1 } }
         .task {
             // Posted at midnight and on clock or time zone changes: the free allowance may have reset.
             for await _ in NotificationCenter.default.notifications(named: UIApplication.significantTimeChangeNotification).map({ _ in }) {
@@ -106,6 +106,7 @@ struct ComposeView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
         .onChange(of: draft, initial: true) { _, _ in applyDraft() }
         .onChange(of: reviewText) { _, new in
+            flow.clearFailure() // the old error was about the old text
             guard new.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
             // Clearing the editor is the explicit discard (deferred while a generation is running).
             if let id = ownership.editorCleared(generating: flow.isGenerating) { env.inbox?.remove(id: id) }
@@ -311,6 +312,12 @@ struct ComposeView: View {
         .disabled(!canGenerate)
     }
 
+    /// Re-reads the model state; an "unavailable" card is stale once the model is back.
+    private func recheckAvailability() {
+        availability = env.generator.availability()
+        if availability.isAvailable { flow.clearFailure(onlyUnavailable: true) }
+    }
+
     private func generate() {
         focus = nil
         let snapshots = enabledTones.map { ToneSnapshot(id: $0.id, name: $0.name, emoji: $0.emoji, instruction: $0.instruction) }
@@ -320,6 +327,8 @@ struct ComposeView: View {
             let out = await flow.generate(reviewText: submittedText, platform: platform,
                                           customPlatformName: custom?.isEmpty == false ? custom : nil,
                                           starRating: submittedRating, tones: snapshots, isPro: entitlements.isPro, context: context)
+            // A model that went away mid-generation shows the banner with its steps, not only the card.
+            availability = env.generator.availability()
             for id in ownership.generationEnded(submitted: draftID, saved: out != nil) { env.inbox?.remove(id: id) }
             if let out {
                 route = ResponsesRoute(session: out.session, failures: out.failures)

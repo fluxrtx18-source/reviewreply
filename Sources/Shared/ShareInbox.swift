@@ -20,6 +20,8 @@ struct InboxItem: Codable, Equatable, Sendable {
     /// Empty for drafts.
     var replies: [Reply]
     var isDraft: Bool
+    /// J2: tones that failed in a charged Share result; nil in files written before 2.0 added it.
+    var failedTones: [ToneSnapshot]? = nil
 }
 
 struct ShareInbox: Sendable {
@@ -70,10 +72,13 @@ struct ShareInbox: Sendable {
                 let session = ReviewSession(id: item.id, platform: ReviewPlatform(rawValue: item.platformRaw) ?? .other,
                                             customPlatformName: item.customPlatformName, reviewText: item.reviewText,
                                             starRating: item.starRating, languageCode: item.languageCode, createdAt: item.createdAt)
+                session.freeRetryTones = item.failedTones ?? []
                 context.insert(session)
-                for r in item.replies {
+                for (i, r) in item.replies.enumerated() {
+                    // Same offset as ReplyFlow: keeps the tone order when responses are sorted by createdAt.
                     let response = SavedResponse(toneID: r.toneID, toneName: r.toneName, toneEmoji: r.toneEmoji,
-                                                 responseText: r.text, keyPoints: r.keyPoints, createdAt: item.createdAt)
+                                                 responseText: r.text, keyPoints: r.keyPoints,
+                                                 createdAt: item.createdAt.addingTimeInterval(Double(i) * 0.001))
                     context.insert(response)
                     response.session = session
                 }

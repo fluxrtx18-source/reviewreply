@@ -67,6 +67,14 @@ private struct Harness {
 
 @MainActor
 @Suite struct ReplyFlowTests {
+    @Test func cancellationIsReportedAsCancelledAndCostsNothing() async throws {
+        let h = try Harness(FakeGenerator { _ in throw CancellationError() })
+        #expect(await h.run() == nil)
+        #expect(h.flow.phase == .failed(.cancelled))
+        #expect(h.limiter.canGenerate(isPro: false))
+        #expect(try h.sessions().isEmpty)
+    }
+
     @Test func freeRetryOfFailedToneAtLimitIsFreeAndOnce() async throws {
         let failB = Mutex(true)
         let seen = Mutex<[ReplyRequest]>([])
@@ -101,6 +109,29 @@ private struct Harness {
         // An ordinary regenerate is still blocked by the limit.
         #expect(await h.run(replacing: first.session) == nil)
         #expect(h.flow.phase == .limitReached)
+    }
+
+    @Test func freeRetryKeepsTheOriginalReplyLanguage() async throws {
+        let lang = Mutex(ReplyLanguage(code: "en", isFallback: true))
+        let failB = Mutex(true)
+        let seen = Mutex<[ReplyRequest]>([])
+        let defaults = makeDefaults()
+        let context = ModelContext(try DataStore.inMemory(defaults: defaults))
+        let gen = FakeGenerator { req in
+            seen.withLock { $0.append(req) }
+            let fail = failB.withLock { $0 }
+            return req.tones.map { $0.id == toneB.id && fail ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        }
+        let flow = ReplyFlow(generator: gen, defaults: defaults, resolveLanguage: { _ in lang.withLock { $0 } })
+        let first = try #require(await flow.generate(reviewText: "Too slow.", platform: .google, customPlatformName: nil,
+                                                    starRating: 2, tones: [toneA, toneB], isPro: false, context: context))
+        // J2: original inputs unchanged. The app language changes before the retry; the reply language must not.
+        lang.withLock { $0 = german }
+        failB.withLock { $0 = false }
+        _ = try #require(await flow.generate(reviewText: "x", platform: .google, customPlatformName: nil, starRating: nil,
+                                             tones: [], isPro: false, context: context, replacing: first.session, freeRetry: true))
+        #expect(seen.withLock { $0.last }?.language.code == "en")
+        #expect(first.session.languageCode == "en")
     }
 
     @Test func regenerateKeepsOutstandingFreeRetryTones() async throws {
@@ -289,5 +320,65 @@ private struct Harness {
         #expect(try context.fetchCount(FetchDescriptor<ReviewSession>()) == 0)
         #expect(UsageLimiter(defaults: defaults).canGenerate(isPro: false))
         #expect(flow.phase == .idle)
+    }
+}
+
+@MainActor
+@Suite struct FlowEdgeTests {
+    /// C-03: the free reply is stamped with the day the generation started, not the day it finished.
+    @Test func freeReplyIsStampedWithStartTimeNotCompletionTime() async throws {
+        let h = try Harness(FakeGenerator { $0.tones.map(ok) })
+        let started = date("2020-06-15T12:00:00Z")
+        #expect(await h.flow.generate(reviewText: "Slow", platform: .google, customPlatformName: nil, starRating: nil,
+                                      tones: [toneA], isPro: false, context: h.context, now: started) != nil)
+        #expect(!h.limiter.canGenerate(isPro: false, now: started))
+        #expect(h.limiter.canGenerate(isPro: false, now: started.addingTimeInterval(2 * 86_400)))
+    }
+
+    /// A-07: kept old replies and new replies follow the tone order, not the creation order.
+    @Test func orderedResponsesFollowToneOrderAfterPartialRegenerate() async throws {
+        let calls = Mutex(0)
+        let h = try Harness(FakeGenerator { r in
+            if calls.withLock({ $0 += 1; return $0 }) == 1 { return r.tones.map(ok) }
+            return r.tones.map { $0.id == toneB.id ? GeneratedReply(tone: $0, outcome: .failure(.invalidOutput)) : ok($0) }
+        })
+        let first = try #require(await h.run(isPro: true))
+        let out = try #require(await h.run(isPro: true, replacing: first.session))
+        // The old B reply is older than the new A reply, so creation order is B, A.
+        #expect(out.session.responses.sorted { $0.createdAt < $1.createdAt }.map(\.toneID) == [toneB.id, toneA.id])
+        #expect(out.session.orderedResponses(toneOrder: [toneA.id, toneB.id]).map(\.toneID) == [toneA.id, toneB.id])
+        // Replies of tones that no longer exist go last, in creation order.
+        #expect(out.session.orderedResponses(toneOrder: [toneB.id]).map(\.toneID) == [toneB.id, toneA.id])
+    }
+
+    /// A-08 / B-02: a failed card can be dropped; other phases are untouched.
+    @Test func clearFailureResetsFailedPhaseOnly() async throws {
+        let h = try Harness(FakeGenerator(state: .modelNotReady) { $0.tones.map(ok) })
+        _ = await h.run()
+        #expect(h.flow.phase == .failed(.unavailable(.modelNotReady)))
+        h.flow.clearFailure()
+        #expect(h.flow.phase == .idle)
+        _ = await h.run(isPro: true)
+        h.flow.clearFailure(onlyUnavailable: true)
+        #expect(h.flow.phase == .idle)
+    }
+
+    @Test func clearFailureOnlyUnavailableKeepsOtherErrors() async throws {
+        let h = try Harness(FakeGenerator { _ in throw ReplyError.rateLimited })
+        _ = await h.run()
+        h.flow.clearFailure(onlyUnavailable: true)
+        #expect(h.flow.phase == .failed(.rateLimited))
+        h.flow.clearFailure()
+        #expect(h.flow.phase == .idle)
+    }
+
+    /// C-01: "Your free generation wasn't used." is only true for a failure of the day's first (charged) attempt.
+    @Test func freeUnusedNoteIsHiddenOnFreeRetryAndForPro() {
+        for e in [ReplyError.guardrail, .rateLimited, .invalidOutput, .saveFailed] {
+            #expect(ReplyFlow.showsFreeUnusedNote(for: e, isPro: false, freeRetry: false))
+            #expect(!ReplyFlow.showsFreeUnusedNote(for: e, isPro: false, freeRetry: true))
+            #expect(!ReplyFlow.showsFreeUnusedNote(for: e, isPro: true, freeRetry: false))
+        }
+        #expect(!ReplyFlow.showsFreeUnusedNote(for: .cancelled, isPro: false, freeRetry: false))
     }
 }

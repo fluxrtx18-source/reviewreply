@@ -54,6 +54,14 @@ private struct Harness {
         #expect(!UsageLimiter(defaults: h.defaults).canGenerate(isPro: false))
     }
 
+    @Test func partialResultCarriesFailedTonesIntoTheInbox() async {
+        let bad = ToneSnapshot(id: UUID(), name: "B", emoji: "💼", instruction: "b")
+        let h = Harness(Gen(.success([good, GeneratedReply(tone: bad, outcome: .failure(.invalidOutput))])))
+        await h.flow.generate()
+        #expect(h.flow.phase == .done)
+        #expect(h.inbox.pending().first?.item.failedTones == [bad])
+    }
+
     @Test func limitReachedSavesDraftWithoutGenerating() async {
         let gen = Gen(.success([good]))
         let h = Harness(gen)
@@ -177,5 +185,16 @@ private struct Harness {
         #expect(h.flow.replies.isEmpty)
         #expect(h.inbox.pending().isEmpty)
         #expect(UsageLimiter(defaults: h.defaults).canGenerate(isPro: false))
+    }
+
+    /// C-03 (Share): the free reply is stamped with the day the generation started.
+    @Test func freeReplyIsStampedWithStartTimeNotCompletionTime() async {
+        let h = Harness(Gen(.success([good])))
+        let started = date("2020-06-15T12:00:00Z")
+        await h.flow.generate(now: started)
+        #expect(h.flow.phase == .done)
+        let limiter = UsageLimiter(defaults: h.defaults)
+        #expect(!limiter.canGenerate(isPro: false, now: started))
+        #expect(limiter.canGenerate(isPro: false, now: started.addingTimeInterval(2 * 86_400)))
     }
 }
