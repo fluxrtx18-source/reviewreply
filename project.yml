@@ -6,9 +6,7 @@ options:
   generateEmptyDirectories: true
   defaultConfig: Debug
   # The same command adds the K8 languages to knownRegions (XcodeGen has no option for it).
-  # XcodeGen writes the StoreKit identifier one level too high ("../../Sources/..."); Xcode resolves it
-  # relative to the .xcodeproj directory, so the correct value is "../Sources/...".
-  postGenCommand: sed -i '' 's#identifier = "../../Sources/#identifier = "../Sources/#' ReviewReply.xcodeproj/xcshareddata/xcschemes/ReviewReply.xcscheme && perl -0pi -e 's/(knownRegions = \(\n\t+Base,\n\t+en,\n)/$1\t\t\t\tes,\n\t\t\t\tde,\n\t\t\t\tfr,\n\t\t\t\t"pt-BR",\n\t\t\t\ttr,\n/' ReviewReply.xcodeproj/project.pbxproj
+  postGenCommand: perl -0pi -e 's/(knownRegions = \(\n\t+Base,\n\t+en,\n)/$1\t\t\t\tes,\n\t\t\t\tde,\n\t\t\t\tfr,\n\t\t\t\t"pt-BR",\n\t\t\t\ttr,\n/' ReviewReply.xcodeproj/project.pbxproj
 
 # DEVELOPMENT_TEAM comes only from Config/Local.xcconfig (gitignored).
 configFiles:

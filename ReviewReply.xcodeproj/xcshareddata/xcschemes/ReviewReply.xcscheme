@@ -117,7 +117,7 @@
       <CommandLineArguments>
       </CommandLineArguments>
       <StoreKitConfigurationFileReference
-         identifier = "../Sources/App/Resources/ReviewReplyProducts.storekit">
+         identifier = "../../Sources/App/Resources/ReviewReplyProducts.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
