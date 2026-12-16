@@ -125,7 +125,7 @@ struct FoundationModelsReplyGenerator: ReplyGenerating {
             }
         case let e as LanguageModelSession.Error:
             switch e {
-            case .concurrentRequests: return .rateLimited
+            case .concurrentRequests, .transcriptMutationWhileResponding: return .rateLimited
             @unknown default: return .unavailable(.unknown)
             }
         case is SystemLanguageModel.Error: return .unavailable(.modelNotReady)

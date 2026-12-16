@@ -86,6 +86,7 @@ struct GeneratorErrorMappingTests {
     @Test func iOS27ErrorsKeepTheirMeaning() throws {
         guard #available(iOS 27.0, *) else { return }
         #expect(FoundationModelsReplyGenerator.map(LanguageModelSession.Error.concurrentRequests) == .rateLimited)
+        #expect(FoundationModelsReplyGenerator.map(LanguageModelSession.Error.transcriptMutationWhileResponding) == .rateLimited)
         #expect(FoundationModelsReplyGenerator.map(SystemLanguageModel.Error.assetsUnavailable(.init(debugDescription: "x"))) == .unavailable(.modelNotReady))
         #expect(FoundationModelsReplyGenerator.map(GeneratedContent.ParsingError(rawContent: "{", debugDescription: "x")) == .invalidOutput)
     }
