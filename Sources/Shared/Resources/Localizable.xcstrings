@@ -1,24 +1,127 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ %@" : {
+    "%@ · %@" : {
       "shouldTranslate" : false
     },
-    "%@ %@: %@" : {
-      "shouldTranslate" : false
+    "%@ · %lld stars" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld Stern"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld Sterne"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld star"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld stars"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrella"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrellas"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld étoile"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld étoiles"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrela"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld estrelas"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld yıldız"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%@ for %@, then %@" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ durante %@, luego %@"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ für %@, danach %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ durante %@, luego %@"
           }
         },
         "fr" : {
@@ -43,16 +146,16 @@
     },
     "%@ free, then %@" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ gratis, luego %@"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ kostenlos, danach %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gratis, luego %@"
           }
         },
         "fr" : {
@@ -75,133 +178,21 @@
         }
       }
     },
-    "%@ · %@" : {
-      "shouldTranslate" : false
-    },
-    "%@ · %lld stars" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld stars"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld star"
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld estrellas"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld estrella"
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld Sterne"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld Stern"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld étoiles"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld étoile"
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld estrelas"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld estrela"
-                }
-              }
-            }
-          }
-        },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ · %lld yıldız"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%@: %@" : {
-      "shouldTranslate" : false
-    },
     "%lld / %lld" : {
       "shouldTranslate" : false
     },
     "%lld of %lld characters" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld de %lld caracteres"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld von %lld Zeichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de %lld caracteres"
           }
         },
         "fr" : {
@@ -226,19 +217,37 @@
     },
     "%lld replies" : {
       "localizations" : {
-        "en" : {
+        "de" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antwort"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld replies"
+                  "value" : "%lld Antworten"
                 }
-              },
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld replies"
                 }
               }
             }
@@ -247,34 +256,16 @@
         "es" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld respuestas"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld respuesta"
                 }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Antworten"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Antwort"
+                  "value" : "%lld respuestas"
                 }
               }
             }
@@ -283,16 +274,16 @@
         "fr" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld réponses"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld réponse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld réponses"
                 }
               }
             }
@@ -301,16 +292,16 @@
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld respostas"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld resposta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld respostas"
                 }
               }
             }
@@ -332,19 +323,37 @@
     },
     "%lld stars" : {
       "localizations" : {
-        "en" : {
+        "de" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Stern"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld stars"
+                  "value" : "%lld Sterne"
                 }
-              },
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld star"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld stars"
                 }
               }
             }
@@ -353,34 +362,16 @@
         "es" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld estrellas"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld estrella"
                 }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Sterne"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Stern"
+                  "value" : "%lld estrellas"
                 }
               }
             }
@@ -389,16 +380,16 @@
         "fr" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld étoiles"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld étoile"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étoiles"
                 }
               }
             }
@@ -407,16 +398,16 @@
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld estrelas"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld estrela"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld estrelas"
                 }
               }
             }
@@ -425,13 +416,13 @@
         "tr" : {
           "variations" : {
             "plural" : {
-              "other" : {
+              "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld yıldız"
                 }
               },
-              "one" : {
+              "other" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld yıldız"
@@ -443,20 +434,39 @@
       }
     },
     "%lld tones on" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
+        "de" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tonfall aktiv"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld tones on"
+                  "value" : "%lld Tonfälle aktiv"
                 }
-              },
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld tone on"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tones on"
                 }
               }
             }
@@ -465,34 +475,16 @@
         "es" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld tonos activos"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld tono activo"
                 }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Tonfälle aktiv"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Tonfall aktiv"
+                  "value" : "%lld tonos activos"
                 }
               }
             }
@@ -501,16 +493,16 @@
         "fr" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld tons activés"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld ton activé"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tons activés"
                 }
               }
             }
@@ -519,16 +511,16 @@
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld tons ativos"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld tom ativo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tons ativos"
                 }
               }
             }
@@ -548,18 +540,22 @@
         }
       }
     },
+    "%lld." : {
+      "comment" : "A step number, e.g. \"1.\"",
+      "isCommentAutoGenerated" : true
+    },
     "1 review a day" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 reseña al día"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 Bewertung pro Tag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 reseña al día"
           }
         },
         "fr" : {
@@ -584,16 +580,16 @@
     },
     "About" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acerca de"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Über"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de"
           }
         },
         "fr" : {
@@ -616,52 +612,18 @@
         }
       }
     },
-    "Add Tone" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir tono"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tonfall hinzufügen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter un ton"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar tom"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ton Ekle"
-          }
-        }
-      }
-    },
     "Add to favorites" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir a favoritos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zu Favoriten hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a favoritos"
           }
         },
         "fr" : {
@@ -684,18 +646,52 @@
         }
       }
     },
-    "Already subscribed?" : {
+    "Add Tone" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonfall hinzufügen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Ya estás suscrito?"
+            "value" : "Añadir tono"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un ton"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar tom"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton Ekle"
+          }
+        }
+      }
+    },
+    "Already subscribed?" : {
+      "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bereits abonniert?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Ya estás suscrito?"
           }
         },
         "fr" : {
@@ -720,16 +716,16 @@
     },
     "Another tone already has this name." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otro tono ya tiene este nombre."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein anderer Tonfall hat bereits diesen Namen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otro tono ya tiene este nombre."
           }
         },
         "fr" : {
@@ -754,16 +750,16 @@
     },
     "Apologetic" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disculpas"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entschuldigend"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disculpas"
           }
         },
         "fr" : {
@@ -791,16 +787,16 @@
     },
     "Apple Intelligence & Siri" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence y Siri"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence & Siri"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence y Siri"
           }
         },
         "fr" : {
@@ -825,16 +821,16 @@
     },
     "Apple Intelligence declined to write a reply to this review. Try editing the review text." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence no quiso escribir una respuesta a esta reseña. Prueba a editar el texto de la reseña."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence hat es abgelehnt, auf diese Bewertung zu antworten. Versuche, den Bewertungstext zu ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no quiso escribir una respuesta a esta reseña. Prueba a editar el texto de la reseña."
           }
         },
         "fr" : {
@@ -859,16 +855,16 @@
     },
     "Apple Intelligence does not support this review's language yet." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence aún no admite el idioma de esta reseña."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence unterstützt die Sprache dieser Bewertung noch nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence aún no admite el idioma de esta reseña."
           }
         },
         "fr" : {
@@ -893,16 +889,16 @@
     },
     "Apple Intelligence is busy. Wait a moment and try again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence está ocupado. Espera un momento e inténtalo de nuevo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence ist ausgelastet. Warte einen Moment und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está ocupado. Espera un momento e inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -927,16 +923,16 @@
     },
     "Apple Intelligence is not available right now." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence no está disponible en este momento."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence ist derzeit nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no está disponible en este momento."
           }
         },
         "fr" : {
@@ -961,16 +957,16 @@
     },
     "Apple Intelligence is off" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence está desactivado"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence ist ausgeschaltet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está desactivado"
           }
         },
         "fr" : {
@@ -995,16 +991,16 @@
     },
     "Apple Intelligence is ready." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence está listo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence ist bereit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está listo."
           }
         },
         "fr" : {
@@ -1029,16 +1025,16 @@
     },
     "Apple Intelligence is turned off. Turn it on in Settings > Apple Intelligence & Siri to write replies." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence está desactivado. Actívalo en Ajustes > Apple Intelligence y Siri para escribir respuestas."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence ist ausgeschaltet. Schalte es unter Einstellungen > Apple Intelligence & Siri ein, um Antworten zu schreiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está desactivado. Actívalo en Ajustes > Apple Intelligence y Siri para escribir respuestas."
           }
         },
         "fr" : {
@@ -1063,16 +1059,16 @@
     },
     "At most %lld tones can be enabled." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se pueden activar como máximo %lld tonos."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es können höchstens %lld Tonfälle aktiv sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se pueden activar como máximo %lld tonos."
           }
         },
         "fr" : {
@@ -1097,16 +1093,16 @@
     },
     "At most %lld tones can be on. Turn some off in Settings." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se pueden activar como máximo %lld tonos. Desactiva algunos en Ajustes."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es können höchstens %lld Tonfälle aktiv sein. Schalte einige in den Einstellungen aus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se pueden activar como máximo %lld tonos. Desactiva algunos en Ajustes."
           }
         },
         "fr" : {
@@ -1131,16 +1127,16 @@
     },
     "Cancel" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abbrechen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         },
         "fr" : {
@@ -1165,16 +1161,16 @@
     },
     "Cancelled." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelado."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abgebrochen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelado."
           }
         },
         "fr" : {
@@ -1199,16 +1195,16 @@
     },
     "Check again" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comprobar de nuevo"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut prüfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar de nuevo"
           }
         },
         "fr" : {
@@ -1233,16 +1229,16 @@
     },
     "Clear" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Borrar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
           }
         },
         "fr" : {
@@ -1267,16 +1263,16 @@
     },
     "Close" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerrar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schließen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
           }
         },
         "fr" : {
@@ -1301,16 +1297,16 @@
     },
     "Compose" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redactar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redactar"
           }
         },
         "fr" : {
@@ -1335,16 +1331,16 @@
     },
     "Continue" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
           }
         },
         "fr" : {
@@ -1369,16 +1365,16 @@
     },
     "Copied" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiado"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
           }
         },
         "fr" : {
@@ -1403,16 +1399,16 @@
     },
     "Copy" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
           }
         },
         "fr" : {
@@ -1437,16 +1433,16 @@
     },
     "Customer review" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reseña del cliente"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kundenbewertung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reseña del cliente"
           }
         },
         "fr" : {
@@ -1471,16 +1467,16 @@
     },
     "Delete" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eliminar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar"
           }
         },
         "fr" : {
@@ -1505,16 +1501,16 @@
     },
     "Delete this tone?" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Eliminar este tono?"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diesen Tonfall löschen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar este tono?"
           }
         },
         "fr" : {
@@ -1539,16 +1535,16 @@
     },
     "Done" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listo"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
           }
         },
         "fr" : {
@@ -1573,16 +1569,16 @@
     },
     "Edit Tone" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Editar tono"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tonfall bearbeiten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar tono"
           }
         },
         "fr" : {
@@ -1607,13 +1603,13 @@
     },
     "Emoji" : {
       "localizations" : {
-        "es" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emoji"
           }
         },
-        "de" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emoji"
@@ -1641,16 +1637,16 @@
     },
     "Enabled" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activado"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktiviert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activado"
           }
         },
         "fr" : {
@@ -1675,16 +1671,16 @@
     },
     "Enter a name." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Introduce un nombre."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gib einen Namen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce un nombre."
           }
         },
         "fr" : {
@@ -1709,16 +1705,16 @@
     },
     "Enter an instruction." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Introduce una instrucción."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gib eine Anweisung ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce una instrucción."
           }
         },
         "fr" : {
@@ -1743,16 +1739,16 @@
     },
     "Favorites only" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo favoritos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nur Favoriten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo favoritos"
           }
         },
         "fr" : {
@@ -1777,16 +1773,16 @@
     },
     "Free" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratis"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis"
           }
         },
         "fr" : {
@@ -1811,16 +1807,16 @@
     },
     "Free: 1 review left today" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratis: te queda 1 reseña hoy"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos: heute noch 1 Bewertung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis: te queda 1 reseña hoy"
           }
         },
         "fr" : {
@@ -1845,16 +1841,16 @@
     },
     "Free: 1 review per day, up to %lld replies" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratis: 1 reseña al día, hasta %lld respuestas"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos: 1 Bewertung pro Tag, bis zu %lld Antworten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis: 1 reseña al día, hasta %lld respuestas"
           }
         },
         "fr" : {
@@ -1879,16 +1875,16 @@
     },
     "Free: today's review is used" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratis: la reseña de hoy ya se usó"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos: die heutige Bewertung ist verbraucht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis: la reseña de hoy ya se usó"
           }
         },
         "fr" : {
@@ -1913,16 +1909,16 @@
     },
     "Get a reply for each tone" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recibe una respuesta por cada tono"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erhalte für jeden Tonfall eine Antwort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibe una respuesta por cada tono"
           }
         },
         "fr" : {
@@ -1947,16 +1943,16 @@
     },
     "Grateful" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agradecido"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dankbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agradecido"
           }
         },
         "fr" : {
@@ -1981,16 +1977,16 @@
     },
     "History" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Historial"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verlauf"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial"
           }
         },
         "fr" : {
@@ -2015,16 +2011,16 @@
     },
     "How it works" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cómo funciona"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "So funktioniert’s"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo funciona"
           }
         },
         "fr" : {
@@ -2049,16 +2045,16 @@
     },
     "How should replies sound?" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Cómo deben sonar las respuestas?"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wie sollen die Antworten klingen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo deben sonar las respuestas?"
           }
         },
         "fr" : {
@@ -2083,16 +2079,16 @@
     },
     "Instruction" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instrucción"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anweisung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instrucción"
           }
         },
         "fr" : {
@@ -2117,16 +2113,16 @@
     },
     "Loading plans…" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cargando planes…"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pläne werden geladen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando planes…"
           }
         },
         "fr" : {
@@ -2151,16 +2147,16 @@
     },
     "Manage Subscription" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gestionar suscripción"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abo verwalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar suscripción"
           }
         },
         "fr" : {
@@ -2185,16 +2181,16 @@
     },
     "Name" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
           }
         },
         "fr" : {
@@ -2219,16 +2215,16 @@
     },
     "New Tone" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo tono"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neuer Tonfall"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo tono"
           }
         },
         "fr" : {
@@ -2253,16 +2249,16 @@
     },
     "Next" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siguiente"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
           }
         },
         "fr" : {
@@ -2287,16 +2283,16 @@
     },
     "No connection. Check your internet and try again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin conexión. Revisa tu conexión a internet e inténtalo de nuevo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión. Revisa tu conexión a internet e inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -2321,16 +2317,16 @@
     },
     "No favorites" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin favoritos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Favoriten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin favoritos"
           }
         },
         "fr" : {
@@ -2355,16 +2351,16 @@
     },
     "No purchases to restore." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay compras que restaurar."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Käufe zum Wiederherstellen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay compras que restaurar."
           }
         },
         "fr" : {
@@ -2389,16 +2385,16 @@
     },
     "No replies yet" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aún no hay respuestas"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine Antworten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay respuestas"
           }
         },
         "fr" : {
@@ -2423,16 +2419,16 @@
     },
     "No tones are turned on. Turn one on in Settings." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay tonos activados. Activa uno en Ajustes."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kein Tonfall ist aktiviert. Aktiviere einen in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tonos activados. Activa uno en Ajustes."
           }
         },
         "fr" : {
@@ -2457,16 +2453,16 @@
     },
     "No tones yet. Add one to write replies." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aún no hay tonos. Añade uno para escribir respuestas."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine Tonfälle. Füge einen hinzu, um Antworten zu schreiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay tonos. Añade uno para escribir respuestas."
           }
         },
         "fr" : {
@@ -2491,16 +2487,16 @@
     },
     "Open Settings" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre Ajustes"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne die Einstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Ajustes"
           }
         },
         "fr" : {
@@ -2525,16 +2521,16 @@
     },
     "Other" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otra"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andere"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra"
           }
         },
         "fr" : {
@@ -2559,16 +2555,16 @@
     },
     "Paste" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pegar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einfügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegar"
           }
         },
         "fr" : {
@@ -2593,16 +2589,16 @@
     },
     "Paste a customer review and ReviewReply writes a reply in each of your tones. Everything is generated on your device with Apple Intelligence. Your reviews are never sent to a server." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega una reseña de un cliente y ReviewReply escribe una respuesta en cada uno de tus tonos. Todo se genera en tu dispositivo con Apple Intelligence. Tus reseñas nunca se envían a un servidor."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Füge eine Kundenbewertung ein, und ReviewReply schreibt in jedem deiner Tonfälle eine Antwort. Alles wird auf deinem Gerät mit Apple Intelligence erzeugt. Deine Bewertungen werden nie an einen Server gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega una reseña de un cliente y ReviewReply escribe una respuesta en cada uno de tus tonos. Todo se genera en tu dispositivo con Apple Intelligence. Tus reseñas nunca se envían a un servidor."
           }
         },
         "fr" : {
@@ -2627,16 +2623,16 @@
     },
     "Paste a review to start" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega una reseña para empezar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Füge zum Starten eine Bewertung ein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega una reseña para empezar"
           }
         },
         "fr" : {
@@ -2661,16 +2657,16 @@
     },
     "Paste it in. Get one reply for each of your tones." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega la reseña y obtén una respuesta para cada uno de tus tonos."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Füge sie ein und erhalte für jeden deiner Töne eine Antwort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega la reseña y obtén una respuesta para cada uno de tus tonos."
           }
         },
         "fr" : {
@@ -2695,16 +2691,16 @@
     },
     "Paste the review" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega la reseña"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewertung einfügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega la reseña"
           }
         },
         "fr" : {
@@ -2729,16 +2725,16 @@
     },
     "Paste the review here" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega la reseña aquí"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewertung hier einfügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pega la reseña aquí"
           }
         },
         "fr" : {
@@ -2763,16 +2759,16 @@
     },
     "Payment is charged to your Apple Account at confirmation. The subscription renews automatically unless it is canceled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El pago se carga a tu cuenta de Apple al confirmar la compra. La suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en los ajustes de tu cuenta de Apple."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Zahlung wird bei Bestätigung deinem Apple-Account belastet. Das Abonnement verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es in den Einstellungen deines Apple-Accounts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El pago se carga a tu cuenta de Apple al confirmar la compra. La suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en los ajustes de tu cuenta de Apple."
           }
         },
         "fr" : {
@@ -2797,16 +2793,16 @@
     },
     "Payment is charged to your Apple Account when the free trial ends unless you cancel at least 24 hours before. The subscription then renews automatically unless it is canceled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita, salvo que canceles al menos 24 horas antes. Después, la suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en los ajustes de tu cuenta de Apple."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Zahlung wird deinem Apple-Account belastet, wenn die kostenlose Testphase endet, es sei denn, du kündigst mindestens 24 Stunden vorher. Danach verlängert sich das Abo automatisch, sofern es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums gekündigt wird. Verwalte oder kündige es in den Einstellungen deines Apple-Accounts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita, salvo que canceles al menos 24 horas antes. Después, la suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en los ajustes de tu cuenta de Apple."
           }
         },
         "fr" : {
@@ -2831,16 +2827,16 @@
     },
     "Pick the platform" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige la plataforma"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plattform wählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige la plataforma"
           }
         },
         "fr" : {
@@ -2865,16 +2861,16 @@
     },
     "Plan" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plan"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
           }
         },
         "fr" : {
@@ -2899,16 +2895,16 @@
     },
     "Plans could not be loaded." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudieron cargar los planes."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Pläne konnten nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron cargar los planes."
           }
         },
         "fr" : {
@@ -2933,16 +2929,16 @@
     },
     "Platform" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plataforma"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plattform"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plataforma"
           }
         },
         "fr" : {
@@ -2967,16 +2963,16 @@
     },
     "Platform name" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre de la plataforma"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name der Plattform"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre de la plataforma"
           }
         },
         "fr" : {
@@ -3001,16 +2997,16 @@
     },
     "Privacy" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacidad"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datenschutz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
           }
         },
         "fr" : {
@@ -3035,16 +3031,16 @@
     },
     "Privacy Policy" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Política de privacidad"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datenschutzerklärung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
           }
         },
         "fr" : {
@@ -3069,13 +3065,13 @@
     },
     "Pro" : {
       "localizations" : {
-        "es" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro"
           }
         },
-        "de" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro"
@@ -3103,16 +3099,16 @@
     },
     "Pro removes the daily limit." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro elimina el límite diario."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mit Pro entfällt das Tageslimit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro elimina el límite diario."
           }
         },
         "fr" : {
@@ -3137,16 +3133,16 @@
     },
     "Pro restored." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro restaurado."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro wiederhergestellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro restaurado."
           }
         },
         "fr" : {
@@ -3171,16 +3167,16 @@
     },
     "Professional" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profesional"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Professionell"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profesional"
           }
         },
         "fr" : {
@@ -3205,16 +3201,16 @@
     },
     "Regenerate" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regenerar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neu erzeugen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regenerar"
           }
         },
         "fr" : {
@@ -3239,16 +3235,16 @@
     },
     "Regenerating counts as a new review." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regenerar cuenta como una reseña nueva."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neu erzeugen zählt als neue Bewertung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regenerar cuenta como una reseña nueva."
           }
         },
         "fr" : {
@@ -3273,16 +3269,16 @@
     },
     "Remove from favorites" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitar de favoritos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus Favoriten entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de favoritos"
           }
         },
         "fr" : {
@@ -3307,16 +3303,16 @@
     },
     "Replied in %@" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respondido en %@"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beantwortet auf %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respondido en %@"
           }
         },
         "fr" : {
@@ -3341,16 +3337,16 @@
     },
     "Replies" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respuestas"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antworten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuestas"
           }
         },
         "fr" : {
@@ -3375,16 +3371,16 @@
     },
     "Replies are written on this device with Apple Intelligence. To turn it on:" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las respuestas se escriben en este dispositivo con Apple Intelligence. Para activarlo:"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antworten werden mit Apple Intelligence auf diesem Gerät geschrieben. So schaltest du es ein:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las respuestas se escriben en este dispositivo con Apple Intelligence. Para activarlo:"
           }
         },
         "fr" : {
@@ -3409,16 +3405,16 @@
     },
     "Replies to your reviews, written on your device." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respuestas a tus reseñas, escritas en tu dispositivo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antworten auf deine Bewertungen, auf deinem Gerät geschrieben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuestas a tus reseñas, escritas en tu dispositivo."
           }
         },
         "fr" : {
@@ -3443,16 +3439,16 @@
     },
     "Replies you write appear here." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las respuestas que escribas aparecerán aquí."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antworten, die du schreibst, erscheinen hier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las respuestas que escribas aparecerán aquí."
           }
         },
         "fr" : {
@@ -3478,16 +3474,16 @@
     "Replies, favorites and custom tones from ReviewReply 1.0 are not carried over to 2.0." : {
       "comment" : "History empty state. Fact line for 1.0 upgraders, shown to everyone (no 1.0 detection). Non-en values are Claude translations pending native review.",
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las respuestas, favoritos y tonos personalizados de ReviewReply 1.0 no se transfieren a la versión 2.0."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Antworten, Favoriten und eigene Tonfälle aus ReviewReply 1.0 werden nicht in Version 2.0 übernommen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las respuestas, favoritos y tonos personalizados de ReviewReply 1.0 no se transfieren a la versión 2.0."
           }
         },
         "fr" : {
@@ -3512,16 +3508,16 @@
     },
     "Reply to a review" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Responder a una reseña"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auf eine Bewertung antworten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responder a una reseña"
           }
         },
         "fr" : {
@@ -3546,16 +3542,16 @@
     },
     "Reset local data" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restablecer datos locales"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lokale Daten zurücksetzen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer datos locales"
           }
         },
         "fr" : {
@@ -3580,16 +3576,16 @@
     },
     "Respond calmly and professionally. Address each specific concern, avoid defensiveness, and offer one clear next step, such as inviting the customer to get in touch." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Responde con calma y profesionalidad. Aborda cada inquietud concreta, evita ponerte a la defensiva y ofrece un siguiente paso claro, como invitar al cliente a ponerse en contacto."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antworte ruhig und professionell. Gehe auf jedes konkrete Anliegen ein, vermeide Rechtfertigungen und biete einen klaren nächsten Schritt an, etwa die Einladung, Kontakt aufzunehmen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responde con calma y profesionalidad. Aborda cada inquietud concreta, evita ponerte a la defensiva y ofrece un siguiente paso claro, como invitar al cliente a ponerse en contacto."
           }
         },
         "fr" : {
@@ -3614,16 +3610,16 @@
     },
     "Restore" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restaurar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wiederherstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar"
           }
         },
         "fr" : {
@@ -3648,16 +3644,16 @@
     },
     "Restore Purchases" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restaurar compras"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Käufe wiederherstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar compras"
           }
         },
         "fr" : {
@@ -3682,16 +3678,16 @@
     },
     "Retry" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reintentar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
           }
         },
         "fr" : {
@@ -3716,16 +3712,16 @@
     },
     "Review text" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto de la reseña"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewertungstext"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de la reseña"
           }
         },
         "fr" : {
@@ -3751,21 +3747,18 @@
     "ReviewReply" : {
       "shouldTranslate" : false
     },
-    "ReviewReply Pro" : {
-      "shouldTranslate" : false
-    },
     "ReviewReply could not open its data" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ReviewReply no pudo abrir sus datos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ReviewReply konnte seine Daten nicht öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ReviewReply no pudo abrir sus datos"
           }
         },
         "fr" : {
@@ -3788,18 +3781,21 @@
         }
       }
     },
+    "ReviewReply Pro" : {
+      "shouldTranslate" : false
+    },
     "Save" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar"
           }
         },
         "fr" : {
@@ -3824,16 +3820,16 @@
     },
     "Save for later" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar para después"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Für später sichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar para después"
           }
         },
         "fr" : {
@@ -3858,16 +3854,16 @@
     },
     "Search" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
           }
         },
         "fr" : {
@@ -3892,16 +3888,16 @@
     },
     "See Pro" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver Pro"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver Pro"
           }
         },
         "fr" : {
@@ -3926,16 +3922,16 @@
     },
     "See supported devices" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver dispositivos compatibles"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unterstützte Geräte ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver dispositivos compatibles"
           }
         },
         "fr" : {
@@ -3960,16 +3956,16 @@
     },
     "Set the stored data aside?" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Apartar los datos guardados?"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gespeicherte Daten beiseitelegen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Apartar los datos guardados?"
           }
         },
         "fr" : {
@@ -3994,16 +3990,16 @@
     },
     "Settings" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         },
         "fr" : {
@@ -4028,16 +4024,16 @@
     },
     "Share" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartir"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
           }
         },
         "fr" : {
@@ -4062,16 +4058,16 @@
     },
     "Shorten the review to %@ characters." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acorta la reseña a %@ caracteres."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kürze die Bewertung auf %@ Zeichen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acorta la reseña a %@ caracteres."
           }
         },
         "fr" : {
@@ -4096,16 +4092,16 @@
     },
     "Some tones could not be written: %@" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algunos tonos no se pudieron escribir: %@"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einige Tonfälle konnten nicht geschrieben werden: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunos tonos no se pudieron escribir: %@"
           }
         },
         "fr" : {
@@ -4130,16 +4126,16 @@
     },
     "Something went wrong. Please try again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algo salió mal. Inténtalo de nuevo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo salió mal. Inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -4163,17 +4159,18 @@
       }
     },
     "Star rating (optional)" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valoración con estrellas (opcional)"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sternebewertung (optional)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valoración con estrellas (opcional)"
           }
         },
         "fr" : {
@@ -4198,16 +4195,16 @@
     },
     "Start Free" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar gratis"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar gratis"
           }
         },
         "fr" : {
@@ -4232,16 +4229,16 @@
     },
     "Start Free Trial" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar prueba gratuita"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos testen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar prueba gratuita"
           }
         },
         "fr" : {
@@ -4266,16 +4263,16 @@
     },
     "Subscribe" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suscribirse"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abonnieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscribirse"
           }
         },
         "fr" : {
@@ -4300,16 +4297,16 @@
     },
     "Support" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Soporte"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte"
           }
         },
         "fr" : {
@@ -4334,16 +4331,16 @@
     },
     "Tap the heart on a reply to keep it here." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca el corazón de una respuesta para guardarla aquí."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tippe bei einer Antwort auf das Herz, um sie hier zu behalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el corazón de una respuesta para guardarla aquí."
           }
         },
         "fr" : {
@@ -4368,16 +4365,16 @@
     },
     "Terms" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Términos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bedingungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos"
           }
         },
         "fr" : {
@@ -4402,16 +4399,16 @@
     },
     "Terms of Use" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Términos de uso"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nutzungsbedingungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos de uso"
           }
         },
         "fr" : {
@@ -4436,16 +4433,16 @@
     },
     "Thank the reviewer warmly for taking the time to give feedback. Acknowledge the specific points they raised, including any complaint, and say how the feedback helps." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agradece con calidez al autor de la reseña que se haya tomado el tiempo de opinar. Reconoce los puntos concretos que menciona, incluida cualquier queja, y explica cómo ayuda su opinión."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bedanke dich herzlich beim Verfasser dafür, dass er sich Zeit für sein Feedback genommen hat. Gehe auf die genannten Punkte ein, auch auf Kritik, und sage, wie das Feedback hilft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agradece con calidez al autor de la reseña que se haya tomado el tiempo de opinar. Reconoce los puntos concretos que menciona, incluida cualquier queja, y explica cómo ayuda su opinión."
           }
         },
         "fr" : {
@@ -4470,16 +4467,16 @@
     },
     "The Apple Intelligence model is still getting ready. Try again in a few minutes." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El modelo de Apple Intelligence aún se está preparando. Vuelve a intentarlo en unos minutos."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Apple-Intelligence-Modell wird noch vorbereitet. Versuche es in ein paar Minuten erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo de Apple Intelligence aún se está preparando. Vuelve a intentarlo en unos minutos."
           }
         },
         "fr" : {
@@ -4502,52 +4499,18 @@
         }
       }
     },
-    "The Share extension could not get your latest tones." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La extensión de compartir no pudo recibir tus últimos tonos."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Teilen-Erweiterung konnte deine neuesten Tonfälle nicht abrufen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’extension de partage n’a pas pu récupérer vos derniers tons."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A extensão de compartilhamento não conseguiu receber seus tons mais recentes."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paylaşım uzantısı en son tonlarını alamadı."
-          }
-        }
-      }
-    },
     "The current data is moved to a backup file next to it, and ReviewReply starts with default tones." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los datos actuales se mueven a un archivo de copia junto a ellos y ReviewReply empieza con los tonos predeterminados."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die aktuellen Daten werden in eine Sicherungsdatei daneben verschoben, und ReviewReply startet mit den Standard-Tonfällen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos actuales se mueven a un archivo de copia junto a ellos y ReviewReply empieza con los tonos predeterminados."
           }
         },
         "fr" : {
@@ -4572,16 +4535,16 @@
     },
     "The free plan includes 1 review per day, up to %lld replies." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El plan gratuito incluye 1 reseña al día, hasta %lld respuestas."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der kostenlose Tarif umfasst 1 Bewertung pro Tag mit bis zu %lld Antworten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El plan gratuito incluye 1 reseña al día, hasta %lld respuestas."
           }
         },
         "fr" : {
@@ -4606,16 +4569,16 @@
     },
     "The purchase could not be verified." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo verificar la compra."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Kauf konnte nicht verifiziert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar la compra."
           }
         },
         "fr" : {
@@ -4640,16 +4603,16 @@
     },
     "The replies could not be saved. Try again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudieron guardar las respuestas. Inténtalo de nuevo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Antworten konnten nicht gespeichert werden. Versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar las respuestas. Inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -4674,16 +4637,16 @@
     },
     "The reply did not come out right. Try again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La respuesta no salió bien. Inténtalo de nuevo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Antwort ist nicht gelungen. Versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La respuesta no salió bien. Inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -4706,18 +4669,52 @@
         }
       }
     },
-    "The tones could not be saved. Try again." : {
+    "The Share extension could not get your latest tones." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Teilen-Erweiterung konnte deine neuesten Tonfälle nicht abrufen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudieron guardar los tonos. Inténtalo de nuevo."
+            "value" : "La extensión de compartir no pudo recibir tus últimos tonos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’extension de partage n’a pas pu récupérer vos derniers tons."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A extensão de compartilhamento não conseguiu receber seus tons mais recentes."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paylaşım uzantısı en son tonlarını alamadı."
+          }
+        }
+      }
+    },
+    "The tones could not be saved. Try again." : {
+      "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Tonfälle konnten nicht gesichert werden. Versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar los tonos. Inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -4742,16 +4739,16 @@
     },
     "These replies could not be saved to ReviewReply. Copy them before you close." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudieron guardar estas respuestas en ReviewReply. Cópialas antes de cerrar."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Antworten konnten nicht in ReviewReply gesichert werden. Kopiere sie, bevor du schließt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar estas respuestas en ReviewReply. Cópialas antes de cerrar."
           }
         },
         "fr" : {
@@ -4776,16 +4773,16 @@
     },
     "This device does not support Apple Intelligence, so ReviewReply cannot write replies here. See Apple's list of supported devices." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este dispositivo no es compatible con Apple Intelligence, así que ReviewReply no puede escribir respuestas aquí. Consulta la lista de dispositivos compatibles de Apple."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Gerät unterstützt Apple Intelligence nicht, daher kann ReviewReply hier keine Antworten schreiben. Sieh dir Apples Liste der unterstützten Geräte an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no es compatible con Apple Intelligence, así que ReviewReply no puede escribir respuestas aquí. Consulta la lista de dispositivos compatibles de Apple."
           }
         },
         "fr" : {
@@ -4810,16 +4807,16 @@
     },
     "This purchase isn't available right now. Try again later." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta compra no está disponible ahora mismo. Inténtalo de nuevo más tarde."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Kauf ist momentan nicht verfügbar. Versuche es später erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta compra no está disponible ahora mismo. Inténtalo de nuevo más tarde."
           }
         },
         "fr" : {
@@ -4844,16 +4841,16 @@
     },
     "This review is too long. Shorten it and try again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta reseña es demasiado larga. Acórtala e inténtalo de nuevo."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Bewertung ist zu lang. Kürze sie und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta reseña es demasiado larga. Acórtala e inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -4878,16 +4875,16 @@
     },
     "Today's free review is used." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La reseña gratuita de hoy ya se usó."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die kostenlose Bewertung für heute ist verbraucht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reseña gratuita de hoy ya se usó."
           }
         },
         "fr" : {
@@ -4912,16 +4909,16 @@
     },
     "Today's free review is used. Your review is saved in ReviewReply." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La reseña gratuita de hoy ya se usó. Tu reseña está guardada en ReviewReply."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die kostenlose Bewertung für heute ist verbraucht. Deine Bewertung ist in ReviewReply gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reseña gratuita de hoy ya se usó. Tu reseña está guardada en ReviewReply."
           }
         },
         "fr" : {
@@ -4946,16 +4943,16 @@
     },
     "Tones" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tonos"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tonfälle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonos"
           }
         },
         "fr" : {
@@ -4980,16 +4977,16 @@
     },
     "Try again" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reintentar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
           }
         },
         "fr" : {
@@ -5014,16 +5011,16 @@
     },
     "Turn on Apple Intelligence" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activa Apple Intelligence"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schalte Apple Intelligence ein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Apple Intelligence"
           }
         },
         "fr" : {
@@ -5048,16 +5045,16 @@
     },
     "Unlimited" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ilimitado"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbegrenzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilimitado"
           }
         },
         "fr" : {
@@ -5082,16 +5079,16 @@
     },
     "Unlimited replies" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respuestas ilimitadas"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbegrenzt viele Antworten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuestas ilimitadas"
           }
         },
         "fr" : {
@@ -5116,16 +5113,16 @@
     },
     "Upgrade to Pro" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pasar a Pro"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auf Pro upgraden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasar a Pro"
           }
         },
         "fr" : {
@@ -5150,16 +5147,16 @@
     },
     "Use at most %lld characters." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa como máximo %lld caracteres."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwende höchstens %lld Zeichen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa como máximo %lld caracteres."
           }
         },
         "fr" : {
@@ -5184,16 +5181,16 @@
     },
     "Use exactly one emoji." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa exactamente un emoji."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwende genau ein Emoji."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa exactamente un emoji."
           }
         },
         "fr" : {
@@ -5218,16 +5215,16 @@
     },
     "Version" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versión"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión"
           }
         },
         "fr" : {
@@ -5252,16 +5249,16 @@
     },
     "Waiting for approval. Pro unlocks when the purchase is approved." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esperando aprobación. Pro se activa cuando se apruebe la compra."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warte auf Genehmigung. Pro wird freigeschaltet, sobald der Kauf genehmigt ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando aprobación. Pro se activa cuando se apruebe la compra."
           }
         },
         "fr" : {
@@ -5286,19 +5283,37 @@
     },
     "Write %lld replies" : {
       "localizations" : {
-        "en" : {
+        "de" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antwort schreiben"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Write %lld replies"
+                  "value" : "%lld Antworten schreiben"
                 }
-              },
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Write %lld reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Write %lld replies"
                 }
               }
             }
@@ -5307,34 +5322,16 @@
         "es" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Escribir %lld respuestas"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Escribir %lld respuesta"
                 }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Antworten schreiben"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Antwort schreiben"
+                  "value" : "Escribir %lld respuestas"
                 }
               }
             }
@@ -5343,16 +5340,16 @@
         "fr" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Rédiger %lld réponses"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Rédiger %lld réponse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rédiger %lld réponses"
                 }
               }
             }
@@ -5361,16 +5358,16 @@
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Escrever %lld respostas"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Escrever %lld resposta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrever %lld respostas"
                 }
               }
             }
@@ -5392,16 +5389,16 @@
     },
     "Write a reply" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribir una respuesta"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antwort schreiben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir una respuesta"
           }
         },
         "fr" : {
@@ -5426,16 +5423,16 @@
     },
     "Write a sincere, empathetic apology for the customer's experience. Acknowledge how it affected them and offer a way forward, without admitting to anything they allege that the business has not confirmed." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe una disculpa sincera y empática por la experiencia del cliente. Reconoce cómo le afectó y ofrece una solución, sin admitir nada de lo que alegue que el negocio no haya confirmado."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schreibe eine aufrichtige, einfühlsame Entschuldigung für die Erfahrung des Kunden. Erkenne an, wie sie ihn getroffen hat, und zeige einen Weg nach vorn, ohne Vorwürfe einzuräumen, die das Unternehmen nicht bestätigt hat."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe una disculpa sincera y empática por la experiencia del cliente. Reconoce cómo le afectó y ofrece una solución, sin admitir nada de lo que alegue que el negocio no haya confirmado."
           }
         },
         "fr" : {
@@ -5460,16 +5457,16 @@
     },
     "Write replies" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribir respuestas"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antworten schreiben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir respuestas"
           }
         },
         "fr" : {
@@ -5494,19 +5491,37 @@
     },
     "Writing %lld replies…" : {
       "localizations" : {
-        "en" : {
+        "de" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antwort wird geschrieben …"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Writing %lld replies…"
+                  "value" : "%lld Antworten werden geschrieben …"
                 }
-              },
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Writing %lld reply…"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Writing %lld replies…"
                 }
               }
             }
@@ -5515,34 +5530,16 @@
         "es" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Escribiendo %lld respuestas…"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Escribiendo %lld respuesta…"
                 }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Antworten werden geschrieben …"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Antwort wird geschrieben …"
+                  "value" : "Escribiendo %lld respuestas…"
                 }
               }
             }
@@ -5551,16 +5548,16 @@
         "fr" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Rédaction de %lld réponses…"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Rédaction de %lld réponse…"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rédaction de %lld réponses…"
                 }
               }
             }
@@ -5569,16 +5566,16 @@
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Escrevendo %lld respostas…"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Escrevendo %lld resposta…"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escrevendo %lld respostas…"
                 }
               }
             }
@@ -5599,7 +5596,26 @@
       }
     },
     "Written on this iPhone with Apple Intelligence." : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auf diesem iPad mit Apple Intelligence geschrieben."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auf diesem iPhone mit Apple Intelligence geschrieben."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "device" : {
@@ -5631,24 +5647,6 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Escrito en este iPhone con Apple Intelligence."
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Auf diesem iPad mit Apple Intelligence geschrieben."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Auf diesem iPhone mit Apple Intelligence geschrieben."
                 }
               }
             }
@@ -5712,16 +5710,16 @@
     },
     "Written with Apple Intelligence. Review before posting." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escrito con Apple Intelligence. Revísalo antes de publicar."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mit Apple Intelligence geschrieben. Vor dem Veröffentlichen prüfen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito con Apple Intelligence. Revísalo antes de publicar."
           }
         },
         "fr" : {
@@ -5746,16 +5744,16 @@
     },
     "You have ReviewReply Pro. Thank you." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tienes ReviewReply Pro. Gracias."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du hast ReviewReply Pro. Danke."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes ReviewReply Pro. Gracias."
           }
         },
         "fr" : {
@@ -5780,16 +5778,16 @@
     },
     "Your free review wasn't used." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha usado tu reseña gratuita."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine kostenlose Bewertung wurde nicht verbraucht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha usado tu reseña gratuita."
           }
         },
         "fr" : {
@@ -5814,16 +5812,16 @@
     },
     "Your review could not be saved. Copy the text before you close." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo guardar tu reseña. Copia el texto antes de cerrar."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Bewertung konnte nicht gesichert werden. Kopiere den Text, bevor du schließt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar tu reseña. Copia el texto antes de cerrar."
           }
         },
         "fr" : {
@@ -5848,16 +5846,16 @@
     },
     "Your review is saved in ReviewReply." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu reseña está guardada en ReviewReply."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Bewertung ist in ReviewReply gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu reseña está guardada en ReviewReply."
           }
         },
         "fr" : {
@@ -5882,16 +5880,16 @@
     },
     "Your reviews and replies are stored on this device. Try again first. If it keeps failing, you can set the stored data aside and start fresh. Nothing is deleted." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus reseñas y respuestas se guardan en este dispositivo. Primero inténtalo de nuevo. Si sigue fallando, puedes apartar los datos guardados y empezar de cero. No se elimina nada."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Bewertungen und Antworten sind auf diesem Gerät gespeichert. Versuche es zuerst erneut. Schlägt es weiter fehl, kannst du die gespeicherten Daten beiseitelegen und neu beginnen. Nichts wird gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus reseñas y respuestas se guardan en este dispositivo. Primero inténtalo de nuevo. Si sigue fallando, puedes apartar los datos guardados y empezar de cero. No se elimina nada."
           }
         },
         "fr" : {
@@ -5915,5 +5913,5 @@
       }
     }
   },
-  "version" : "1.0"
+  "version" : "1.1"
 }
